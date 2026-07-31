@@ -2,6 +2,7 @@
 
 import { ColorSection } from "../../components/features/design-system/ColorSection";
 import { TypographySection } from "../../components/features/design-system/TypographySection";
+import { SvgSection } from "../../components/features/design-system/SvgSection";
 
 export default function DesignSystemPage() {
   return (
@@ -15,6 +16,7 @@ export default function DesignSystemPage() {
       
       <ColorSection />
       <TypographySection />
+      <SvgSection />
     </div>
   );
 }
