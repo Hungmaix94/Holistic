@@ -206,6 +206,9 @@ body {
 
 .talk-button {
   display: grid;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   width: 106px;
   height: 35px;
   place-items: center;
@@ -229,8 +232,38 @@ body {
   text-decoration: none;
 }
 
-.talk-button:hover {
-  background: #1f7b71;
+.talk-button::before,
+.contact-fields > button::before {
+  position: absolute;
+  z-index: -1;
+  background: #fff;
+  content: '';
+  opacity: 0;
+  transition: opacity 0.3s linear;
+}
+
+.talk-button::before {
+  bottom: -55px;
+  left: 50%;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.contact-fields > button::before {
+  bottom: -130px;
+  left: 50%;
+  width: calc(100% + 100px);
+  height: 180px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 45%);
+  transform: translateX(-50%);
+}
+
+.talk-button:hover::before,
+.contact-fields > button:hover::before {
+  opacity: 1;
 }
 
 .menu-button {
@@ -428,6 +461,9 @@ body.menu-open {
 }
 
 .contact-fields > button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   height: 43px;
   cursor: pointer;
   border: 0;
@@ -448,10 +484,6 @@ body.menu-open {
   font-size: 18px;
   font-weight: 500;
   line-height: 27px;
-}
-
-.contact-fields > button:hover {
-  background: #1f7b71;
 }
 
 .contact-details {
