@@ -272,18 +272,7 @@
   --color-global-blue-700: #1D4ED8;
   --color-global-blue-800: #1E40AF;
   --color-global-blue-900: #1E3A8A;
-    --font-family-display: "Alan Sans", sans-serif;
-    --font-family-heading: "Alan Sans", sans-serif;
-    --font-family-sub-heading: "Alan Sans", sans-serif;
-    --font-family-paragraph: "Inter", sans-serif;
-    --font-family-caption: "Inter", sans-serif;
-    --font-weight-semibold: 600;
-    --font-weight-bold: 700;
-    --font-weight-medium: 500;
-    --font-weight-regular: 400;
-    --font-family-button: "Inter", sans-serif;
-    --font-weight-bold: 700;
-    --font-weight-regular: 400;
+
     --text-display-d: 120px;
     --text-heading-h1: 48px;
     --text-heading-h2: 40px;
@@ -306,6 +295,17 @@
 }
 
 :root {
+  --font-family-display: 'Alan Sans', sans-serif;
+  --font-family-heading: 'Alan Sans', sans-serif;
+  --font-family-sub-heading: 'Alan Sans', sans-serif;
+  --font-family-paragraph: var(--font-inter, 'Inter', sans-serif);
+  --font-family-caption: var(--font-inter, 'Inter', sans-serif);
+  --font-family-button: var(--font-inter, 'Inter', sans-serif);
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-medium: 500;
+  --font-weight-regular: 400;
+
   --background: #FFFFFF;
   --foreground: #36383B;
   --card: #FFFFFF;
