@@ -13,7 +13,17 @@ const links = [
   'Blog',
   'Contact',
 ]
-const icon = (file: string) => <img src={`/holistic/${file}`} alt="" />
+const icon = (file: string) => (
+  <span className="contact-icon" aria-hidden="true">
+    <img src={`/holistic/${file}`} alt="" />
+  </span>
+)
+const locationIcon = (
+  <span className="location-icon" aria-hidden="true">
+    <img src="/holistic/map-marker-path.svg" alt="" />
+    <img src="/holistic/map-marker-dot.svg" alt="" />
+  </span>
+)
 
 function Field({
   id,
@@ -33,15 +43,22 @@ function Field({
       <label className="sr-only" htmlFor={id}>
         {label}
       </label>
-      <input
-        id={id}
-        name={id}
-        type={type}
-        required={required}
-        placeholder={`${label}${required ? ' *' : ''}`}
-        aria-invalid={Boolean(error)}
-        aria-describedby={error ? `${id}-error` : undefined}
-      />
+      <div className="field-control">
+        <input
+          id={id}
+          name={id}
+          type={type}
+          required={required}
+          placeholder={label}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${id}-error` : undefined}
+        />
+        {required && (
+          <span className="required-mark" aria-hidden="true">
+            *
+          </span>
+        )}
+      </div>
       {error && (
         <p id={`${id}-error`} role="alert">
           {error}
@@ -91,24 +108,19 @@ export function SiteFooter() {
               <div className="contact-fields">
                 <Field id="name" label="Name" required error={errors.name} />
                 <Field
-                  id="phone"
-                  label="Phone number"
-                  type="tel"
-                  required
-                  error={errors.phone}
-                />
-                <Field
                   id="email"
                   label="Email"
                   type="email"
                   error={errors.email}
                 />
                 <Field
-                  id="message"
-                  label="Message"
+                  id="phone"
+                  label="Phone number"
+                  type="tel"
                   required
-                  error={errors.message}
+                  error={errors.phone}
                 />
+                <Field id="message" label="Messaged" error={errors.message} />
                 <button type="submit">Send to us</button>
               </div>
               <p className="sr-only" aria-live="polite">
@@ -126,7 +138,7 @@ export function SiteFooter() {
               </div>
               <ul>
                 <li>
-                  {icon('map-marker-path.svg')}
+                  {locationIcon}
                   <span>
                     6/50–52 Anzac Parade,
                     <br />

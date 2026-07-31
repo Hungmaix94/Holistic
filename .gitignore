@@ -1,4 +1,5 @@
 node_modules/
+prompts/
 .DS_Store
 .env
 .env.local
