@@ -19,8 +19,23 @@ export function TypographySection() {
   const devices = ["Desktop", "Mobile"] as const;
   const filteredDevices = devices.filter((d) => filterDevice === "All" || filterDevice === d);
 
+  const getWeightName = (weight: string) => {
+    switch (weight) {
+      case "100": return "Thin";
+      case "200": return "Extra Light";
+      case "300": return "Light";
+      case "400": return "Regular";
+      case "500": return "Medium";
+      case "600": return "Semibold";
+      case "700": return "Bold";
+      case "800": return "Extra Bold";
+      case "900": return "Black";
+      default: return weight;
+    }
+  };
+
   return (
-    <section className="mb-24 w-full">
+    <div className="mb-24 w-full">
       <div className="mb-6">
         <h2 className="text-3xl font-bold tracking-tight mb-2">2. Typography System</h2>
         <p className="text-foreground">Explore typography variants across devices and sizes.</p>
@@ -161,11 +176,13 @@ export function TypographySection() {
             </div>
             <div className="space-y-1">
               <label className="text-[10px] font-bold uppercase tracking-widest">Weight</label>
-              <div className="font-mono text-lg font-medium text-foreground">{activeStyle.fontWeight}</div>
+              <div className="font-mono text-lg font-medium text-foreground capitalize">
+                {getWeightName(activeStyle.fontWeight)}
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
