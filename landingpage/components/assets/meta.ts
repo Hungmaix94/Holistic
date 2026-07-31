@@ -1,4 +1,7 @@
-import { ImageContainerBackground } from './background'
+import {
+  ImageContainerBackground,
+  DesktopImageContainerBackground,
+} from './background'
 
 export const ASSET_META = [
   {
@@ -6,5 +9,11 @@ export const ASSET_META = [
     component: ImageContainerBackground,
     group: 'background',
     colorsCount: 2,
+  },
+  {
+    name: 'DesktopImageContainerBackground',
+    component: DesktopImageContainerBackground,
+    group: 'background',
+    colorsCount: 4,
   },
 ]

@@ -3,5 +3,10 @@
     "name": "ImageContainerBackground",
     "group": "background",
     "colorsCount": 2
+  },
+  {
+    "name": "DesktopImageContainerBackground",
+    "group": "background",
+    "colorsCount": 4
   }
 ]
