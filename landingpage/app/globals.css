@@ -300,6 +300,21 @@
     --text-leading-150: 1.5;
 }
 
+/* globals.css */
+@layer utilities {
+  .bg-checker {
+    /* Tạo lưới caro màu xám trắng bằng gradient */
+    background-image:
+      linear-gradient(45deg, #cccccc 25%, transparent 25%),
+      linear-gradient(135deg, #cccccc 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #cccccc 75%),
+      linear-gradient(135deg, transparent 75%, #cccccc 75%);
+    /* Kích thước của mỗi ô vuông */
+    background-size: 20px 20px;
+    background-position:0 0, 10px 0, 10px -10px, 0px 10px;
+  }
+}
+
 :root {
   --font-family-display: 'Alan Sans', sans-serif;
   --font-family-heading: 'Alan Sans', sans-serif;
