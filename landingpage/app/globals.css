@@ -310,9 +310,9 @@
 }
 
 :root {
-  --font-family-display: 'Alan Sans', sans-serif;
-  --font-family-heading: 'Alan Sans', sans-serif;
-  --font-family-sub-heading: 'Alan Sans', sans-serif;
+  --font-family-display: 'Alan Sans Variable', sans-serif;
+  --font-family-heading: 'Alan Sans Variable', sans-serif;
+  --font-family-sub-heading: 'Alan Sans Variable', sans-serif;
   --font-family-paragraph: var(--font-inter, 'Inter', sans-serif);
   --font-family-caption: var(--font-inter, 'Inter', sans-serif);
   --font-family-button: var(--font-inter, 'Inter', sans-serif);
