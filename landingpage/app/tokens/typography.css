@@ -43,7 +43,7 @@
     --typography-font-size-subheading-sh4: 14px;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   :root {
     --typography-font-size-button-b1: 18px;
     --typography-font-size-button-b2: 14px;
@@ -63,9 +63,4 @@
   }
 }
 
-@media (min-width: 768px) {
-  :root {
-    --typography-font-size-display-d: 57px;
-  }
-}
 

@@ -113,7 +113,7 @@ export function TypographySection() {
                                 <div 
                                   className={`mb-3 ${styleInfo.tailwindClass}`}
                                 >
-                                  Ag
+                                  A
                                 </div>
                                 <div className="text-center w-full">
                                   <p className={`text-[10px] font-bold uppercase tracking-wider mb-1 ${isSelected ? "text-primary" : ""}`}>{size}</p>
