@@ -15,6 +15,23 @@ const links = [
 ]
 const icon = (file: string) => <img src={`/holistic/${file}`} alt="" />
 
+function LocationIcon() {
+  return (
+    <span className="location-icon" aria-hidden="true">
+      <img
+        className="location-icon-body"
+        src="/holistic/map-marker-path.svg"
+        alt=""
+      />
+      <img
+        className="location-icon-dot"
+        src="/holistic/map-marker-dot.svg"
+        alt=""
+      />
+    </span>
+  )
+}
+
 function Field({
   id,
   label,
@@ -29,19 +46,20 @@ function Field({
   error?: string
 }) {
   return (
-    <div className="field">
-      <label className="sr-only" htmlFor={id}>
-        {label}
-      </label>
+    <div className="field" data-field={id}>
       <input
         id={id}
         name={id}
         type={type}
         required={required}
-        placeholder={`${label}${required ? ' *' : ''}`}
+        placeholder=" "
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
       />
+      <label className="field-label" htmlFor={id}>
+        {label}
+        {required && <span aria-hidden="true"> *</span>}
+      </label>
       {error && (
         <p id={`${id}-error`} role="alert">
           {error}
@@ -105,7 +123,7 @@ export function SiteFooter() {
                 />
                 <Field
                   id="message"
-                  label="Message"
+                  label="Messaged"
                   required
                   error={errors.message}
                 />
@@ -126,7 +144,7 @@ export function SiteFooter() {
               </div>
               <ul>
                 <li>
-                  {icon('map-marker-path.svg')}
+                  <LocationIcon />
                   <span>
                     6/50–52 Anzac Parade,
                     <br />
@@ -165,16 +183,9 @@ export function SiteFooter() {
         <div className="footer-navigation">
           <img src="/holistic/footer-divider.svg" alt="" />
           <nav aria-label="Footer navigation">
-            {links.map(link => (
-              <a
-                href={
-                  link === 'Contact'
-                    ? '#contact'
-                    : `#${link.toLowerCase().replace(' ', '-')}`
-                }
-                key={link}
-              >
-                {link}
+            {links.map(label => (
+              <a href={`#${label.toLowerCase().replace(' ', '-')}`} key={label}>
+                {label}
               </a>
             ))}
           </nav>
