@@ -20,7 +20,7 @@ export default function ImageFrame() {
   return (
     <>
       {/* Mobile Image */}
-      <div className="md:hidden w-full aspect-[63/52] bg-transparent rounded-2xl flex items-center justify-center overflow-hidden relative">
+      <div className="md:hidden w-full aspect-[63/52] bg-transparent rounded-m rounded-tr-xl flex items-center justify-center overflow-hidden relative">
         <AnimatePresence>
           <motion.div
             key={`mobile-${currentIndex}`}
@@ -36,7 +36,7 @@ export default function ImageFrame() {
       </div>
 
       {/* Desktop Image */}
-      <div className="hidden md:flex w-full aspect-[450/737] bg-transparent rounded-2xl items-center justify-center relative">
+      <div className="hidden md:flex w-full aspect-[450/737] bg-secondary rounded-m rounded-tr-xl overflow-hidden items-center justify-center relative">
         <AnimatePresence>
           <motion.div
             key={`desktop-${currentIndex}`}
@@ -47,7 +47,7 @@ export default function ImageFrame() {
             className="w-full h-full absolute inset-0"
           >
             <CurrentDesktopImage 
-              className="w-full h-full object-cover overflow-visible" 
+              className="w-full h-full object-cover" 
               preserveAspectRatio="xMidYMax slice" 
             />
           </motion.div>
