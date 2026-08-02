@@ -1,25 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import { brandColors, globalColors, functionalColors, ColorShade } from "../../../constants/design-system/colors";
+import { colorCategories, ColorShade } from "../../../constants/design-system/colors";
 
 type SelectedColorState = {
-  category: string;
+  categoryId: string;
   groupName: string;
   shades: ColorShade[];
   activeShadeIndex: number;
 };
 
 export function ColorSection() {
+  const defaultCategory = colorCategories[0];
+  const defaultGroup = defaultCategory.groups[0];
+  
   const [selected, setSelected] = useState<SelectedColorState>({
-    category: "Brand Colors",
-    groupName: brandColors[0].name,
-    shades: [brandColors[0]],
+    categoryId: defaultCategory.id,
+    groupName: defaultGroup.name,
+    shades: defaultGroup.shades,
     activeShadeIndex: 0,
   });
 
   const [searchQuery, setSearchQuery] = useState("");
-  const [filterGroup, setFilterGroup] = useState("All");
+  const [filterCategory, setFilterCategory] = useState("All");
 
   const activeShade = selected.shades[selected.activeShadeIndex];
 
@@ -31,19 +34,27 @@ export function ColorSection() {
     return shades[0];
   };
 
-  const filteredBrand = brandColors.filter((c) => c.name.toLowerCase().includes(searchQuery.toLowerCase()));
-  const filteredGlobal = globalColors.filter((g) => g.name.toLowerCase().includes(searchQuery.toLowerCase()));
-  const filteredFunctional = functionalColors.filter((g) => g.name.toLowerCase().includes(searchQuery.toLowerCase()));
-
-  const showBrand = (filterGroup === "All" || filterGroup === "Brand Colors") && filteredBrand.length > 0;
-  const showGlobal = (filterGroup === "All" || filterGroup === "Global Colors") && filteredGlobal.length > 0;
-  const showFunctional = (filterGroup === "All" || filterGroup === "Functional Colors") && filteredFunctional.length > 0;
+  const filteredCategories = colorCategories.map(category => {
+    return {
+      ...category,
+      groups: category.groups.map(group => {
+        const filteredShades = group.shades.filter(shade => 
+          shade.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+          group.name.toLowerCase().includes(searchQuery.toLowerCase())
+        );
+        if (group.name.toLowerCase().includes(searchQuery.toLowerCase())) {
+          return group;
+        }
+        return { ...group, shades: filteredShades };
+      }).filter(group => group.shades.length > 0)
+    };
+  }).filter(category => category.groups.length > 0 && (filterCategory === "All" || filterCategory === category.id));
 
   return (
     <section className="mb-24 w-full">
       <div className="mb-6">
         <h2 className="text-3xl font-bold tracking-tight mb-2">1. Colors System</h2>
-        <p className="text-foreground">Explore and copy brand, global, and functional color tokens.</p>
+        <p className="text-foreground">Explore and copy theme, brand, global, and functional color tokens.</p>
       </div>
 
       <div className="w-full flex flex-col md:flex-row border border-border overflow-hidden h-[85vh] bg-card">
@@ -53,15 +64,23 @@ export function ColorSection() {
           {/* Sticky Header with Filters */}
           <div className="sticky top-0 bg-background/95 backdrop-blur z-10 p-4 border-b border-border space-y-3">
             <div className="flex gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden pb-1">
-              {["All", "Brand Colors", "Global Colors", "Functional Colors"].map((group) => (
+              <button
+                onClick={() => setFilterCategory("All")}
+                className={`px-3 py-1.5 text-xs font-semibold whitespace-nowrap rounded-md border transition-colors ${
+                  filterCategory === "All" ? "bg-primary text-primary-foreground border-primary" : "bg-background border-border hover:bg-muted"
+                }`}
+              >
+                All
+              </button>
+              {colorCategories.map((category) => (
                 <button
-                  key={group}
-                  onClick={() => setFilterGroup(group)}
+                  key={category.id}
+                  onClick={() => setFilterCategory(category.id)}
                   className={`px-3 py-1.5 text-xs font-semibold whitespace-nowrap rounded-md border transition-colors ${
-                    filterGroup === group ? "bg-primary text-primary-foreground border-primary" : "bg-background border-border hover:bg-muted"
+                    filterCategory === category.id ? "bg-primary text-primary-foreground border-primary" : "bg-background border-border hover:bg-muted"
                   }`}
                 >
-                  {group}
+                  {category.name}
                 </button>
               ))}
             </div>
@@ -77,82 +96,37 @@ export function ColorSection() {
           </div>
 
           <div className="p-6 space-y-10">
-            {/* Brand Colors */}
-            {showBrand && (
-              <section>
-                <h3 className="text-sm font-bold uppercase tracking-wider mb-4">Brand Colors</h3>
-                <div className="grid grid-cols-4 gap-4">
-                  {filteredBrand.map((color) => (
-                    <div
-                      key={color.name}
-                      onClick={() => setSelected({ category: "Brand Colors", groupName: color.name, shades: [color], activeShadeIndex: 0 })}
-                      className={`cursor-pointer group flex flex-col items-center gap-2 ${
-                        selected.category === "Brand Colors" && selected.groupName === color.name
-                          ? "ring-2 ring-primary ring-offset-2 ring-offset-card rounded-lg p-1 bg-background"
-                          : "p-1 hover:bg-muted/50 rounded-lg transition-colors"
-                      }`}
-                    >
-                      <div className="w-10 h-10 rounded-full border border-border/50 shadow-sm" style={{ backgroundColor: color.hex }} title={color.name} />
-                      <span className="text-[10px] md:text-xs text-foreground font-medium truncate w-full text-center">{color.name.replace("%", "")}</span>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {/* Global Colors */}
-            {showGlobal && (
-              <section>
-                <h3 className="text-sm font-bold uppercase tracking-wider mb-4">Global Colors</h3>
-                <div className="grid grid-cols-4 gap-4">
-                  {filteredGlobal.map((group) => {
-                    const mainShade = getMainShade(group.shades);
-                    return (
-                      <div
-                        key={group.name}
-                        onClick={() => setSelected({ category: "Global Colors", groupName: group.name, shades: group.shades, activeShadeIndex: group.shades.indexOf(mainShade) !== -1 ? group.shades.indexOf(mainShade) : 0 })}
-                        className={`cursor-pointer group flex flex-col items-center gap-2 ${
-                          selected.category === "Global Colors" && selected.groupName === group.name
-                            ? "ring-2 ring-primary ring-offset-2 ring-offset-card rounded-lg p-1 bg-background"
-                            : "p-1 hover:bg-muted/50 rounded-lg transition-colors"
-                        }`}
-                      >
-                        <div className="w-10 h-10 rounded-full border border-border/50 shadow-sm" style={{ backgroundColor: mainShade.hex }} title={group.name} />
-                        <span className="text-[10px] md:text-xs text-foreground font-medium capitalize truncate w-full text-center">{group.name.replace("-", " ")}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </section>
-            )}
-
-            {/* Functional Colors */}
-            {showFunctional && (
-              <section>
-                <h3 className="text-sm font-bold uppercase tracking-wider mb-4">Functional Colors</h3>
-                <div className="grid grid-cols-4 gap-4">
-                  {filteredFunctional.map((group) => {
-                    const mainShade = getMainShade(group.shades);
-                    return (
-                      <div
-                        key={group.name}
-                        onClick={() => setSelected({ category: "Functional Colors", groupName: group.name, shades: group.shades, activeShadeIndex: group.shades.indexOf(mainShade) !== -1 ? group.shades.indexOf(mainShade) : 0 })}
-                        className={`cursor-pointer group flex flex-col items-center gap-2 ${
-                          selected.category === "Functional Colors" && selected.groupName === group.name
-                            ? "ring-2 ring-primary ring-offset-2 ring-offset-card rounded-lg p-1 bg-background"
-                            : "p-1 hover:bg-muted/50 rounded-lg transition-colors"
-                        }`}
-                      >
-                        <div className="w-10 h-10 rounded-full border border-border/50 shadow-sm" style={{ backgroundColor: mainShade.hex }} title={group.name} />
-                        <span className="text-[10px] md:text-xs text-foreground font-medium capitalize truncate w-full text-center">{group.name.replace("-", " ")}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </section>
-            )}
-
-            {(!showBrand && !showGlobal && !showFunctional) && (
+            {filteredCategories.length > 0 ? (
+              filteredCategories.map(category => (
+                <section key={category.id}>
+                  <div className="mb-4">
+                    <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">{category.name}</h3>
+                    {category.metadata?.description && (
+                      <p className="text-[10px] text-muted-foreground mt-1">{category.metadata.description}</p>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-4 gap-4">
+                    {category.groups.map((group) => {
+                      const mainShade = getMainShade(group.shades);
+                      return (
+                        <div
+                          key={group.name}
+                          onClick={() => setSelected({ categoryId: category.id, groupName: group.name, shades: group.shades, activeShadeIndex: group.shades.indexOf(mainShade) !== -1 ? group.shades.indexOf(mainShade) : 0 })}
+                          className={`cursor-pointer group flex flex-col items-center gap-2 ${
+                            selected.categoryId === category.id && selected.groupName === group.name
+                              ? "ring-2 ring-primary ring-offset-2 ring-offset-card rounded-lg p-1 bg-background"
+                              : "p-1 hover:bg-muted/50 rounded-lg transition-colors"
+                          }`}
+                        >
+                          <div className="w-10 h-10 rounded-full border border-border/50 shadow-sm" style={{ backgroundColor: mainShade.hex }} title={group.name} />
+                          <span className="text-[10px] md:text-xs text-foreground font-medium capitalize truncate w-full text-center">{group.name.replace("-", " ")}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              ))
+            ) : (
               <div className="text-center py-10 text-foreground">No colors found.</div>
             )}
           </div>
@@ -162,10 +136,12 @@ export function ColorSection() {
         <div className="w-full md:w-2/3 h-full flex flex-col bg-background">
           <div className="p-6 border-b border-border flex items-end justify-between bg-card">
             <div>
-              <p className="text-xs uppercase tracking-widest font-semibold mb-1">{selected.category}</p>
+              <p className="text-xs uppercase tracking-widest font-semibold mb-1">
+                {colorCategories.find(c => c.id === selected.categoryId)?.name || selected.categoryId}
+              </p>
               <h3 className="text-2xl md:text-4xl font-bold capitalize">
                 {selected.groupName.replace("-", " ")}
-                {activeShade.name !== selected.groupName && <span className="ml-2 font-medium opacity-50">{activeShade.name}</span>}
+                {activeShade.name !== selected.groupName && activeShade.name !== "Brand" && <span className="ml-2 font-medium opacity-50">{activeShade.name}</span>}
               </h3>
             </div>
           </div>

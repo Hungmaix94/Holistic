@@ -112,10 +112,6 @@ export function TypographySection() {
                               >
                                 <div 
                                   className={`mb-3 ${styleInfo.tailwindClass}`}
-                                  style={{
-                                    fontFamily: `var(--${styleInfo.fontFamilyClass})`,
-                                    fontWeight: styleInfo.fontWeight,
-                                  }}
                                 >
                                   Ag
                                 </div>
@@ -155,11 +151,6 @@ export function TypographySection() {
           <div className="flex-1 w-full overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] p-8 md:p-12 flex items-center justify-center">
              <div 
                 className={`${activeStyle.tailwindClass} text-foreground break-words w-full max-w-2xl text-center`}
-                style={{
-                  fontFamily: `var(--${activeStyle.fontFamilyClass})`,
-                  fontWeight: activeStyle.fontWeight,
-                  fontSize: activeStyle.fontSize
-                }}
               >
                 The quick brown fox jumps over the lazy dog.
              </div>
