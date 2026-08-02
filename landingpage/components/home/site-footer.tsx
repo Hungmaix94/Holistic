@@ -17,7 +17,11 @@ const icon = (file: string) => <img src={`/holistic/${file}`} alt="" />
 
 function LocationIcon() {
   return (
-    <span className="location-icon" aria-hidden="true">
+    <span
+      className="location-icon"
+      data-visual-role="location-icon"
+      aria-hidden="true"
+    >
       <img
         className="location-icon-body"
         src="/holistic/map-marker-path.svg"
@@ -94,7 +98,7 @@ export function SiteFooter() {
     )
   }
   return (
-    <footer className="footer-root">
+    <footer className="footer-root" data-visual-section="footer">
       <section
         id="contact"
         className="contact-shell"
