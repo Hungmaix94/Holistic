@@ -59,7 +59,7 @@
     --radius-xs: 20px;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   :root {
     --base-2xl: 30px;
     --base-3xl: 40px;
@@ -83,63 +83,3 @@
     --radius-xl: 150px;
   }
 }
-
-@media (min-width: 768px) {
-  :root {
-    --base-2xl: 18px;
-    --base-2xs: 8px;
-    --base-3xl: 24px;
-    --base-3xs: 6px;
-    --base-4xl: 32px;
-    --base-4xs: 4px;
-    --base-5xl: 40px;
-    --base-l: 14px;
-    --base-m-base: 12px;
-    --base-xl: 16px;
-    --base-xs: 10px;
-    --radius-circle: 100px;
-  }
-}
-
-@media (min-width: 1024px) {
-  :root {
-    --base-2xl: 34px;
-    --base-3xl: 44px;
-    --base-4xl: 54px;
-    --base-5xl: 70px;
-    --base-l: 22px;
-    --base-m-base: 14px;
-    --base-xl: 26px;
-    --radius-circle: 1000px;
-  }
-}
-
-@media (min-width: 1280px) {
-  :root {
-    --base-2xl: 24px;
-    --base-2xs: 10px;
-    --base-3xl: 32px;
-    --base-3xs: 8px;
-    --base-4xl: 40px;
-    --base-4xs: 6px;
-    --base-5xl: 50px;
-    --base-l: 16px;
-    --base-xl: 18px;
-    --base-xs: 12px;
-    --radius-circle: 100px;
-  }
-}
-
-@media (min-width: 1536px) {
-  :root {
-    --base-2xl: 40px;
-    --base-3xl: 48px;
-    --base-4xl: 64px;
-    --base-5xl: 80px;
-    --base-l: 24px;
-    --base-m-base: 16px;
-    --base-xl: 32px;
-    --radius-l: 40px;
-  }
-}
-

@@ -1003,11 +1003,3 @@ body.menu-open {
   }
 }
 
-/* --- CUSTOM DESKTOP RESPONSIVE TOKENS --- */
-@media (min-width: 768px) {
-  :root {
-    /* Spacing */
-    /* Radius */
-    /* Typography */
-  }
-}
