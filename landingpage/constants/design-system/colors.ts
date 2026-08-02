@@ -1,6 +1,15 @@
 
 export type ColorShade = { name: string; hex: string; tailwind: string };
 export type ColorGroup = { name: string; shades: ColorShade[] };
+export type ColorCategory = {
+  id: string;
+  name: string;
+  metadata?: {
+    description?: string;
+  };
+  groups: ColorGroup[];
+};
+
 
 export const brandColors: ColorShade[] = [
   {
@@ -29,19 +38,19 @@ export const brandColors: ColorShade[] = [
     "tailwind": "bg-brand-h5"
   },
   {
-    "name": "white-0%",
+    "name": "white-0",
     "hex": "#FFFFFF",
-    "tailwind": "bg-brand-white-0%"
+    "tailwind": "bg-brand-white-0"
   },
   {
-    "name": "white-50%",
+    "name": "white-50",
     "hex": "#FFFFFF",
-    "tailwind": "bg-brand-white-50%"
+    "tailwind": "bg-brand-white-50"
   },
   {
-    "name": "gray-50%",
+    "name": "gray-50",
     "hex": "#B7B7B7",
-    "tailwind": "bg-brand-gray-50%"
+    "tailwind": "bg-brand-gray-50"
   }
 ];
 export const globalColors: ColorGroup[] = [
@@ -796,5 +805,123 @@ export const functionalColors: ColorGroup[] = [
         "tailwind": "bg-functional-pending-button-secondary"
       }
     ]
+  }
+];
+
+
+export const themeColors: ColorGroup[] = [
+  {
+    name: "Base",
+    shades: [
+      { name: "background", hex: "#FFFFFF", tailwind: "bg-background" },
+      { name: "foreground", hex: "#36383B", tailwind: "bg-foreground" },
+    ]
+  },
+  {
+    name: "Card",
+    shades: [
+      { name: "card", hex: "#FFFFFF", tailwind: "bg-card" },
+      { name: "card-foreground", hex: "#36383B", tailwind: "bg-card-foreground" },
+    ]
+  },
+  {
+    name: "Popover",
+    shades: [
+      { name: "popover", hex: "#FFFFFF", tailwind: "bg-popover" },
+      { name: "popover-foreground", hex: "#36383B", tailwind: "bg-popover-foreground" },
+    ]
+  },
+  {
+    name: "Primary",
+    shades: [
+      { name: "primary", hex: "#31BBAC", tailwind: "bg-primary" },
+      { name: "primary-foreground", hex: "#F7F9FB", tailwind: "bg-primary-foreground" },
+    ]
+  },
+  {
+    name: "Secondary",
+    shades: [
+      { name: "secondary", hex: "#F0F2F7", tailwind: "bg-secondary" },
+      { name: "secondary-foreground", hex: "#36383B", tailwind: "bg-secondary-foreground" },
+    ]
+  },
+  {
+    name: "Muted",
+    shades: [
+      { name: "muted", hex: "#F7F9FB", tailwind: "bg-muted" },
+      { name: "muted-foreground", hex: "#A3A7B0", tailwind: "bg-muted-foreground" },
+    ]
+  },
+  {
+    name: "Accent",
+    shades: [
+      { name: "accent", hex: "#E1E5EF", tailwind: "bg-accent" },
+      { name: "accent-foreground", hex: "#000000", tailwind: "bg-accent-foreground" },
+    ]
+  },
+  {
+    name: "Destructive",
+    shades: [
+      { name: "destructive", hex: "#EF4444", tailwind: "bg-destructive" },
+      { name: "destructive-foreground", hex: "#B91C1C", tailwind: "bg-destructive-foreground" },
+    ]
+  },
+  {
+    name: "Form",
+    shades: [
+      { name: "border", hex: "#E8ECF3", tailwind: "bg-border" },
+      { name: "input", hex: "#E8ECF3", tailwind: "bg-input" },
+      { name: "ring", hex: "#31BBAC", tailwind: "bg-ring" },
+    ]
+  },
+  {
+    name: "Chart",
+    shades: [
+      { name: "chart-1", hex: "#F97316", tailwind: "bg-chart-1" },
+      { name: "chart-2", hex: "#22C55E", tailwind: "bg-chart-2" },
+      { name: "chart-3", hex: "#3B82F6", tailwind: "bg-chart-3" },
+      { name: "chart-4", hex: "#EAB308", tailwind: "bg-chart-4" },
+      { name: "chart-5", hex: "#A855F7", tailwind: "bg-chart-5" },
+    ]
+  },
+  {
+    name: "Sidebar",
+    shades: [
+      { name: "sidebar", hex: "#F7F9FB", tailwind: "bg-sidebar" },
+      { name: "sidebar-foreground", hex: "#36383B", tailwind: "bg-sidebar-foreground" },
+      { name: "sidebar-primary", hex: "#31BBAC", tailwind: "bg-sidebar-primary" },
+      { name: "sidebar-primary-foreground", hex: "#F7F9FB", tailwind: "bg-sidebar-primary-foreground" },
+      { name: "sidebar-accent", hex: "#E1E5EF", tailwind: "bg-sidebar-accent" },
+      { name: "sidebar-accent-foreground", hex: "#000000", tailwind: "bg-sidebar-accent-foreground" },
+      { name: "sidebar-border", hex: "#E8ECF3", tailwind: "bg-sidebar-border" },
+      { name: "sidebar-ring", hex: "#31BBAC", tailwind: "bg-sidebar-ring" },
+    ]
+  }
+];
+
+export const colorCategories: ColorCategory[] = [
+  {
+    id: "theme",
+    name: "Theme Colors",
+    metadata: { description: "Semantic colors defined in globals.css for the current theme." },
+    groups: themeColors,
+  },
+  {
+    id: "brand",
+    name: "Brand Colors",
+    metadata: { description: "Core brand colors used across the application." },
+    groups: [{ name: "Brand", shades: brandColors }],
+  },
+  {
+    id: "global",
+    name: "Global Colors",
+    metadata: { description: "Global color palette and scales." },
+    groups: globalColors,
+  },
+  {
+    id: "functional",
+    name: "Functional Colors",
+    metadata: { description: "Colors for semantic states (informative, success, warning, error, etc)." },
+    groups: functionalColors,
   }
 ];

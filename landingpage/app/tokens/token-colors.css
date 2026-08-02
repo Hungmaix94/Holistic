@@ -5,9 +5,9 @@
   --color-brand-color-h3: var(--color-brand-color-h3);
   --color-brand-color-h4-(main): var(--color-brand-color-h4-(main));
   --color-brand-color-h5: var(--color-brand-color-h5);
-  --color-brand-color-white-0%: var(--color-brand-color-white-0%);
-  --color-brand-color-white-50%: var(--color-brand-color-white-50%);
-  --color-brand-color-gray-50%: var(--color-brand-color-gray-50%);
+  --color-brand-color-white-0: var(--color-brand-color-white-0);
+  --color-brand-color-white-50: var(--color-brand-color-white-50);
+  --color-brand-color-gray-50: var(--color-brand-color-gray-50);
   --color-global-colors-neutral-0: var(--color-global-colors-neutral-0);
   --color-global-colors-neutral-10: var(--color-global-colors-neutral-10);
   --color-global-colors-neutral-20: var(--color-global-colors-neutral-20);
