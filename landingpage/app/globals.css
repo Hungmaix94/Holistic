@@ -156,7 +156,7 @@
   padding: 120px max(15px, calc((100% - 970px) / 2));
   background: linear-gradient(
     180deg,
-    rgb(255 255 255 / 0%) 48%,
+    rgb(255 255 255 / 0%) 0%,
     #81e9de 129.65%
   );
   color: #36383b;
@@ -253,7 +253,11 @@
   display: none;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1024px) {
+  .site-header {
+    padding-top: 16px;
+  }
+
   .our-team {
     gap: 48px;
     padding: 60px 0;
@@ -288,7 +292,7 @@
     max-width: none;
     overflow-x: auto;
     scrollbar-width: none;
-    scroll-padding-inline: calc((100% - 290px) / 2);
+    scroll-padding-inline: calc((100% - 270px) / 2);
     scroll-snap-type: x mandatory;
     touch-action: pan-x;
   }
@@ -298,21 +302,21 @@
   }
 
   .our-team-cards {
-    width: max-content;
+    width: 898px;
     gap: 44px;
-    padding-inline: calc((100vw - 290px) / 2);
+    padding-inline: 0;
   }
 
   .our-team-card {
-    width: 290px;
-    flex-basis: 290px;
+    width: 270px;
+    flex-basis: 270px;
     scroll-snap-align: center;
     scroll-snap-stop: always;
   }
 
   .our-team-card > img {
-    width: 265.62px;
-    height: 317.927px;
+    width: 247.302px;
+    height: 296.001px;
   }
 
   .our-team-card h3 {
@@ -348,6 +352,17 @@
     display: block;
     width: 10px;
     height: 10px;
+  }
+}
+
+@media (min-width: 899px) and (max-width: 1024px) {
+  .our-team-cards-viewport {
+    display: flex;
+    justify-content: center;
+  }
+
+  .our-team-cards {
+    flex: 0 0 898px;
   }
 }
 

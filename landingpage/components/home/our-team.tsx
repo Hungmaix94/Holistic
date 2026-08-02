@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, type UIEvent } from 'react'
+import { useLayoutEffect, useRef, useState, type UIEvent } from 'react'
 
 const cards = [
   {
@@ -20,9 +20,51 @@ const cards = [
   },
 ] as const
 
+const initialCardIndex = 1
+const initialPaginationIndex = 0
+
 export function OurTeam() {
   const viewportRef = useRef<HTMLDivElement>(null)
-  const [activeIndex, setActiveIndex] = useState(0)
+  const initialScrollFramesRef = useRef<number[]>([])
+  const isInitializingRef = useRef(false)
+  const [activeIndex, setActiveIndex] = useState(initialPaginationIndex)
+
+  useLayoutEffect(() => {
+    if (!window.matchMedia('(max-width: 1023px)').matches) return
+
+    const viewport = viewportRef.current
+    const card =
+      viewport?.querySelectorAll<HTMLElement>('[data-team-card]')[
+        initialCardIndex
+      ]
+    if (!viewport || !card) return
+
+    const targetOffset =
+      card.offsetLeft - (viewport.clientWidth - card.offsetWidth) / 2
+    isInitializingRef.current = true
+    setActiveIndex(initialPaginationIndex)
+    viewport.scrollLeft = Math.max(
+      0,
+      Math.min(targetOffset, viewport.scrollWidth - viewport.clientWidth)
+    )
+
+    const firstFrame = window.requestAnimationFrame(() => {
+      const secondFrame = window.requestAnimationFrame(() => {
+        isInitializingRef.current = false
+        initialScrollFramesRef.current = []
+      })
+      initialScrollFramesRef.current = [secondFrame]
+    })
+    initialScrollFramesRef.current = [firstFrame]
+
+    return () => {
+      isInitializingRef.current = false
+      initialScrollFramesRef.current.forEach(frame =>
+        window.cancelAnimationFrame(frame)
+      )
+      initialScrollFramesRef.current = []
+    }
+  }, [])
 
   const syncActiveIndex = (viewport: HTMLDivElement) => {
     const centre = viewport.scrollLeft + viewport.clientWidth / 2
@@ -81,9 +123,9 @@ export function OurTeam() {
           ref={viewportRef}
           role="region"
           aria-label="Our team"
-          onScroll={(event: UIEvent<HTMLDivElement>) =>
-            syncActiveIndex(event.currentTarget)
-          }
+          onScroll={(event: UIEvent<HTMLDivElement>) => {
+            if (!isInitializingRef.current) syncActiveIndex(event.currentTarget)
+          }}
         >
           <div className="our-team-cards">
             {cards.map(card => (
