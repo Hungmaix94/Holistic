@@ -5,7 +5,7 @@ import ServicesList from './ServicesList';
 
 export default function StageOfLife() {
   return (
-    <section className="w-full py-base-vertical px-base-pading md:px-base-s lg:px-base-7xl xl:px-base-pading bg-static-background-secondary  rounded-tr-2xl overflow-hidden">
+    <section className="w-full py-base-vertical px-base-pading md:px-base-s lg:px-base-7xl xl:px-base-pading bg-static-background-secondary  rounded-tr-2xl md:rounded-tr-xl lg:rounded-tr-2xl overflow-hidden">
       <div className="flex flex-col gap-base-7xl w-full">
         <Header />
         

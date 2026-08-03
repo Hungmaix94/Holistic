@@ -35,7 +35,7 @@ export const STAGE_OF_LIFE_SERVICES = [
   {
     id: 1,
     title: 'Service Placeholder 1',
-    description: 'This is the description for service placeholder 1. It is hidden by default and can be expanded.',
+    description: 'This is the description for service placeholder 1. It is hidden by default and can be expanded. aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  a a a a  a a a This is the description for service placeholder 1. It is hidden by default and can be expanded. aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  a a a a  a a aThis is the description for service placeholder 1. It is hidden by default and can be expanded. aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  a a a a  a a aThis is the description for service placeholder 1. It is hidden by default and can be expanded. aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  a a a a  a a aThis is the description for service placeholder 1. It is hidden by default and can be expanded. aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  a a a a  a a aThis is the description for service placeholder 1. It is hidden by default and can be expanded. aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  a a a a  a a aThis is the description for service placeholder 1. It is hidden by default and can be expanded. aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  a a a a  a a aThis is the description for service placeholder 1. It is hidden by default and can be expanded. aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  a a a a  a a a',
   },
   {
     id: 2,

@@ -11,7 +11,7 @@ export default function Header() {
       <p className="text-paragraph-p text-static-content-secondary mt-4">
         From children to seniors, we provide thoughtful,{' '}
         <br className="md:hidden" />
-        person-centred care that focuses on joy, connection, <br />
+        person-centred care that focuses on joy,<br className="hidden md:block lg:hidden" /> connection, <br className="md:hidden lg:block" />
         and meaningful everyday moments
       </p>
     </div>
