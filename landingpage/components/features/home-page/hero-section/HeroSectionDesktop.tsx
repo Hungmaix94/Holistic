@@ -22,7 +22,7 @@ export default function HeroSectionDesktop() {
       <HeroEllipse style={{ top: 'calc(555/1215 * 100%)' }} />
 
       {/* Banner Container */}
-      <div className="absolute bottom-0 w-full flex flex-col items-center pb-30.25 px-base-pading-2 gap-base-7xl">
+      <div className="absolute bottom-0 w-full flex flex-col items-center pt-20 pb-16 px-base-pading-2 md:px-base-7xl gap-base-3xl lg:pt-32 lg:pb-28 lg:gap-base-5xl xl:pt-50.75 xl:pb-50 xl:gap-base-7xl">
         <HeroBannerText />
         <HeroStats />
       </div>

@@ -25,11 +25,11 @@ export default function HeroStats() {
       {HERO_STATS.map((col, colIndex) => (
         <div key={colIndex} className="flex flex-col w-[169px] gap-base-6xl min-[450px]:w-auto md:contents">
           {col.map((stat, statIndex) => (
-            <div key={statIndex} className="w-full h-26 flex flex-col gap-base-l items-center justify-start md:w-fit md:h-auto">
-              <h2 className="text-heading-h2 text-static-content-brand-1">
+            <div key={statIndex} className="w-full h-26 flex flex-col gap-base-l items-center justify-start md:w-fit md:h-auto md:gap-base-s lg:gap-base-m xl:gap-base-l">
+              <h2 className="text-heading-h2 md:text-heading-h4 lg:text-heading-h3 xl:text-heading-h2 text-static-content-brand-1">
                 {stat.value}
               </h2>
-              <p className="text-subheading-sh2 text-static-content-secondary text-center">
+              <p className="text-subheading-sh2 md:text-subheading-sh4 lg:text-subheading-sh3 xl:text-subheading-sh2 text-static-content-secondary text-center">
                 {stat.label}
               </p>
             </div>

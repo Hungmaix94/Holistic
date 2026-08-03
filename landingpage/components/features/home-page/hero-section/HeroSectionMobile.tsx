@@ -20,11 +20,9 @@ export default function HeroSectionMobile() {
         />
       </div>
 
-      {/* Ellipse moved to hero section level */}
-      <HeroEllipse style={{ top: 'calc(730/1215 * 100%)' }} />
-
       {/* Banner Container */}
       <div className="absolute bottom-0 w-full flex flex-col items-center gap-7.5 py-base-vertical px-base-pading-2">
+        <HeroEllipse className="top-0" />
         <HeroBannerText />
         {/* Div mới có độ cao 256px */}
           <HeroStats />
