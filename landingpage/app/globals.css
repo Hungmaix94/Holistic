@@ -2,11 +2,11 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 
-@import './tokens/semantic-colors.css';
-@import './tokens/spacing-radius.css';
-@import './tokens/typography.css';
-@import './tokens/token-colors.css';
-@import './tokens/typeface.css';
+@import '../styles/globals/semantic-colors.css';
+@import '../styles/globals/spacing-radius.css';
+@import '../styles/globals/typography.css';
+@import '../styles/globals/token-colors.css';
+@import '../styles/globals/typeface.css';
 
 @font-face {
   font-family: 'Alan Sans';
