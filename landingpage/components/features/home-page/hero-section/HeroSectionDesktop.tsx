@@ -7,8 +7,8 @@ import DesktopImageContainerBackground from '@/components/assets/background/Desk
 export default function HeroSectionDesktop() {
   return (
     <section 
-      aria-label="HolisticVN Hero Banner Desktop" 
-      className="relative w-full aspect-[1440/1215] overflow-hidden flex flex-col justify-end"
+      aria-label="HolisticVN Hero Banner" 
+      className="relative w-full aspect-1440/1215 overflow-hidden flex flex-col justify-end"
     >
       {/* Background Image */}
       <div className="absolute inset-0 -z-10 w-full h-full">
@@ -18,9 +18,11 @@ export default function HeroSectionDesktop() {
         />
       </div>
 
+      {/* Ellipse moved to hero section level */}
+      <HeroEllipse style={{ top: 'calc(555/1215 * 100%)' }} />
+
       {/* Banner Container */}
-      <div className="absolute bottom-0 w-full flex flex-col items-center pt-[203px] pb-[200px] px-base-pading-2 gap-base-7xl">
-        <HeroEllipse />
+      <div className="absolute bottom-0 w-full flex flex-col items-center pb-30.25 px-base-pading-2 gap-base-7xl">
         <HeroBannerText />
         <HeroStats />
       </div>

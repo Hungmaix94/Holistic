@@ -38,11 +38,12 @@ export default function ServiceItem({ title, description, isExpanded, onToggle }
 
       <div className="mt-base-l w-full">
         {isExpanded ? (
+
           <p className="text-subheading-sh4 text-static-content-secondary">
             {description}
           </p>
         ) : (
-          <div className="h-[2px] w-full bg-static-border-secondary" />
+          <div className="h-0.5 w-full bg-static-border-secondary" />
         )}
       </div>
     </div>
