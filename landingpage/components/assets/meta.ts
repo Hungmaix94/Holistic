@@ -2,7 +2,7 @@ import {
   ImageContainerBackground,
   DesktopImageContainerBackground,
 } from './background'
-import { ExpandIcon1Icon, ExpandIcon } from './icon'
+import { ExpandIcon1Icon, ExpandIcon, DotIcon, Staricon } from './icon'
 import {
   Group11Image,
   Group21Image,
@@ -38,6 +38,8 @@ export const ASSET_META = [
     colorsCount: 1,
   },
   { name: 'ExpandIcon', component: ExpandIcon, group: 'icon', colorsCount: 1 },
+  { name: 'Doticon', component: DotIcon, group: 'icon', colorsCount: 1 },
+  { name: 'Staricon', component: Staricon, group: 'icon', colorsCount: 1 },
   {
     name: 'Group11Image',
     component: Group11Image,

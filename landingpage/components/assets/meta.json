@@ -83,5 +83,10 @@
     "name": "Doticon",
     "group": "icon",
     "colorsCount": 1
+  },
+  {
+    "name": "Staricon",
+    "group": "icon",
+    "colorsCount": 1
   }
 ]
