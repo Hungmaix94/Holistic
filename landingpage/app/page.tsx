@@ -1,12 +1,9 @@
-import { SiteFooter } from '@/components/home/site-footer'
-import { SiteHeader } from '@/components/home/site-header'
+import { WhyUs } from '@/components/home/why-us'
 
 export default function Home() {
   return (
-    <>
-      <SiteHeader />
-      <main id="main-content" className="flex-1" />
-      <SiteFooter />
-    </>
+    <main id="main-content">
+      <WhyUs />
+    </main>
   )
 }
