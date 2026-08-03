@@ -1,0 +1,30 @@
+/* tokens/typeface.css */
+@theme inline {
+  --font-display: var(--typeface-content-family-display);
+  --font-heading: var(--typeface-content-family-heading);
+  --font-sub-heading: var(--typeface-content-family-sub-heading);
+  --font-paragraph: var(--typeface-content-family-paragraph);
+  --font-caption: var(--typeface-content-family-caption);
+  --font-weight-typeface-content-font-weight-semibold: var(--typeface-content-font-weight-semibold);
+  --font-weight-typeface-content-font-weight-bold: var(--typeface-content-font-weight-bold);
+  --font-weight-typeface-content-font-weight-medium: var(--typeface-content-font-weight-medium);
+  --font-weight-typeface-content-font-weight-regular: var(--typeface-content-font-weight-regular);
+  --font-typeface-button-family-button: var(--typeface-button-family-button);
+  --font-weight-typeface-button-font-weight-bold: var(--typeface-button-font-weight-bold);
+  --font-weight-typeface-button-font-weight-regular: var(--typeface-button-font-weight-regular);
+}
+
+:root {
+  --typeface-content-family-display: 'Alan Sans Variable', sans-serif;
+  --typeface-content-family-heading: 'Alan Sans Variable', sans-serif;
+  --typeface-content-family-sub-heading: 'Alan Sans Variable', sans-serif;
+  --typeface-content-family-paragraph: var(--font-inter), sans-serif;
+  --typeface-content-family-caption: var(--font-inter), sans-serif;
+  --typeface-content-font-weight-semibold: 600;
+  --typeface-content-font-weight-bold: 700;
+  --typeface-content-font-weight-medium: 500;
+  --typeface-content-font-weight-regular: 400;
+  --typeface-button-family-button: var(--font-inter), sans-serif;
+  --typeface-button-font-weight-bold: 700;
+  --typeface-button-font-weight-regular: 400;
+}

@@ -1,0 +1,66 @@
+/* tokens/typography.css */
+@theme inline {
+  --text-line-height-120: var(--line-height-120);
+  --text-line-height-130: var(--line-height-130);
+  --text-line-height-150: var(--line-height-150);
+  --text-typography-font-size-button-b1: var(--typography-font-size-button-b1);
+  --text-typography-font-size-button-b2: var(--typography-font-size-button-b2);
+  --text-typography-font-size-button-b3: var(--typography-font-size-button-b3);
+  --text-typography-font-size-caption-c1: var(--typography-font-size-caption-c1);
+  --text-typography-font-size-caption-c2: var(--typography-font-size-caption-c2);
+  --text-typography-font-size-display-d: var(--typography-font-size-display-d);
+  --text-typography-font-size-heading-h1: var(--typography-font-size-heading-h1);
+  --text-typography-font-size-heading-h2: var(--typography-font-size-heading-h2);
+  --text-typography-font-size-heading-h3: var(--typography-font-size-heading-h3);
+  --text-typography-font-size-heading-h4: var(--typography-font-size-heading-h4);
+  --text-typography-font-size-heading-h5: var(--typography-font-size-heading-h5);
+  --text-typography-font-size-paragraph-p: var(--typography-font-size-paragraph-p);
+  --text-typography-font-size-subheading-sh1: var(--typography-font-size-subheading-sh1);
+  --text-typography-font-size-subheading-sh2: var(--typography-font-size-subheading-sh2);
+  --text-typography-font-size-subheading-sh3: var(--typography-font-size-subheading-sh3);
+  --text-typography-font-size-subheading-sh4: var(--typography-font-size-subheading-sh4);
+}
+
+:root {
+    --line-height-120: 120%;
+    --line-height-130: 130%;
+    --line-height-150: 150%;
+    --typography-font-size-button-b1: 14px;
+    --typography-font-size-button-b2: 16px;
+    --typography-font-size-button-b3: 12px;
+    --typography-font-size-caption-c1: 12px;
+    --typography-font-size-caption-c2: 11px;
+    --typography-font-size-display-d: 120px;
+    --typography-font-size-heading-h1: 48px;
+    --typography-font-size-heading-h2: 40px;
+    --typography-font-size-heading-h3: 32px;
+    --typography-font-size-heading-h4: 28px;
+    --typography-font-size-heading-h5: 24px;
+    --typography-font-size-paragraph-p: 14px;
+    --typography-font-size-subheading-sh1: 20px;
+    --typography-font-size-subheading-sh2: 18px;
+    --typography-font-size-subheading-sh3: 16px;
+    --typography-font-size-subheading-sh4: 14px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --typography-font-size-button-b1: 18px;
+    --typography-font-size-button-b2: 14px;
+    --typography-font-size-caption-c1: 14px;
+    --typography-font-size-caption-c2: 12px;
+    --typography-font-size-display-d: 220px;
+    --typography-font-size-heading-h1: 80px;
+    --typography-font-size-heading-h2: 65px;
+    --typography-font-size-heading-h3: 54px;
+    --typography-font-size-heading-h4: 42px;
+    --typography-font-size-heading-h5: 30px;
+    --typography-font-size-paragraph-p: 16px;
+    --typography-font-size-subheading-sh1: 26px;
+    --typography-font-size-subheading-sh2: 22px;
+    --typography-font-size-subheading-sh3: 18px;
+    --typography-font-size-subheading-sh4: 16px;
+  }
+}
+
+
