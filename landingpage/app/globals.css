@@ -56,6 +56,16 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+@theme {
+  --container-page: 1170px;
+}
+
+@utility page-container {
+  width: calc(100% - 30px);
+  max-width: var(--container-page);
+  margin-inline: auto;
+}
+
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -703,9 +713,7 @@
 
 .header-inner {
   display: flex;
-  width: min(100% - 48px, 1170px);
   height: 85px;
-  margin-inline: auto;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
@@ -887,14 +895,11 @@
 .contact-shell {
   position: relative;
   z-index: 1;
-  padding: 0 24px;
 }
 
 .contact-card {
   box-sizing: border-box;
-  width: min(100%, 1170px);
   min-height: 708px;
-  margin-inline: auto;
   border-radius: 40px 150px 40px 40px;
   background: #f0f2f7;
   padding: 80px 70px;
@@ -1088,7 +1093,7 @@
   min-height: 1152px;
   margin-top: -433px;
   background: linear-gradient(180deg, rgb(255 255 255 / 0%), #31bbac 54.808%);
-  padding: 652px max(24px, calc((100vw - 1170px) / 2)) 48px;
+  padding: 652px 0 48px;
   color: #fff;
 }
 
@@ -1097,6 +1102,10 @@
   width: 276px;
   height: auto;
   margin-inline: auto;
+}
+
+.footer-content {
+  color: inherit;
 }
 
 .footer-navigation {
@@ -1142,7 +1151,6 @@
 
 @media (max-width: 1024px) {
   .header-inner {
-    width: min(100% - 30px, 1280px);
     height: 55px;
   }
 
@@ -1230,10 +1238,6 @@
 }
 
 @media (max-width: 560px) {
-  .contact-shell {
-    padding: 0 15px;
-  }
-
   .contact-card {
     min-height: 0;
     border-radius: 20px 80px 20px 20px;
@@ -1311,7 +1315,7 @@
   .footer-gradient {
     min-height: 1152px;
     margin-top: -533px;
-    padding: 646px 15px 24px;
+    padding: 646px 0 24px;
   }
 
   .footer-mark {

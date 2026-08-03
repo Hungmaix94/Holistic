@@ -104,7 +104,7 @@ export function SiteFooter() {
         className="contact-shell"
         aria-labelledby="contact-title"
       >
-        <div className="contact-card">
+        <div className="contact-card page-container">
           <h2 id="contact-title">
             <span>Contact</span> now
           </h2>
@@ -179,24 +179,29 @@ export function SiteFooter() {
         </div>
       </section>
       <div className="footer-gradient">
-        <img
-          src="/holistic/footer-mark.svg"
-          alt="Holistic Care and Services"
-          className="footer-mark"
-        />
-        <div className="footer-navigation">
-          <img src="/holistic/footer-divider.svg" alt="" />
-          <nav aria-label="Footer navigation">
-            {links.map(label => (
-              <a href={`#${label.toLowerCase().replace(' ', '-')}`} key={label}>
-                {label}
-              </a>
-            ))}
-          </nav>
-        </div>
-        <div className="legal">
-          <span>ABN: 37 691 320 304</span>
-          <span>© 2026 HolisticVN. All rights reserved.</span>
+        <div className="footer-content page-container">
+          <img
+            src="/holistic/footer-mark.svg"
+            alt="Holistic Care and Services"
+            className="footer-mark"
+          />
+          <div className="footer-navigation">
+            <img src="/holistic/footer-divider.svg" alt="" />
+            <nav aria-label="Footer navigation">
+              {links.map(label => (
+                <a
+                  href={`#${label.toLowerCase().replace(' ', '-')}`}
+                  key={label}
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+          </div>
+          <div className="legal">
+            <span>ABN: 37 691 320 304</span>
+            <span>© 2026 HolisticVN. All rights reserved.</span>
+          </div>
         </div>
       </div>
     </footer>
