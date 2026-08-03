@@ -1,48 +1,52 @@
 'use client'
 
 import { useLayoutEffect, useRef, useState, type UIEvent } from 'react'
+import { useHorizontalDrag } from './use-horizontal-drag'
 
 const cards = [
   {
     image: '/holistic/our-team/team-1.png',
-    title: 'Vietnamese Values',
-    description: 'Deep respect, warmth, and family-oriented',
+    title: 'Linh Tran (Suzy)',
+    role: 'Director / Senior NDIS Support Coordinator',
+    qualifications:
+      'Dip. Counselling, Dip. Community Services, Cert III Early Childhood Intervention',
   },
   {
     image: '/holistic/our-team/team-2.png',
-    title: 'Vietnamese Values',
-    description: 'Deep respect, warmth, and family-oriented',
+    title: 'Uyen Bui',
+    role: 'Office Manager, Allied Health Assistant kiêm Early Childhood Educator',
+    qualifications:
+      'Dip. Community Services, Cert III Early Childhood Intervention',
   },
   {
     image: '/holistic/our-team/team-3.png',
-    title: 'Vietnamese Values',
-    description: 'Deep respect, warmth, and family-oriented',
+    title: 'Nhi Bui (Chillae)',
+    role: 'Social Services Manager',
+    qualifications: 'Master of Social Work, Bachelor of Social Science',
   },
 ] as const
 
-const initialCardIndex = 1
-const initialPaginationIndex = 0
+const initialIndex = 0
 
 export function OurTeam() {
   const viewportRef = useRef<HTMLDivElement>(null)
   const initialScrollFramesRef = useRef<number[]>([])
   const isInitializingRef = useRef(false)
-  const [activeIndex, setActiveIndex] = useState(initialPaginationIndex)
+  const [activeIndex, setActiveIndex] = useState(initialIndex)
+  const { isDragging, ...dragEvents } = useHorizontalDrag()
 
   useLayoutEffect(() => {
     if (!window.matchMedia('(max-width: 1023px)').matches) return
 
     const viewport = viewportRef.current
     const card =
-      viewport?.querySelectorAll<HTMLElement>('[data-team-card]')[
-        initialCardIndex
-      ]
+      viewport?.querySelectorAll<HTMLElement>('[data-team-card]')[initialIndex]
     if (!viewport || !card) return
 
     const targetOffset =
       card.offsetLeft - (viewport.clientWidth - card.offsetWidth) / 2
     isInitializingRef.current = true
-    setActiveIndex(initialPaginationIndex)
+    setActiveIndex(initialIndex)
     viewport.scrollLeft = Math.max(
       0,
       Math.min(targetOffset, viewport.scrollWidth - viewport.clientWidth)
@@ -102,6 +106,7 @@ export function OurTeam() {
   return (
     <section
       className="our-team"
+      data-visual-section="our-team"
       id="our-team"
       aria-labelledby="our-team-title"
     >
@@ -120,23 +125,38 @@ export function OurTeam() {
       <div className="our-team-cards-shell">
         <div
           className="our-team-cards-viewport"
+          data-visual-role="viewport"
           ref={viewportRef}
           role="region"
           aria-label="Our team"
+          data-dragging={isDragging ? 'true' : undefined}
+          {...dragEvents}
           onScroll={(event: UIEvent<HTMLDivElement>) => {
             if (!isInitializingRef.current) syncActiveIndex(event.currentTarget)
           }}
         >
-          <div className="our-team-cards">
-            {cards.map(card => (
+          <div className="our-team-cards" data-visual-role="track">
+            {cards.map((card, index) => (
               <article
                 className="our-team-card"
+                data-active={index === activeIndex ? 'true' : undefined}
+                data-drag-snap
                 data-team-card
+                data-visual-role="card"
                 key={card.image}
               >
-                <img src={card.image} alt="" />
+                <img
+                  data-visual-role="image"
+                  src={card.image}
+                  alt=""
+                  draggable={false}
+                />
                 <h3>{card.title}</h3>
-                <p>{card.description}</p>
+                <p>
+                  {card.role}.
+                  <br />
+                  Bằng cấp: {card.qualifications}.
+                </p>
               </article>
             ))}
           </div>
@@ -146,6 +166,7 @@ export function OurTeam() {
             <button
               aria-current={index === activeIndex ? 'true' : undefined}
               aria-label={`Show team card ${index + 1}`}
+              data-visual-role="pagination-dot"
               key={card.image}
               onClick={() => scrollToCard(index)}
               type="button"

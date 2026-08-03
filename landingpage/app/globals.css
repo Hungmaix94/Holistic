@@ -305,17 +305,34 @@
     scrollbar-width: none;
     scroll-padding-inline: calc((100% - 270px) / 2);
     scroll-snap-type: x mandatory;
-    touch-action: pan-x;
+    cursor: grab;
+    touch-action: pan-y;
   }
 
   .our-team-cards-viewport::-webkit-scrollbar {
     display: none;
   }
 
+  .our-team-cards-viewport[data-dragging='true'] {
+    cursor: grabbing;
+  }
+
+  .our-team-cards-viewport[data-dragging='true'],
+  .our-team-cards-viewport[data-inertia='true'] {
+    scroll-snap-type: none;
+  }
+
   .our-team-cards {
     width: 898px;
     gap: 44px;
     padding-inline: 0;
+  }
+
+  @media (max-width: 898px) {
+    .our-team-cards {
+      width: max-content;
+      padding-inline: calc((100vw - 270px) / 2);
+    }
   }
 
   .our-team-card {
