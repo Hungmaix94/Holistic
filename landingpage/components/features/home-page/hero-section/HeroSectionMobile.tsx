@@ -10,7 +10,7 @@ export default function HeroSectionMobile() {
     // aria-label giúp trình đọc màn hình hiểu rõ hơn.
     <section 
       aria-label="HolisticVN Hero Banner" 
-      className="relative w-full aspect-[393/902] overflow-hidden flex flex-col justify-end"
+      className="relative w-full aspect-393/902 overflow-hidden flex flex-col justify-end"
     >
       {/* Background Image */}
       <div className="absolute inset-0 -z-10 w-full h-full">
@@ -21,8 +21,8 @@ export default function HeroSectionMobile() {
       </div>
 
       {/* Banner Container */}
-      <div className="absolute bottom-0 w-full flex flex-col items-center gap-[30px] py-base-vertical px-base-pading-2">
-        <HeroEllipse />
+      <div className="absolute bottom-0 w-full flex flex-col items-center gap-7.5 py-base-vertical px-base-pading-2">
+        <HeroEllipse className="top-0" />
         <HeroBannerText />
         {/* Div mới có độ cao 256px */}
           <HeroStats />
