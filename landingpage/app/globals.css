@@ -211,6 +211,17 @@
   max-width: 100%;
 }
 
+.why-us-cards-viewport,
+.our-team-cards-viewport {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.why-us-cards-viewport img,
+.our-team-cards-viewport img {
+  -webkit-user-drag: none;
+}
+
 .our-team-cards {
   display: flex;
   align-items: flex-start;
@@ -409,17 +420,15 @@
   --why-us-page-gutter: max(15px, calc((100vw - 1170px) / 2));
   box-sizing: border-box;
   width: 100%;
-  overflow-x: auto;
+  overflow: hidden;
   overflow-y: hidden;
   padding-inline: var(--why-us-page-gutter);
-  scroll-padding-inline: var(--why-us-page-gutter);
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  touch-action: pan-x;
+  cursor: grab;
+  touch-action: pan-y;
 }
 
-.why-us-cards-viewport::-webkit-scrollbar {
-  display: none;
+.why-us-cards-viewport[data-dragging='true'] {
+  cursor: grabbing;
 }
 
 .why-us-cards {
@@ -428,6 +437,7 @@
   flex-shrink: 0;
   align-items: center;
   gap: 30px;
+  will-change: transform;
 }
 
 .why-us-card {
@@ -577,7 +587,6 @@
 
 .why-us-cards-viewport {
   padding-inline: 0;
-  scroll-padding-inline: 0;
 }
 
 @media (max-width: 767px) {
@@ -608,7 +617,6 @@
 
   .why-us-cards-viewport {
     padding-inline: 0;
-    scroll-padding-inline: 0;
   }
 
   .why-us-cards {

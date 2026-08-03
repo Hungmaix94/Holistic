@@ -1,6 +1,12 @@
 'use client'
 
-import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import {
+  useCallback,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type PointerEvent,
+} from 'react'
 
 type Card = {
   id: string
@@ -55,206 +61,286 @@ const cards: readonly Card[] = [
 const dotCount = 4
 const autoplayDelay = 3200
 const resumeDelay = 3200
-const carouselCopies = [0, 1, 2] as const
+const carouselCopies = [0, 1, 2, 3, 4] as const
+const dragThreshold = 5
+const flickVelocity = 0.25
 
-function jumpTo(viewport: HTMLDivElement, left: number) {
-  viewport.style.scrollBehavior = 'auto'
-  viewport.scrollTo({ left })
-  viewport.style.removeProperty('scroll-behavior')
-}
+const modulo = (value: number, divisor: number) =>
+  ((value % divisor) + divisor) % divisor
 
-function visibleCards(viewport: HTMLDivElement, copy?: number) {
-  return [...viewport.querySelectorAll<HTMLElement>('.why-us-card')].filter(
-    card =>
-      card.offsetWidth > 0 &&
-      (copy === undefined || Number(card.dataset.carouselCopy) === copy)
-  )
-}
-
-function cardLeft(viewport: HTMLDivElement, card: HTMLElement) {
-  if (window.matchMedia('(max-width: 767px)').matches)
-    return card.offsetLeft - (viewport.clientWidth - card.offsetWidth) / 2
-
-  const gutter =
-    Number.parseFloat(getComputedStyle(viewport).scrollPaddingLeft) || 0
-  return card.offsetLeft - gutter
-}
-
-function closestCard(viewport: HTMLDivElement) {
-  const cards = visibleCards(viewport)
-  if (!cards.length) return null
-  return cards.reduce((closest, card) =>
-    Math.abs(cardLeft(viewport, card) - viewport.scrollLeft) <
-    Math.abs(cardLeft(viewport, closest) - viewport.scrollLeft)
-      ? card
-      : closest
-  )
-}
-
-function matchingCard(
-  viewport: HTMLDivElement,
-  card: HTMLElement,
-  copy: number
-) {
-  return viewport.querySelector<HTMLElement>(
-    `[data-carousel-copy="${copy}"][data-card-index="${card.dataset.cardIndex}"]`
-  )
-}
-
-function modulo(value: number, divisor: number) {
-  return ((value % divisor) + divisor) % divisor
-}
+const floorDiv = (value: number, divisor: number) => Math.floor(value / divisor)
 
 export function WhyUs() {
   const viewportRef = useRef<HTMLDivElement>(null)
-  const physicalCursorRef = useRef<HTMLElement | null>(null)
-  const dotCursorRef = useRef(0)
-  const pausedRef = useRef(false)
-  const controlledNavigationRef = useRef(false)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const geometryRef = useRef({
+    cycle: 0,
+    points: [] as number[],
+    alignment: 0,
+    origin: 0,
+  })
+  const positionRef = useRef(0)
+  const logicalIndexRef = useRef(0)
+  const frameRef = useRef<number | undefined>(undefined)
   const autoplayTimerRef = useRef<number | undefined>(undefined)
   const resumeTimerRef = useRef<number | undefined>(undefined)
-  const settleTimerRef = useRef<number | undefined>(undefined)
-  const scheduleAutoplayRef = useRef<(() => void) | null>(null)
+  const moveToRef = useRef<(index: number) => void>(() => {})
+  const scheduleAutoplayRef = useRef<() => void>(() => {})
+  const pausedRef = useRef(false)
+  const interactionRef = useRef<{
+    axis: 'horizontal' | 'vertical' | null
+    pointerId: number
+    position: number
+    startX: number
+    startY: number
+    lastX: number
+    lastTime: number
+    velocity: number
+  } | null>(null)
   const [activeDot, setActiveDot] = useState(0)
+  const [activeCardIndex, setActiveCardIndex] = useState(1)
 
-  const moveBy = useCallback((delta: number, targetDot?: number) => {
+  const applyPosition = useCallback((position: number) => {
     const viewport = viewportRef.current
-    if (!viewport || !delta) return false
-
-    const current = physicalCursorRef.current?.offsetWidth
-      ? physicalCursorRef.current
-      : closestCard(viewport)
-    const middleCards = visibleCards(viewport, 1)
-    if (!current || !middleCards.length) return false
-
-    const middleCurrent = matchingCard(viewport, current, 1)
-    const middleIndex = middleCards.indexOf(middleCurrent as HTMLElement)
-    if (middleIndex < 0) return false
-
-    // Keep the animated destination in copy 1; the invisible jump preserves
-    // the visible card while the three copies make the track circular.
-    const sourceCopy =
-      middleIndex + delta < 0
-        ? 2
-        : middleIndex + delta >= middleCards.length
-          ? 0
-          : 1
-    const source = matchingCard(viewport, current, sourceCopy)
-    if (!source || !source.offsetWidth) return false
-    if (source !== current) jumpTo(viewport, cardLeft(viewport, source))
-
-    const allCards = visibleCards(viewport)
-    const sourceIndex = allCards.indexOf(source)
-    const target = allCards[sourceIndex + delta]
-    if (!target) return false
-
-    physicalCursorRef.current = target
-    const nextDot = targetDot ?? modulo(dotCursorRef.current + delta, dotCount)
-    dotCursorRef.current = nextDot
-    setActiveDot(nextDot)
-    controlledNavigationRef.current = true
-    if (settleTimerRef.current) window.clearTimeout(settleTimerRef.current)
-    settleTimerRef.current = window.setTimeout(() => {
-      controlledNavigationRef.current = false
-    }, 700)
-    viewport.scrollTo({ left: cardLeft(viewport, target), behavior: 'smooth' })
-    return true
+    const track = trackRef.current
+    const { alignment, cycle, origin } = geometryRef.current
+    if (!viewport || !track || !cycle) return
+    positionRef.current = position
+    track.style.transform = `translate3d(${alignment - origin - 2 * cycle - modulo(position, cycle)}px, 0, 0)`
+    viewport.dataset.logicalPosition = String(position)
   }, [])
 
-  const pauseAutoplay = () => {
+  const positionForIndex = useCallback((index: number) => {
+    const { cycle, points } = geometryRef.current
+    if (!cycle || !points.length) return positionRef.current
+    const cardIndex = modulo(index + 1, cards.length)
+    return floorDiv(index + 1, cards.length) * cycle + points[cardIndex]
+  }, [])
+
+  const nearestIndex = useCallback((position: number) => {
+    const { cycle, points } = geometryRef.current
+    if (!cycle || !points.length) return logicalIndexRef.current
+    const cycleAtPosition = Math.floor(position / cycle)
+    let nearest = logicalIndexRef.current
+    let nearestDistance = Number.POSITIVE_INFINITY
+    for (
+      let copy = cycleAtPosition - 1;
+      copy <= cycleAtPosition + 1;
+      copy += 1
+    ) {
+      points.forEach((point, cardIndex) => {
+        const index = copy * cards.length + cardIndex - 1
+        const distance = Math.abs(copy * cycle + point - position)
+        if (distance < nearestDistance) {
+          nearest = index
+          nearestDistance = distance
+        }
+      })
+    }
+    return nearest
+  }, [])
+
+  const stopAnimation = useCallback(() => {
+    if (frameRef.current) window.cancelAnimationFrame(frameRef.current)
+    frameRef.current = undefined
+    viewportRef.current?.removeAttribute('data-inertia')
+  }, [])
+
+  const pauseAutoplay = useCallback(() => {
     pausedRef.current = true
     if (autoplayTimerRef.current) window.clearTimeout(autoplayTimerRef.current)
     if (resumeTimerRef.current) window.clearTimeout(resumeTimerRef.current)
-  }
+  }, [])
 
-  const resumeAutoplay = () => {
+  const resumeAutoplay = useCallback(() => {
     if (resumeTimerRef.current) window.clearTimeout(resumeTimerRef.current)
     resumeTimerRef.current = window.setTimeout(() => {
       pausedRef.current = false
-      scheduleAutoplayRef.current?.()
+      scheduleAutoplayRef.current()
     }, resumeDelay)
-  }
+  }, [])
 
-  const goTo = (dotIndex: number) => {
-    pauseAutoplay()
-    const delta = dotIndex - dotCursorRef.current
-    if (delta) moveBy(delta, dotIndex)
-    resumeAutoplay()
-  }
+  const finishAt = useCallback((index: number) => {
+    logicalIndexRef.current = index
+    setActiveDot(modulo(index, dotCount))
+    setActiveCardIndex(modulo(index + 1, cards.length))
+    viewportRef.current?.setAttribute('data-logical-index', String(index))
+  }, [])
+
+  const moveTo = useCallback(
+    (index: number, from = positionRef.current) => {
+      const viewport = viewportRef.current
+      const target = positionForIndex(index)
+      if (!viewport) return
+      stopAnimation()
+      const distance = target - from
+      if (
+        Math.abs(distance) < 1 ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        applyPosition(target)
+        finishAt(index)
+        return
+      }
+      viewport.dataset.inertia = 'true'
+      const duration = Math.max(140, Math.min(500, Math.abs(distance) * 0.35))
+      const started = performance.now()
+      const tick = (now: number) => {
+        const progress = Math.min(1, (now - started) / duration)
+        applyPosition(from + distance * (1 - (1 - progress) ** 3))
+        if (progress === 1) {
+          applyPosition(target)
+          finishAt(index)
+          stopAnimation()
+          resumeAutoplay()
+        } else frameRef.current = requestAnimationFrame(tick)
+      }
+      frameRef.current = requestAnimationFrame(tick)
+    },
+    [applyPosition, finishAt, positionForIndex, resumeAutoplay, stopAnimation]
+  )
+
+  const scheduleAutoplay = useCallback(() => {
+    if (
+      pausedRef.current ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
+      return
+    if (autoplayTimerRef.current) window.clearTimeout(autoplayTimerRef.current)
+    autoplayTimerRef.current = window.setTimeout(() => {
+      autoplayTimerRef.current = undefined
+      if (!pausedRef.current) moveToRef.current(logicalIndexRef.current + 1)
+      scheduleAutoplayRef.current()
+    }, autoplayDelay)
+  }, [])
+
+  useLayoutEffect(() => {
+    moveToRef.current = moveTo
+    scheduleAutoplayRef.current = scheduleAutoplay
+  }, [moveTo, scheduleAutoplay])
 
   useLayoutEffect(() => {
     const viewport = viewportRef.current
-    if (!viewport) return
-
-    const setInitialPosition = () => {
-      const initialCard = viewport.querySelectorAll<HTMLElement>(
-        '[data-carousel-copy="1"]'
-      )[1]
-      if (initialCard) {
-        jumpTo(viewport, cardLeft(viewport, initialCard))
-        physicalCursorRef.current = initialCard
+    const track = trackRef.current
+    if (!viewport || !track) return
+    const measure = () => {
+      track.style.transform = 'none'
+      const middle = [
+        ...track.querySelectorAll<HTMLElement>('[data-carousel-copy="2"]'),
+      ]
+      if (middle.length < 2) return
+      const cardStyle = getComputedStyle(middle[0])
+      const origin = Number.parseFloat(cardStyle.marginLeft) || 0
+      const step =
+        middle[0].offsetWidth +
+        origin +
+        (Number.parseFloat(cardStyle.marginRight) || 0) +
+        (Number.parseFloat(getComputedStyle(track).gap) || 0)
+      const points = middle.map((_, index) => index * step)
+      geometryRef.current = {
+        cycle: step * cards.length,
+        points,
+        origin,
+        alignment: window.matchMedia('(max-width: 767px)').matches
+          ? (viewport.clientWidth - middle[0].offsetWidth) / 2
+          : 0,
       }
-      dotCursorRef.current = 0
-      setActiveDot(0)
+      applyPosition(positionForIndex(logicalIndexRef.current))
     }
-
-    setInitialPosition()
-    window.addEventListener('resize', setInitialPosition)
-    const syncManualScroll = () => {
-      if (controlledNavigationRef.current) {
-        controlledNavigationRef.current = false
-        return
-      }
-      const current = closestCard(viewport)
-      const previous = physicalCursorRef.current
-      if (!current || !previous) return
-
-      const cards = visibleCards(viewport)
-      const delta = cards.indexOf(current) - cards.indexOf(previous)
-      if (delta) {
-        dotCursorRef.current = modulo(dotCursorRef.current + delta, dotCount)
-        setActiveDot(dotCursorRef.current)
-      }
-
-      const middle = matchingCard(viewport, current, 1)
-      if (middle && middle.offsetWidth && middle !== current)
-        jumpTo(viewport, cardLeft(viewport, middle))
-      physicalCursorRef.current = middle?.offsetWidth ? middle : current
-    }
-    viewport.addEventListener('scrollend', syncManualScroll)
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-      return () => {
-        window.removeEventListener('resize', setInitialPosition)
-        viewport.removeEventListener('scrollend', syncManualScroll)
-      }
-
-    const scheduleAutoplay = () => {
-      if (pausedRef.current) return
-      if (autoplayTimerRef.current)
-        window.clearTimeout(autoplayTimerRef.current)
-      autoplayTimerRef.current = window.setTimeout(() => {
-        autoplayTimerRef.current = undefined
-        if (pausedRef.current) return
-        moveBy(1)
-        scheduleAutoplay()
-      }, autoplayDelay)
-    }
-
-    scheduleAutoplayRef.current = scheduleAutoplay
+    const observer = new ResizeObserver(measure)
+    observer.observe(viewport)
+    measure()
     scheduleAutoplay()
     return () => {
-      window.removeEventListener('resize', setInitialPosition)
-      viewport.removeEventListener('scrollend', syncManualScroll)
+      observer.disconnect()
+      stopAnimation()
       if (autoplayTimerRef.current)
         window.clearTimeout(autoplayTimerRef.current)
       if (resumeTimerRef.current) window.clearTimeout(resumeTimerRef.current)
-      if (settleTimerRef.current) window.clearTimeout(settleTimerRef.current)
-      scheduleAutoplayRef.current = null
     }
-  }, [moveBy])
+  }, [applyPosition, positionForIndex, scheduleAutoplay, stopAnimation])
+
+  const finishPointer = (
+    event: PointerEvent<HTMLDivElement>,
+    settle: boolean
+  ) => {
+    const interaction = interactionRef.current
+    if (!interaction || interaction.pointerId !== event.pointerId) return
+    interactionRef.current = null
+    const viewport = event.currentTarget
+    viewport.removeAttribute('data-dragging')
+    if (viewport.hasPointerCapture(event.pointerId))
+      viewport.releasePointerCapture(event.pointerId)
+    if (settle && interaction.axis === 'horizontal') {
+      const velocity = Math.max(-4, Math.min(4, interaction.velocity))
+      const projected =
+        positionRef.current +
+        (Math.abs(velocity) >= flickVelocity ? velocity * 260 : 0)
+      moveTo(nearestIndex(projected), positionRef.current)
+    } else resumeAutoplay()
+  }
+
+  const dragEvents = {
+    onPointerDown: (event: PointerEvent<HTMLDivElement>) => {
+      if (
+        !event.isPrimary ||
+        (event.pointerType === 'mouse' && event.button !== 0)
+      )
+        return
+      stopAnimation()
+      pauseAutoplay()
+      interactionRef.current = {
+        axis: null,
+        pointerId: event.pointerId,
+        position: positionRef.current,
+        startX: event.clientX,
+        startY: event.clientY,
+        lastX: event.clientX,
+        lastTime: event.timeStamp,
+        velocity: 0,
+      }
+      event.currentTarget.setPointerCapture(event.pointerId)
+    },
+    onPointerMove: (event: PointerEvent<HTMLDivElement>) => {
+      const interaction = interactionRef.current
+      if (!interaction || interaction.pointerId !== event.pointerId) return
+      const dx = event.clientX - interaction.startX
+      const dy = event.clientY - interaction.startY
+      if (!interaction.axis) {
+        if (Math.abs(dx) < dragThreshold && Math.abs(dy) < dragThreshold) return
+        interaction.axis =
+          Math.abs(dx) > Math.abs(dy) ? 'horizontal' : 'vertical'
+        if (interaction.axis === 'horizontal')
+          event.currentTarget.dataset.dragging = 'true'
+      }
+      if (interaction.axis !== 'horizontal') return
+      const elapsed = Math.max(1, event.timeStamp - interaction.lastTime)
+      interaction.velocity = (interaction.lastX - event.clientX) / elapsed
+      interaction.lastX = event.clientX
+      interaction.lastTime = event.timeStamp
+      event.preventDefault()
+      applyPosition(interaction.position - dx)
+    },
+    onPointerUp: (event: PointerEvent<HTMLDivElement>) =>
+      finishPointer(event, true),
+    onPointerCancel: (event: PointerEvent<HTMLDivElement>) =>
+      finishPointer(event, true),
+  }
+
+  const goTo = (dot: number) => {
+    pauseAutoplay()
+    moveTo(
+      logicalIndexRef.current + dot - modulo(logicalIndexRef.current, dotCount)
+    )
+  }
 
   return (
-    <section className="why-us" id="why-us" aria-labelledby="why-us-title">
+    <section
+      className="why-us"
+      data-visual-section="why-us"
+      id="why-us"
+      aria-labelledby="why-us-title"
+    >
       <header className="why-us-header">
         <h1 id="why-us-title">
           What Makes <span className="why-us-accent">HolisticVN</span> Different
@@ -271,11 +357,9 @@ export function WhyUs() {
           role="region"
           aria-label="Why us cards"
           tabIndex={0}
-          onPointerDown={pauseAutoplay}
-          onPointerUp={resumeAutoplay}
-          onPointerCancel={resumeAutoplay}
+          {...dragEvents}
         >
-          <div className="why-us-cards">
+          <div className="why-us-cards" ref={trackRef}>
             {carouselCopies.flatMap(copy =>
               cards.map((card, index) => (
                 <article
@@ -283,7 +367,10 @@ export function WhyUs() {
                   data-carousel-copy={copy}
                   data-card-id={card.id}
                   data-card-index={index}
-                  aria-hidden={copy === 1 ? undefined : true}
+                  data-active={
+                    copy === 2 && index === activeCardIndex ? 'true' : undefined
+                  }
+                  aria-hidden={copy === 2 ? undefined : true}
                   key={`${copy}-${card.id}`}
                 >
                   <div className="why-us-card-image">
@@ -291,13 +378,18 @@ export function WhyUs() {
                       className={`image-${card.id}`}
                       src={card.image}
                       alt=""
+                      draggable={false}
                     />
                   </div>
                   <div className="why-us-card-overlay" />
                   <div className="why-us-card-content">
                     <h2>{card.title}</h2>
                     <div className="why-us-card-copy">
-                      <img src="/holistic/why-us/line.svg" alt="" />
+                      <img
+                        src="/holistic/why-us/line.svg"
+                        alt=""
+                        draggable={false}
+                      />
                       <p>{card.description}</p>
                     </div>
                   </div>
@@ -325,6 +417,7 @@ export function WhyUs() {
                     : '/holistic/why-us/dot-default.svg'
                 }
                 alt=""
+                draggable={false}
               />
             </button>
           ))}
