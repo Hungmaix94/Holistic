@@ -10,7 +10,7 @@ export default function HeroSectionMobile() {
     // aria-label giúp trình đọc màn hình hiểu rõ hơn.
     <section 
       aria-label="HolisticVN Hero Banner" 
-      className="relative w-full aspect-393/902 overflow-hidden flex flex-col justify-end"
+      className="relative w-full aspect-393/1215 overflow-hidden flex flex-col justify-end"
     >
       {/* Background Image */}
       <div className="absolute inset-0 -z-10 w-full h-full">

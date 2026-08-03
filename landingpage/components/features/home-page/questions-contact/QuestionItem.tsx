@@ -19,9 +19,9 @@ export default function QuestionItem({ title, content, imageMobile, imageDesktop
   const dividerColor = isOdd ? 'bg-static-border-primary' : 'bg-static-border-secondary';
 
   return (
-    <div className="flex flex-col md:flex-row gap-base-l md:gap-8 w-full">
+    <div className="flex flex-col md:flex-row gap-base-l w-full md:h-[calc(345/1440*100cqw)]">
       {/* Card Part - Left on Desktop, Top on Mobile */}
-      <div className={`order-1 md:order-1 w-full md:w-1/2 p-base-3xl flex flex-col items-start gap-base-l self-stretch rounded-xs rounded-tr-l min-h-50 ${bgClass}`}>
+      <div className={`order-1 md:order-1 w-full md:w-[calc(342/1440*100cqw)] p-base-3xl flex flex-col items-start gap-base-l self-stretch rounded-xs rounded-tr-l min-h-50 ${bgClass}`}>
         <div className="flex flex-col gap-base-s w-full">
           <h3 className={`text-subheading-sh3 ${titleColor}`}>{title}</h3>
           <div className={`w-full h-px ${dividerColor}`} />
@@ -30,13 +30,13 @@ export default function QuestionItem({ title, content, imageMobile, imageDesktop
       </div>
 
       {/* Image Part - Right on Desktop, Bottom on Mobile */}
-      <div className="order-2 md:order-2 w-full md:w-1/2 flex flex-col">
+      <div className="order-2 md:order-2 w-full md:w-[calc(205/1440*100cqw)] flex flex-col h-full">
         {/* Mobile Image */}
         <div className="md:hidden w-full aspect-342/205 rounded-circle overflow-hidden relative">
           <Image src={imageMobile} alt={title} fill className="object-cover" />
         </div>
         {/* Desktop Image */}
-        <div className="hidden md:flex w-full aspect-450/737 rounded-circle overflow-hidden relative h-full">
+        <div className="hidden md:flex w-full rounded-circle overflow-hidden relative h-full">
           <Image src={imageDesktop} alt={title} fill className="object-cover" />
         </div>
       </div>

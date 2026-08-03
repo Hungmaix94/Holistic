@@ -8,6 +8,10 @@ import QuestionItem from './QuestionItem';
 import { QUESTIONS_CONTACT_DATA } from './constants';
 import { DotIcon } from '../../../assets/icon';
 
+// Duplicate slides to ensure smooth infinite loop even with very few items
+const ORIGINAL_LENGTH = QUESTIONS_CONTACT_DATA.length;
+const SLIDES_DATA = Array(10).fill(QUESTIONS_CONTACT_DATA).flat();
+
 export default function QuestionsContact() {
   const [emblaRef, emblaApi] = useEmblaCarousel(
     { loop: true, align: 'start' }, 
@@ -16,14 +20,14 @@ export default function QuestionsContact() {
   
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const onSelect = useCallback(() => {
-    if (!emblaApi) return;
-    setActiveIndex(emblaApi.selectedScrollSnap());
-  }, [emblaApi]);
-
   useEffect(() => {
     if (!emblaApi) return;
     
+    const onSelect = () => {
+      setActiveIndex(emblaApi.selectedScrollSnap());
+    };
+
+    onSelect();
     emblaApi.on('select', onSelect);
     emblaApi.on('reInit', onSelect);
 
@@ -31,28 +35,31 @@ export default function QuestionsContact() {
       emblaApi.off('select', onSelect);
       emblaApi.off('reInit', onSelect);
     };
-  }, [emblaApi, onSelect]);
+  }, [emblaApi]);
 
   const handleDotClick = (index: number) => {
-    if (emblaApi) {
-      emblaApi.scrollTo(index);
-    }
+    if (!emblaApi) return;
+    const currentSlide = emblaApi.selectedScrollSnap();
+    const baseIndex = currentSlide - (currentSlide % ORIGINAL_LENGTH);
+    emblaApi.scrollTo(baseIndex + index);
   };
 
+  const activeDotIndex = activeIndex % ORIGINAL_LENGTH;
+
   return (
-    <section className="w-full py-base-vertical px-base-pading md:px-base-s lg:px-base-7xl xl:px-base-pading bg-static-background-secondary rounded-tr-2xl md:rounded-tr-xl lg:rounded-tr-2xl overflow-hidden">
+    <section className="w-full py-base-vertical px-base-pading md:px-base-s lg:px-base-7xl xl:px-base-pading bg-static-background-secondary overflow-hidden">
       <div className="flex flex-col gap-base-7xl w-full mx-auto">
         <Header />
         
         <div className="w-full flex flex-col gap-base-4xl">
           {/* Slider Viewport (Embla) */}
-          <div className="overflow-hidden" ref={emblaRef}>
+          <div className="overflow-hidden @container" ref={emblaRef}>
             {/* Slider Container */}
             <div className="flex">
-              {QUESTIONS_CONTACT_DATA.map((item, index) => (
+              {SLIDES_DATA.map((item, index) => (
                 <div 
-                  key={item.id} 
-                  className="w-full md:w-[85%] shrink-0 min-w-0 mr-10"
+                  key={`${item.id}-${index}`} 
+                  className="w-full md:w-max shrink-0 min-w-0 mr-10 md:mr-base-l"
                 >
                   <QuestionItem 
                     title={item.title}
@@ -74,7 +81,7 @@ export default function QuestionsContact() {
                 onClick={() => handleDotClick(index)}
                 aria-label={`Go to slide ${index + 1}`}
                 className={`transition-colors flex items-center justify-center ${
-                  index === activeIndex 
+                  index === activeDotIndex 
                     ? 'text-brand-color-h4-main' 
                     : 'text-global-colors-neutral-80'
                 }`}

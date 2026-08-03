@@ -20,12 +20,12 @@ export default function HomePage() {
       </div>
 
       {/* Stage Of Life Section */}
-      <div className="w-full mt-10">
+      <div className="w-full">
         <StageOfLife />
       </div>
 
       {/* Questions & Contact Section */}
-      <div className="w-full mt-10">
+      <div className="w-full">
         <QuestionsContact />
       </div>
     </div>
