@@ -753,9 +753,6 @@
 
 .talk-button,
 .contact-fields > button {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   border: 0;
   background: radial-gradient(
     ellipse 180% 260% at 45% 115%,
@@ -771,6 +768,29 @@
   color: #36383b;
 }
 
+.talk-button:hover,
+.contact-fields > button:hover {
+  background: radial-gradient(
+    ellipse 180% 260% at 45% 115%,
+    #e5fffc 67.308%,
+    #baf6f0 75.481%,
+    #8fede3 83.654%,
+    #64e4d7 91.827%,
+    #39dbca 100%
+  );
+}
+
+.talk-button > span,
+.contact-fields > button > span {
+  opacity: 0.9;
+}
+
+.talk-button:hover > span,
+.contact-fields > button:hover > span {
+  color: #000;
+  opacity: 0.8;
+}
+
 .talk-button {
   display: grid;
   width: 106px;
@@ -780,42 +800,7 @@
   font-family: var(--font-inter), Arial, sans-serif;
   font-size: 12px;
   line-height: 18px;
-  opacity: 0.9;
   text-decoration: none;
-}
-
-.talk-button::before,
-.contact-fields > button::before {
-  position: absolute;
-  z-index: -1;
-  background: rgb(255 255 255 / 72%);
-  content: '';
-  opacity: 0;
-  transition: opacity 0.3s linear;
-}
-
-.talk-button::before {
-  bottom: -55px;
-  left: 50%;
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
-  transform: translateX(-50%);
-}
-
-.contact-fields > button::before {
-  bottom: -190px;
-  left: 50%;
-  width: calc(100% + 180px);
-  height: 260px;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 45%);
-  transform: translateX(-50%);
-}
-
-.talk-button:hover::before,
-.contact-fields > button:hover::before {
-  opacity: 1;
 }
 
 .menu-button {
@@ -975,6 +960,7 @@
 
 .field-label span {
   color: #dc2626;
+  margin-left: 4px;
 }
 
 .field input:not(:placeholder-shown) + .field-label {

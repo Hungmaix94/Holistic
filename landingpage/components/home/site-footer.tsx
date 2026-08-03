@@ -20,8 +20,16 @@ const icon = (file: string) => (
 )
 const locationIcon = (
   <span className="location-icon" aria-hidden="true">
-    <img src="/holistic/map-marker-path.svg" alt="" />
-    <img src="/holistic/map-marker-dot.svg" alt="" />
+    <img
+      className="location-icon-body"
+      src="/holistic/map-marker-path.svg"
+      alt=""
+    />
+    <img
+      className="location-icon-dot"
+      src="/holistic/map-marker-dot.svg"
+      alt=""
+    />
   </span>
 )
 
@@ -39,7 +47,7 @@ function Field({
   error?: string
 }) {
   return (
-    <div className="field">
+    <div className="field" data-field={id}>
       <label className="sr-only" htmlFor={id}>
         {label}
       </label>
@@ -49,15 +57,14 @@ function Field({
           name={id}
           type={type}
           required={required}
-          placeholder={label}
+          placeholder=" "
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : undefined}
         />
-        {required && (
-          <span className="required-mark" aria-hidden="true">
-            *
-          </span>
-        )}
+        <span className="field-label" aria-hidden="true">
+          {label}
+          {required && <span>*</span>}
+        </span>
       </div>
       {error && (
         <p id={`${id}-error`} role="alert">
@@ -99,7 +106,7 @@ export function SiteFooter() {
         className="contact-shell"
         aria-labelledby="contact-title"
       >
-        <div className="contact-card">
+        <div className="contact-card page-container">
           <h2 id="contact-title">
             <span>Contact</span> now
           </h2>
@@ -121,7 +128,9 @@ export function SiteFooter() {
                   error={errors.phone}
                 />
                 <Field id="message" label="Messaged" error={errors.message} />
-                <button type="submit">Send to us</button>
+                <button type="submit">
+                  <span>Send to us</span>
+                </button>
               </div>
               <p className="sr-only" aria-live="polite">
                 {status}
@@ -169,31 +178,33 @@ export function SiteFooter() {
         </div>
       </section>
       <div className="footer-gradient">
-        <img
-          src="/holistic/footer-mark.svg"
-          alt="Holistic Care and Services"
-          className="footer-mark"
-        />
-        <div className="footer-navigation">
-          <img src="/holistic/footer-divider.svg" alt="" />
-          <nav aria-label="Footer navigation">
-            {links.map(link => (
-              <a
-                href={
-                  link === 'Contact'
-                    ? '#contact'
-                    : `#${link.toLowerCase().replace(' ', '-')}`
-                }
-                key={link}
-              >
-                {link}
-              </a>
-            ))}
-          </nav>
-        </div>
-        <div className="legal">
-          <span>ABN: 37 691 320 304</span>
-          <span>© 2026 HolisticVN. All rights reserved.</span>
+        <div className="footer-content page-container">
+          <img
+            src="/holistic/footer-mark.svg"
+            alt="Holistic Care and Services"
+            className="footer-mark"
+          />
+          <div className="footer-navigation">
+            <img src="/holistic/footer-divider.svg" alt="" />
+            <nav aria-label="Footer navigation">
+              {links.map(link => (
+                <a
+                  href={
+                    link === 'Contact'
+                      ? '#contact'
+                      : `#${link.toLowerCase().replace(' ', '-')}`
+                  }
+                  key={link}
+                >
+                  {link}
+                </a>
+              ))}
+            </nav>
+          </div>
+          <div className="legal">
+            <span>ABN: 37 691 320 304</span>
+            <span>© 2026 HolisticVN. All rights reserved.</span>
+          </div>
         </div>
       </div>
     </footer>

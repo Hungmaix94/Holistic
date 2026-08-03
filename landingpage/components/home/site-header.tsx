@@ -32,7 +32,7 @@ export function SiteHeader() {
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <div className="header-inner">
+        <div className="header-inner page-container">
           <a href="#main-content" aria-label="Holistic home">
             <img
               src="/holistic/logo.svg"
@@ -48,8 +48,8 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="header-actions">
-            <a href="#contact" className="talk-button">
-              Talk to Us
+            <a href="tel:+61412985100" className="talk-button">
+              <span>Talk to Us</span>
             </a>
             <button
               type="button"
