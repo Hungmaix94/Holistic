@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import {
   useCallback,
   useLayoutEffect,
@@ -381,13 +380,10 @@ export function WhyUs() {
                   key={`${copy}-${card.id}`}
                 >
                   <div className="why-us-card-image">
-                    <Image
+                    <img
                       className={`image-${card.id}`}
                       src={card.image}
                       alt=""
-                      fill
-                      loading="eager"
-                      sizes="(max-width: 767px) 82vw, 330px"
                       draggable={false}
                     />
                   </div>

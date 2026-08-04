@@ -134,17 +134,17 @@ export function SiteFooter() {
               <div className="contact-fields">
                 <Field id="name" label="Name" required error={errors.name} />
                 <Field
-                  id="email"
-                  label="Email"
-                  type="email"
-                  error={errors.email}
-                />
-                <Field
                   id="phone"
                   label="Phone number"
                   type="tel"
                   required
                   error={errors.phone}
+                />
+                <Field
+                  id="email"
+                  label="Email"
+                  type="email"
+                  error={errors.email}
                 />
                 <Field id="message" label="Message" error={errors.message} />
                 <Button type="submit" className="contact-submit">
