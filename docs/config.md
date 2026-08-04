@@ -1,0 +1,259 @@
+old aus-holistic server config
+
+```
+server {
+    server_name holisticvn.com.au;
+
+    root /home/ubuntu/joy-nurture-homes-main-lovable/dist;
+    index index.html;
+
+    # Gzip
+    gzip on;
+    gzip_comp_level 6;
+    gzip_min_length 1024;
+    gzip_types
+        text/plain
+        text/css
+        text/javascript
+        application/javascript
+        application/json
+        application/xml
+        image/svg+xml
+        font/woff2;
+
+    # Cache tĩnh cho assets (hash file)
+    location ~* \.(?:js|css|png|jpg|jpeg|gif|svg|ico|webp|woff2)$ {
+        access_log off;
+        expires 30d;
+        add_header Cache-Control "public, max-age=2592000, immutable";
+        try_files $uri =404;
+    }
+
+    # Không cache index.html để luôn nhận bản mới
+    location = /index.html {
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+        add_header Pragma "no-cache";
+        add_header Expires "0";
+        try_files $uri =404;
+    }
+
+    # SPA fallback
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Bảo mật cơ bản
+    add_header X-Content-Type-Options nosniff;
+    add_header X-Frame-Options SAMEORIGIN;
+    add_header Referrer-Policy strict-origin-when-cross-origin;
+    add_header X-XSS-Protection "1; mode=block";
+    listen 443 ssl; # managed by Certbot
+
+    ssl_certificate /etc/letsencrypt/live/holisticvn.com.au/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/holisticvn.com.au/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+
+}
+server {
+    if ($host = holisticvn.com.au) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+    listen 80;
+    server_name holisticvn.com.au;
+    return 404; # managed by Certbot
+}
+```
+
+current aus-holistic supervisor config
+```
+; /etc/supervisor/conf.d/aus-holistic.conf
+; Deploy root: /home/ubuntu/aus-holistic-vn
+; Ports: strapi 1337 (from strapi/.env), next 3001
+; Logs dir must exist first: mkdir -p /home/ubuntu/aus-holistic-vn/logs
+
+[program:api-aus-holistic]
+command=/bin/bash -lc 'set -a && [ -f .env ] && source .env; set +a && exec yarn start'
+directory=/home/ubuntu/aus-holistic-vn/strapi
+user=ubuntu
+environment=NODE_ENV="production",HOME="/home/ubuntu"
+autostart=true
+autorestart=true
+startsecs=10
+startretries=10
+stopasgroup=true
+killasgroup=true
+stopsignal=TERM
+stopwaitsecs=30
+stdout_logfile=/home/ubuntu/aus-holistic-vn/logs/strapi_stdout.log
+stderr_logfile=/home/ubuntu/aus-holistic-vn/logs/strapi_stderr.log
+stdout_logfile_maxbytes=50MB
+stderr_logfile_maxbytes=50MB
+stdout_logfile_backups=10
+stderr_logfile_backups=10
+
+
+[program:frontend-aus-holistic]
+command=/bin/bash -lc 'set -a && [ -f .env ] && source .env; set +a && exec yarn start -p 3001'
+directory=/home/ubuntu/aus-holistic-vn/landingpage
+user=ubuntu
+environment=NODE_ENV="production",HOME="/home/ubuntu",PORT="3001"
+autostart=true
+autorestart=true
+startsecs=10
+startretries=10
+stopasgroup=true
+killasgroup=true
+stopsignal=TERM
+stopwaitsecs=30
+stdout_logfile=/home/ubuntu/aus-holistic-vn/logs/landingpage_stdout.log
+stderr_logfile=/home/ubuntu/aus-holistic-vn/logs/landingpage_stderr.log
+stdout_logfile_maxbytes=50MB
+stderr_logfile_maxbytes=50MB
+stdout_logfile_backups=10
+stderr_logfile_backups=10
+
+
+[group:aus-holistic]
+programs=api-aus-holistic,frontend-aus-holistic
+```
+
+apply:
+```
+mkdir -p /home/ubuntu/aus-holistic-vn/logs
+sudo supervisorctl reread
+sudo supervisorctl update
+sudo supervisorctl status aus-holistic:*
+sudo supervisorctl restart aus-holistic:*
+```
+
+example config nextjs + strapi cms
+```
+server {
+    listen 80;
+    server_name api.wsps.glinteco.com wsps.glinteco.com;
+    # Để ACME challenge chạy ổn, không redirect tất cả ở đây
+    location / { return 404; }
+}
+
+# Upstream tới Gunicorn (Unix socket)
+upstream api.wsps.glinteco.com-upstream {
+    server 127.0.0.1:1339;
+}
+
+# Upstream tới Gunicorn (Unix socket)
+upstream wsps.glinteco.com-upstream {
+    server 127.0.0.1:3002;
+}
+
+server {
+    listen 443 ssl;
+    server_name api.wsps.glinteco.com api.westernsydneypianoschool.com;
+
+    # Native ACME: tự động cấp & gia hạn chứng chỉ cho server_name này
+    acme_certificate letsencrypt;     # có thể thêm key=rsa:2048 nếu muốn RSA
+
+    # Lấy cert/key từ biến do module cung cấp
+    ssl_certificate /etc/letsencrypt/live/api.westernsydneypianoschool.com/fullchain.pem; # managed by Cer>
+    ssl_certificate_key /etc/letsencrypt/live/api.westernsydneypianoschool.com/privkey.pem; # managed by C>
+    ssl_certificate_cache max=2;
+
+    # Proxy tới Django qua Gunicorn
+    location / {
+        proxy_read_timeout 600s;
+        proxy_connect_timeout 175s;
+        proxy_pass http://api.wsps.glinteco.com-upstream;
+        proxy_redirect off;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        access_log /var/log/nginx/api.wsps.glinteco.com_access.log;
+        error_log /var/log/nginx/wsps.glinteco.com_error.log;
+    }
+
+    # Static & Media
+    #location /static/ { alias /home/ubuntu/maivietland/erp/staticfiles/; access_log off; }
+    #location /media/  { alias /home/ubuntu/maivietland/erp/media/;       access_log off; }
+
+    client_max_body_size 50M;
+
+}
+
+server {
+    listen 443 ssl;
+    server_name wsps.glinteco.com westernsydneypianoschool.com www.westernsydneypianoschool.com;
+
+    # Native ACME: tự động cấp & gia hạn chứng chỉ cho server_name này
+    acme_certificate letsencrypt;     # có thể thêm key=rsa:2048 nếu muốn RSA
+
+    # Lấy cert/key từ biến do module cung cấp
+    ssl_certificate /etc/letsencrypt/live/westernsydneypianoschool.com/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/westernsydneypianoschool.com/privkey.pem; # managed by Certb>
+    ssl_certificate_cache max=2;
+
+    # Proxy tới Django qua Gunicorn
+    location / {
+        proxy_read_timeout 600s;
+        proxy_connect_timeout 175s;
+        proxy_pass http://wsps.glinteco.com-upstream;
+        proxy_redirect off;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        access_log /var/log/nginx/wsps.glinteco.com_access.log;
+        error_log /var/log/nginx/wsps.glinteco.com_error.log;
+    }
+
+    # Static & Media
+    #location /static/ { alias /home/ubuntu/maivietland/erp/staticfiles/; access_log off; }
+    #location /media/  { alias /home/ubuntu/maivietland/erp/media/;       access_log off; }
+
+    client_max_body_size 50M;
+}
+```
+
+supervisor config
+```
+[program:api-wsps]
+;command=/usr/bin/yarn start
+command=/bin/bash -c 'set -a && source /home/ubuntu/Glinteco/wsps/strapi/.env && set +a && yarn start'
+directory=/home/ubuntu/Glinteco/wsps/strapi
+user=ubuntu
+autostart=true
+autorestart=true
+startretries=10
+stopasgroup=true
+killasgroup=true
+stdout_logfile=/home/ubuntu/Glinteco/wsps/logs/strapi_stdout.log
+stderr_logfile=/home/ubuntu/Glinteco/wsps/logs/strapi_stderr.log
+stdout_logfile_maxbytes=50MB
+stderr_logfile_maxbytes=50MB
+stdout_logfile_backups=10
+stderr_logfile_backups=10
+
+
+[program:frontend-wsps]
+;command=/usr/bin/yarn start
+command=/bin/bash -c 'set -a && source /home/ubuntu/Glinteco/wsps/landingpage/.env && set +a && yarn start'
+directory=/home/ubuntu/Glinteco/wsps/landingpage
+user=ubuntu
+autostart=true
+autorestart=true
+startretries=10
+stopasgroup=true
+killasgroup=true
+stdout_logfile=/home/ubuntu/Glinteco/wsps/logs/landingpage_stdout.log
+stderr_logfile=/home/ubuntu/Glinteco/wsps/logs/landingpage_stderr.log
+stdout_logfile_maxbytes=50MB
+stderr_logfile_maxbytes=50MB
+stdout_logfile_backups=10
+stderr_logfile_backups=10
+```
