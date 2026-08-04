@@ -98,11 +98,14 @@ stdout_logfile_backups=10
 stderr_logfile_backups=10
 
 
+; Serves staging.holisticvn.com.au.
+; Port 3002, NOT 3001 — 3001 is camera-ai-detection and 3000 is
+; ai-breast-cancer-detection, both long-running on this box.
 [program:frontend-aus-holistic]
-command=/bin/bash -lc 'set -a && [ -f .env ] && source .env; set +a && exec yarn start -p 3001'
+command=/bin/bash -lc 'set -a && [ -f .env ] && source .env; set +a && exec yarn start -p 3002'
 directory=/home/ubuntu/aus-holistic-vn/landingpage
 user=ubuntu
-environment=NODE_ENV="production",HOME="/home/ubuntu",PORT="3001",PATH="/home/ubuntu/.nvm/versions/node/v22.22.0/bin:/usr/local/bin:/usr/bin:/bin"
+environment=NODE_ENV="production",HOME="/home/ubuntu",PORT="3002",PATH="/home/ubuntu/.nvm/versions/node/v22.22.0/bin:/usr/local/bin:/usr/bin:/bin"
 autostart=true
 autorestart=true
 startsecs=10
@@ -119,8 +122,8 @@ stdout_logfile_backups=10
 stderr_logfile_backups=10
 
 
-[group:aus-holistic]
-programs=api-aus-holistic,frontend-aus-holistic
+; No [group:] stanza on purpose — adding one renames the programs to
+; "aus-holistic:api-aus-holistic", which breaks the bare names deploy.sh uses.
 ```
 
 apply:
@@ -128,8 +131,8 @@ apply:
 mkdir -p /home/ubuntu/aus-holistic-vn/logs
 sudo supervisorctl reread
 sudo supervisorctl update
-sudo supervisorctl status aus-holistic:*
-sudo supervisorctl restart aus-holistic:*
+sudo supervisorctl status api-aus-holistic frontend-aus-holistic
+sudo supervisorctl restart frontend-aus-holistic
 ```
 
 new nginx config — everything in one file
@@ -258,18 +261,69 @@ server {
         error_log  /var/log/nginx/api.holisticvn.com.au_error.log;
     }
 }
+
+# ---------------------------------------------------------------------------
+# staging landingpage — staging.holisticvn.com.au -> next on 127.0.0.1:3002
+# Port 3002, not 3001: 3001 is camera-ai-detection, 3000 is
+# ai-breast-cancer-detection, both already listening on this box.
+# ---------------------------------------------------------------------------
+upstream staging-aus-holistic-upstream {
+    server 127.0.0.1:3002;
+}
+
+server {
+    listen 80;
+    server_name staging.holisticvn.com.au;
+
+    # Staging is not for the public or for search engines.
+    add_header X-Robots-Tag "noindex, nofollow" always;
+
+    # Hashed build assets are immutable; let nginx cache them hard.
+    location /_next/static/ {
+        proxy_pass http://staging-aus-holistic-upstream;
+        proxy_set_header Host $host;
+        access_log off;
+        expires 30d;
+        add_header Cache-Control "public, max-age=2592000, immutable";
+    }
+
+    location / {
+        proxy_pass http://staging-aus-holistic-upstream;
+        proxy_redirect off;
+        proxy_http_version 1.1;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+
+        proxy_read_timeout 600s;
+        proxy_connect_timeout 175s;
+
+        access_log /var/log/nginx/staging.holisticvn.com.au_access.log;
+        error_log  /var/log/nginx/staging.holisticvn.com.au_error.log;
+    }
+}
 ```
 
-apply + issue cert:
+apply + issue certs:
 ```
 sudo cp /etc/nginx/sites-available/holisticvn.com.au.conf \
         /etc/nginx/sites-available/holisticvn.com.au.conf.bak
 sudo nano /etc/nginx/sites-available/holisticvn.com.au.conf   # paste the block above
 sudo nginx -t && sudo systemctl reload nginx
 
-curl -I http://api.holisticvn.com.au/admin      # expect 200 BEFORE running certbot
-sudo certbot --nginx -d api.holisticvn.com.au   # only adds the api cert, leaves apex alone
+# Both must answer 200 over plain HTTP before certbot runs, or the
+# ACME challenge fails and burns a Let's Encrypt attempt.
+curl -I http://api.holisticvn.com.au/admin
+curl -I http://staging.holisticvn.com.au/
+
+sudo certbot --nginx -d api.holisticvn.com.au -d staging.holisticvn.com.au
+
 curl -I https://api.holisticvn.com.au/admin     # expect 200 over TLS
+curl -I https://staging.holisticvn.com.au/      # expect 200 over TLS
 ```
 
 certbot then rewrites the api block in place: moves it to `listen 443 ssl`,
