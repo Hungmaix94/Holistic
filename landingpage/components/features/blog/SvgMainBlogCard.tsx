@@ -101,7 +101,7 @@ export const SvgMainBlogCard: React.FC<SvgMainBlogCardProps> = ({ blog }) => {
       {/* =========================================
           GIAO DIỆN MOBILE 
           ========================================= */}
-      <div className="flex flex-col gap-base-l md:hidden  mx-3.75  relative z-20">
+      <div className="flex flex-col gap-base-l md:hidden  relative z-20">
         {/* Ảnh */}
         <div className="relative w-full aspect-309/202 rounded-xs rounded-tr-xl overflow-hidden">
           <Image src={blog.thumbnail} alt="thumbnail" fill className="object-cover" priority />

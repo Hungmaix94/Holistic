@@ -13,13 +13,25 @@ interface BlogCardProps {
 
 export const BlogCard: React.FC<BlogCardProps> = ({ blog }) => {
   return (
-    <div className="w-full bg-red-500/10 p-4 border border-red-500 rounded-lg flex flex-col gap-2">
-      <div className="w-full aspect-video relative bg-red-500/30">
-        <Image src={blog.thumbnail} alt={blog.title} fill className="object-cover" />
+    <div className="w-full flex flex-row gap-base-m-base">
+      {/* Thumbnail */}
+      <div className="relative shrink-0 w-[45.93%] aspect-[166.74/109]">
+        <Image 
+          src={blog.thumbnail} 
+          alt="Blog thumbnail" 
+          fill 
+          className="object-cover rounded-xs" 
+        />
       </div>
-      <h3 className="text-xl font-semibold mt-2">{blog.title}</h3>
-      <p className="text-sm text-gray-600">{blog.publishDate}</p>
-      <p className="line-clamp-2">{blog.contentPreview}</p>
+
+      {/* Information */}
+      <div className="flex flex-col justify-center items-start gap-base-xs">
+        <h3 
+          className="text-subheading-sh3 text-content-dark line-clamp-3"
+          dangerouslySetInnerHTML={{ __html: blog.title }}
+        />
+        <p className="text-paragraph-p text-static-content-teritary">{blog.publishDate}</p>
+      </div>
     </div>
   );
 };

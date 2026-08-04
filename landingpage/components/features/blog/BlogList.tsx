@@ -13,7 +13,7 @@ export const BlogList = () => {
     <div className="w-full flex flex-col items-center ">
       <BlogListHeader />
 
-      <div className="flex flex-col px-0 w-full md:px-base-5xl lg:px-base-pading pb-base-vertical md:pb-0 gap-base-4xl md:gap-base-7xl">
+      <div className="flex flex-col px-0 w-full px-base-pading md:px-base-5xl lg:px-base-pading pb-base-vertical md:pb-0 gap-base-4xl md:gap-base-7xl">
         <SvgMainBlogCard blog={mainBlog} />
 
         <div className="flex flex-col w-full">

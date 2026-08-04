@@ -21,7 +21,7 @@ export const InfoCard: React.FC<InfoCardProps> = ({ blog }) => {
           {blog.contentPreview}
         </p>
       </div>
-      <p className="uppercase text-static-content-teritary text-paragraph-m m-0">
+      <p className="uppercase text-static-content-teritary text-paragraph-p m-0">
         {blog.publishDate}
       </p>
     </div>
