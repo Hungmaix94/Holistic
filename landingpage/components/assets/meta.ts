@@ -1,4 +1,5 @@
 import { ImageContainerBackground } from './background'
+import { BlogListShape } from './shape'
 
 export const ASSET_META = [
   {
@@ -6,5 +7,11 @@ export const ASSET_META = [
     component: ImageContainerBackground,
     group: 'background',
     colorsCount: 2,
+  },
+  {
+    name: 'BlogListShape',
+    component: BlogListShape,
+    group: 'shape',
+    colorsCount: 1,
   },
 ]

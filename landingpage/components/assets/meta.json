@@ -3,5 +3,10 @@
     "name": "ImageContainerBackground",
     "group": "background",
     "colorsCount": 2
+  },
+  {
+    "name": "BlogListShape",
+    "group": "shape",
+    "colorsCount": 1
   }
 ]
