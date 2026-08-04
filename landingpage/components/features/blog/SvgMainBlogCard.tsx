@@ -39,7 +39,7 @@ export const SvgMainBlogCard: React.FC<SvgMainBlogCardProps> = ({ blog }) => {
       <style>{`
         .dynamic-blog-card {
           /* Thông số mặc định cho md (768px trở lên) */
-          ${getVars(350, 150)}
+          ${getVars(350, 210)}
         }
         
         /* lg: 1024px */
@@ -52,7 +52,7 @@ export const SvgMainBlogCard: React.FC<SvgMainBlogCardProps> = ({ blog }) => {
         /* xl: 1280px trở lên -> Tỷ lệ mẫu ban đầu */
         @container (min-width: 1280px) {
           .dynamic-blog-card {
-            ${getVars(500, 367)}
+            ${getVars(480, 350)}
           }
         }
       `}</style>
