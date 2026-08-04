@@ -8,9 +8,9 @@
 # server only runs `yarn install` + `yarn start`.
 #
 # Usage:
-#   ./deploy.sh                          # build both, commit, push, deploy
-#   ./deploy.sh api                      # strapi only
-#   ./deploy.sh frontend                 # landingpage only
+#   ./deploy.sh                          # strapi (default) — build, commit, push, deploy
+#   ./deploy.sh frontend                 # landingpage only (not deployed yet)
+#   ./deploy.sh all                      # both
 #   MSG="fix contact form" ./deploy.sh   # custom commit message
 #   SKIP_BUILD=1 ./deploy.sh             # reuse existing local build output
 #   NO_PUSH=1 ./deploy.sh                # build + commit, stop before push
@@ -18,12 +18,23 @@
 #
 set -euo pipefail
 
-REMOTE_HOST="${REMOTE_HOST:-ubuntu@glinteco-web-and-redmine}"
+# ssh alias from ~/.ssh/config — carries the user and IdentityFile.
+REMOTE_HOST="${REMOTE_HOST:-glinteco-server}"
 REMOTE_DIR="${REMOTE_DIR:-/home/ubuntu/aus-holistic-vn}"
-SUPERVISOR_GROUP="${SUPERVISOR_GROUP:-aus-holistic}"
+
+# Bare program names, no "group:" prefix — the server's supervisor config
+# declares the programs individually. Add a [group:] there and these become
+# "aus-holistic:api-aus-holistic".
+API_PROGRAM="${API_PROGRAM:-api-aus-holistic}"
+FRONTEND_PROGRAM="${FRONTEND_PROGRAM:-frontend-aus-holistic}"
+
+# Absolute path to the server's nvm node/yarn. Required: ~/.bashrc returns early
+# for non-interactive shells before nvm loads, so `ssh host 'yarn ...'` would
+# otherwise fall back to system node v12 (too old for Strapi 5) with no yarn.
+REMOTE_NODE_BIN="${REMOTE_NODE_BIN:-/home/ubuntu/.nvm/versions/node/v22.22.0/bin}"
 
 LOCAL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TARGET="${1:-all}"
+TARGET="${1:-api}"
 BRANCH="$(git -C "$LOCAL_DIR" rev-parse --abbrev-ref HEAD)"
 
 log()  { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
@@ -76,22 +87,23 @@ remote_deploy() {
   # reset --hard, not pull: committed build output conflicts on merge and there
   # is nothing on the server worth preserving in tracked files. Untracked files
   # (.env, public/uploads/) are NOT touched — no `git clean` here.
-  ssh "$REMOTE_HOST" "bash -lc '
+  ssh "$REMOTE_HOST" "
     set -e
+    export PATH=$REMOTE_NODE_BIN:\$PATH
     cd $REMOTE_DIR
     git fetch --prune origin
     git checkout $BRANCH
     git reset --hard origin/$BRANCH
     cd $REMOTE_DIR/$app
     yarn install --frozen-lockfile
-  '"
+  "
 
   ssh "$REMOTE_HOST" "sudo supervisorctl restart $program"
 }
 
 status() {
   log "Server status"
-  ssh "$REMOTE_HOST" "sudo supervisorctl status $SUPERVISOR_GROUP:*"
+  ssh "$REMOTE_HOST" "sudo supervisorctl status" | grep -i holistic || true
 }
 
 case "$TARGET" in
@@ -100,14 +112,14 @@ case "$TARGET" in
       [ -n "${SKIP_BUILD:-}" ] || build_api
       commit_and_push
     fi
-    remote_deploy strapi "$SUPERVISOR_GROUP:api-aus-holistic"
+    remote_deploy strapi "$API_PROGRAM"
     ;;
   frontend|landingpage)
     if [ -z "${REMOTE_ONLY:-}" ]; then
       [ -n "${SKIP_BUILD:-}" ] || build_frontend
       commit_and_push
     fi
-    remote_deploy landingpage "$SUPERVISOR_GROUP:frontend-aus-holistic"
+    remote_deploy landingpage "$FRONTEND_PROGRAM"
     ;;
   all)
     if [ -z "${REMOTE_ONLY:-}" ]; then
@@ -117,11 +129,11 @@ case "$TARGET" in
       fi
       commit_and_push
     fi
-    remote_deploy strapi "$SUPERVISOR_GROUP:api-aus-holistic"
-    remote_deploy landingpage "$SUPERVISOR_GROUP:frontend-aus-holistic"
+    remote_deploy strapi "$API_PROGRAM"
+    remote_deploy landingpage "$FRONTEND_PROGRAM"
     ;;
   *)
-    die "unknown target '$TARGET' (expected: all | api | frontend)"
+    die "unknown target '$TARGET' (expected: api | frontend | all)"
     ;;
 esac
 
