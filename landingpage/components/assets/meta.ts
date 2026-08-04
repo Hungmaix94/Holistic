@@ -1,5 +1,6 @@
 import { ImageContainerBackground } from './background'
 import { BlogListShape } from './shape'
+import { ChevronLeftIcon, ChevronRightIcon } from './icon'
 
 export const ASSET_META = [
   {
@@ -13,5 +14,17 @@ export const ASSET_META = [
     component: BlogListShape,
     group: 'shape',
     colorsCount: 1,
+  },
+  {
+    name: 'ChevronLeftIcon',
+    component: ChevronLeftIcon,
+    group: 'icon',
+    colorsCount: 2,
+  },
+  {
+    name: 'ChevronRightIcon',
+    component: ChevronRightIcon,
+    group: 'icon',
+    colorsCount: 2,
   },
 ]
