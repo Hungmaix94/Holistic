@@ -1,14 +1,21 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 
+import {
+  CloseVectorHolistic,
+  LogoHolistic,
+  MenuVectorHolistic,
+} from '@/components/assets/holistic'
+
 const links = [
-  ['About', '#about'],
-  ['Why Us', '#why-us'],
-  ['Service', '#service'],
-  ['Our Team', '#our-team'],
-  ['Blog', '#blog'],
-  ['Contact', '#contact'],
+  { sectionTitle: 'About', sectionId: '#about' },
+  { sectionTitle: 'Why Us', sectionId: '#why-us' },
+  { sectionTitle: 'Service', sectionId: '#service' },
+  { sectionTitle: 'Our Team', sectionId: '#our-team' },
+  { sectionTitle: 'Blog', sectionId: '#blog' },
+  { sectionTitle: 'Contact', sectionId: '#contact' },
 ] as const
 
 export function SiteHeader() {
@@ -28,23 +35,24 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="site-header">
+      <header className="site-header" data-visual-section="header">
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
         <div className="header-inner page-container">
-          <a href="#main-content" aria-label="Holistic home">
-            <img
-              src="/holistic/logo.svg"
-              alt="Holistic Care and Services"
+          <Link href="#main-content" aria-label="Holistic home">
+            <LogoHolistic
               className="header-logo"
+              width={158}
+              height={41.617}
+              aria-hidden="true"
             />
-          </a>
+          </Link>
           <nav className="desktop-nav" aria-label="Primary navigation">
-            {links.map(([name, href]) => (
-              <a href={href} key={href}>
-                {name}
-              </a>
+            {links.map(({ sectionTitle, sectionId }) => (
+              <Link href={sectionId} key={sectionId}>
+                {sectionTitle}
+              </Link>
             ))}
           </nav>
           <div className="header-actions">
@@ -60,14 +68,14 @@ export function SiteHeader() {
               aria-expanded={open}
               onClick={() => setOpen(!open)}
             >
-              <img
-                src={
-                  open
-                    ? '/holistic/close-vector.svg'
-                    : '/holistic/menu-vector.svg'
-                }
-                alt=""
-              />
+              {open ? (
+                <CloseVectorHolistic
+                  className="menu-icon menu-icon-close"
+                  aria-hidden="true"
+                />
+              ) : (
+                <MenuVectorHolistic className="menu-icon" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
@@ -82,27 +90,35 @@ export function SiteHeader() {
             onMouseDown={event => event.stopPropagation()}
           >
             <div className="drawer-header">
-              <a href="#main-content" aria-label="Holistic home">
-                <img
-                  src="/holistic/logo.svg"
-                  alt="Holistic Care and Services"
+              <Link href="#main-content" aria-label="Holistic home">
+                <LogoHolistic
                   className="drawer-logo"
+                  width={158}
+                  height={41.617}
+                  aria-hidden="true"
                 />
-              </a>
+              </Link>
               <button
                 type="button"
                 className="menu-button"
                 aria-label="Close navigation menu"
                 onClick={() => setOpen(false)}
               >
-                <img src="/holistic/close-vector.svg" alt="" />
+                <CloseVectorHolistic
+                  className="menu-icon menu-icon-close"
+                  aria-hidden="true"
+                />
               </button>
             </div>
             <nav className="mobile-nav" aria-label="Mobile navigation">
-              {links.map(([name, href]) => (
-                <a href={href} key={href} onClick={() => setOpen(false)}>
-                  {name}
-                </a>
+              {links.map(({ sectionTitle, sectionId }) => (
+                <Link
+                  href={sectionId}
+                  key={sectionId}
+                  onClick={() => setOpen(false)}
+                >
+                  {sectionTitle}
+                </Link>
               ))}
             </nav>
           </aside>

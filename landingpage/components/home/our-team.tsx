@@ -1,6 +1,13 @@
 'use client'
 
+import Image from 'next/image'
 import { useLayoutEffect, useRef, useState, type UIEvent } from 'react'
+
+import {
+  DotDefaultHolistic as OurTeamDotDefault,
+  DotSelectedHolistic as OurTeamDotSelected,
+} from '@/components/assets/holistic/our-team'
+
 import { useHorizontalDrag } from './use-horizontal-drag'
 
 const cards = [
@@ -145,10 +152,13 @@ export function OurTeam() {
                 data-visual-role="card"
                 key={card.image}
               >
-                <img
+                <Image
                   data-visual-role="image"
                   src={card.image}
                   alt=""
+                  width={247.302}
+                  height={296.001}
+                  loading="eager"
                   draggable={false}
                 />
                 <h3>{card.title}</h3>
@@ -171,14 +181,11 @@ export function OurTeam() {
               onClick={() => scrollToCard(index)}
               type="button"
             >
-              <img
-                src={
-                  index === activeIndex
-                    ? '/holistic/our-team/dot-selected.svg'
-                    : '/holistic/our-team/dot-default.svg'
-                }
-                alt=""
-              />
+              {index === activeIndex ? (
+                <OurTeamDotSelected aria-hidden="true" />
+              ) : (
+                <OurTeamDotDefault aria-hidden="true" />
+              )}
             </button>
           ))}
         </div>

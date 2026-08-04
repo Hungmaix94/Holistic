@@ -1,37 +1,56 @@
 'use client'
 
-import { FormEvent, useState } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { FormEvent, useState, type ComponentType, type SVGProps } from 'react'
+
+import {
+  EmailPathHolistic,
+  MapMarkerDotHolistic,
+  MapMarkerPathHolistic,
+  PhonePathHolistic,
+  ServiceIconPathHolistic,
+} from '@/components/assets/holistic'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+
 type FieldName = 'name' | 'phone' | 'email' | 'message'
 type Errors = Partial<Record<FieldName, string>>
+
 const links = [
-  'About Us',
-  'Why Us',
-  'Service',
-  'Our team',
-  'Questions',
-  'Client',
-  'Blog',
-  'Contact',
-]
-const icon = (file: string) => (
+  { sectionTitle: 'About Us', sectionId: '#about' },
+  { sectionTitle: 'Why Us', sectionId: '#why-us' },
+  { sectionTitle: 'Service', sectionId: '#service' },
+  { sectionTitle: 'Our team', sectionId: '#our-team' },
+  { sectionTitle: 'Questions', sectionId: '#questions' },
+  { sectionTitle: 'Client', sectionId: '#client' },
+  { sectionTitle: 'Blog', sectionId: '#blog' },
+  { sectionTitle: 'Contact', sectionId: '#contact' },
+] as const
+
+type Icon = ComponentType<SVGProps<SVGSVGElement>>
+
+const icon = (IconComponent: Icon) => (
   <span className="contact-icon" aria-hidden="true">
-    <img src={`/holistic/${file}`} alt="" />
+    <IconComponent aria-hidden="true" />
   </span>
 )
-const locationIcon = (
-  <span className="location-icon" aria-hidden="true">
-    <img
-      className="location-icon-body"
-      src="/holistic/map-marker-path.svg"
-      alt=""
-    />
-    <img
-      className="location-icon-dot"
-      src="/holistic/map-marker-dot.svg"
-      alt=""
-    />
-  </span>
-)
+
+function LocationIcon() {
+  return (
+    <span
+      className="location-icon"
+      data-visual-role="location-icon"
+      aria-hidden="true"
+    >
+      <MapMarkerPathHolistic
+        className="location-icon-body"
+        aria-hidden="true"
+      />
+      <MapMarkerDotHolistic className="location-icon-dot" aria-hidden="true" />
+    </span>
+  )
+}
 
 function Field({
   id,
@@ -52,7 +71,7 @@ function Field({
         {label}
       </label>
       <div className="field-control">
-        <input
+        <Input
           id={id}
           name={id}
           type={type}
@@ -100,7 +119,7 @@ export function SiteFooter() {
     )
   }
   return (
-    <footer className="footer-root">
+    <footer className="footer-root" data-visual-section="footer">
       <section
         id="contact"
         className="contact-shell"
@@ -127,10 +146,10 @@ export function SiteFooter() {
                   required
                   error={errors.phone}
                 />
-                <Field id="message" label="Messaged" error={errors.message} />
-                <button type="submit">
+                <Field id="message" label="Message" error={errors.message} />
+                <Button type="submit" className="contact-submit">
                   <span>Send to us</span>
-                </button>
+                </Button>
               </div>
               <p className="sr-only" aria-live="polite">
                 {status}
@@ -147,7 +166,7 @@ export function SiteFooter() {
               </div>
               <ul>
                 <li>
-                  {locationIcon}
+                  <LocationIcon />
                   <span>
                     6/50–52 Anzac Parade,
                     <br />
@@ -155,7 +174,7 @@ export function SiteFooter() {
                   </span>
                 </li>
                 <li>
-                  {icon('service-icon-path.svg')}
+                  {icon(ServiceIconPathHolistic)}
                   <span>
                     7 Kalora Avenue,
                     <br />
@@ -163,13 +182,13 @@ export function SiteFooter() {
                   </span>
                 </li>
                 <li>
-                  {icon('email-path.svg')}
+                  {icon(EmailPathHolistic)}
                   <a href="mailto:admin@holisticvn.com.au">
                     admin@holisticvn.com.au
                   </a>
                 </li>
                 <li>
-                  {icon('phone-path.svg')}
+                  {icon(PhonePathHolistic)}
                   <a href="tel:+61412985100">0412 985 100</a>
                 </li>
               </ul>
@@ -179,25 +198,25 @@ export function SiteFooter() {
       </section>
       <div className="footer-gradient">
         <div className="footer-content page-container">
-          <img
+          <Image
             src="/holistic/footer-mark.svg"
             alt="Holistic Care and Services"
             className="footer-mark"
+            width={276}
+            height={229}
           />
           <div className="footer-navigation">
-            <img src="/holistic/footer-divider.svg" alt="" />
+            <Image
+              src="/holistic/footer-divider.svg"
+              alt=""
+              width={1170}
+              height={1}
+            />
             <nav aria-label="Footer navigation">
-              {links.map(link => (
-                <a
-                  href={
-                    link === 'Contact'
-                      ? '#contact'
-                      : `#${link.toLowerCase().replace(' ', '-')}`
-                  }
-                  key={link}
-                >
-                  {link}
-                </a>
+              {links.map(({ sectionTitle, sectionId }) => (
+                <Link href={sectionId} key={sectionId}>
+                  {sectionTitle}
+                </Link>
               ))}
             </nav>
           </div>

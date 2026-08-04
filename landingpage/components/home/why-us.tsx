@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import {
   useCallback,
   useLayoutEffect,
@@ -7,6 +8,12 @@ import {
   useState,
   type PointerEvent,
 } from 'react'
+
+import {
+  DotDefaultHolistic as WhyUsDotDefault,
+  DotSelectedHolistic as WhyUsDotSelected,
+  LineHolistic,
+} from '@/components/assets/holistic/why-us'
 
 type Card = {
   id: string
@@ -21,40 +28,40 @@ const cards: readonly Card[] = [
     title: 'Lifestyle-First',
     description:
       'We focus on living, not just care. Every service is designed around enjoying life',
-    image: '/holistic/why-us/lifestyle-figma.jpg',
+    image: '/holistic/why-us/lifestyle-figma.png',
   },
   {
     id: 'daily',
     title: 'Daily Joy & Fun',
     description: 'Happiness isn’t optional, it’s central to everything we do',
-    image: '/holistic/why-us/daily-joy-figma.jpg',
+    image: '/holistic/why-us/daily-joy-figma.png',
   },
   {
     id: 'vietnamese',
     title: 'Vietnamese Values',
     description:
       'Deep respect, warmth, and family-oriented care rooted in culture',
-    image: '/holistic/why-us/vietnamese-values.jpg',
+    image: '/holistic/why-us/vietnamese-values.png',
   },
   {
     id: 'person',
     title: 'Person-Centred',
     description:
       'Individualised support that adapts to your unique needs and goals',
-    image: '/holistic/why-us/person-centred-figma.jpg',
+    image: '/holistic/why-us/person-centred-figma.png',
   },
   {
     id: 'autism',
     title: 'Autism-Friendly',
     description: 'Inclusive, neurodiversity-affirming environments for all',
-    image: '/holistic/why-us/autism-friendly-figma.jpg',
+    image: '/holistic/why-us/autism-friendly-figma.png',
   },
   {
     id: 'community',
     title: 'Community-Driven',
     description:
       'Local, trusted, and deeply connected to the communities we serve',
-    image: '/holistic/why-us/community-driven-figma.jpg',
+    image: '/holistic/why-us/community-driven-figma.png',
   },
 ] as const
 
@@ -374,10 +381,13 @@ export function WhyUs() {
                   key={`${copy}-${card.id}`}
                 >
                   <div className="why-us-card-image">
-                    <img
+                    <Image
                       className={`image-${card.id}`}
                       src={card.image}
                       alt=""
+                      fill
+                      loading="eager"
+                      sizes="(max-width: 767px) 82vw, 330px"
                       draggable={false}
                     />
                   </div>
@@ -385,11 +395,7 @@ export function WhyUs() {
                   <div className="why-us-card-content">
                     <h2>{card.title}</h2>
                     <div className="why-us-card-copy">
-                      <img
-                        src="/holistic/why-us/line.svg"
-                        alt=""
-                        draggable={false}
-                      />
+                      <LineHolistic aria-hidden="true" />
                       <p>{card.description}</p>
                     </div>
                   </div>
@@ -410,15 +416,11 @@ export function WhyUs() {
               aria-current={index === activeDot ? 'true' : undefined}
               onClick={() => goTo(index)}
             >
-              <img
-                src={
-                  index === activeDot
-                    ? '/holistic/why-us/dot-selected.svg'
-                    : '/holistic/why-us/dot-default.svg'
-                }
-                alt=""
-                draggable={false}
-              />
+              {index === activeDot ? (
+                <WhyUsDotSelected aria-hidden="true" />
+              ) : (
+                <WhyUsDotDefault aria-hidden="true" />
+              )}
             </button>
           ))}
         </div>

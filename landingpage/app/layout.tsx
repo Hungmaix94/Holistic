@@ -23,9 +23,9 @@ export const metadata: Metadata = {
   title: 'HolisticVN',
   description: 'Holistic care and services',
   icons: {
-    icon: '/favicon.svg',
-    shortcut: '/favicon.svg',
-    apple: '/favicon.svg',
+    icon: '/icon.svg',
+    shortcut: '/icon.svg',
+    apple: '/icon.svg',
   },
 }
 
