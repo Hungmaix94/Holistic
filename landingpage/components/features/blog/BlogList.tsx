@@ -10,7 +10,7 @@ export const BlogList = () => {
   const regularBlogs = BLOGS.slice(1);
 
   return (
-    <div className="w-full flex flex-col items-center">
+    <div className="w-full flex flex-col items-center ">
       <BlogListHeader />
 
       <div className="flex flex-col px-0 w-full md:px-base-5xl lg:px-base-pading pb-base-vertical md:pb-0 gap-base-4xl md:gap-base-7xl">

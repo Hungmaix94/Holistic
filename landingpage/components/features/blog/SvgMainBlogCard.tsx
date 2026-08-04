@@ -35,22 +35,22 @@ export const SvgMainBlogCard: React.FC<SvgMainBlogCardProps> = ({ blog }) => {
   };
 
   return (
-    <div className="relative w-full p-0 bg-transparent group" style={{ containerType: 'inline-size' }}>
+    <div className="relative w-full bg-transparent group">
       <style>{`
         .dynamic-blog-card {
-          /* Thông số cho md (Container nhỏ) để InfoCard rộng rãi hơn */
-          ${getVars(400, 290)}
+          /* Thông số mặc định cho md (768px trở lên) */
+          ${getVars(350, 150)}
         }
         
-        /* Container đạt kích thước lg (~900px) */
-        @container (min-width: 900px) {
+        /* lg: 1024px */
+        @container (min-width: 1024px) {
           .dynamic-blog-card {
-            ${getVars(450, 300)}
+            ${getVars(430, 260)}
           }
         }
         
-        /* Container đạt kích thước xl (~1150px trở lên) -> Tỷ lệ mẫu ban đầu */
-        @container (min-width: 1150px) {
+        /* xl: 1280px trở lên -> Tỷ lệ mẫu ban đầu */
+        @container (min-width: 1280px) {
           .dynamic-blog-card {
             ${getVars(500, 367)}
           }
@@ -90,7 +90,7 @@ export const SvgMainBlogCard: React.FC<SvgMainBlogCardProps> = ({ blog }) => {
             className="absolute -bottom-5 right-0 z-10 bg-white rounded-m p-base-2xl flex flex-col justify-center pointer-events-auto overflow-hidden" 
             style={{ 
               width: 'var(--info-w)',
-              height: 'calc(var(--info-h) + 20px)'
+              height: 'calc(var(--info-h) + 1.25rem)'
             }}
           >
             <InfoCard blog={blog} />
