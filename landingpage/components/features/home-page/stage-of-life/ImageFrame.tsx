@@ -34,7 +34,7 @@ export default function ImageFrame() {
             <Image 
               src={CurrentMobileImage} 
               fill 
-              sizes="(max-width: 768px) 100vw, 768px"
+              sizes="100%"
               className="object-contain" 
               alt="Stage of Life Mobile" 
             />
@@ -43,7 +43,7 @@ export default function ImageFrame() {
       </div>
 
       {/* Desktop Image */}
-      <div className="hidden md:flex w-full aspect-[450/737] bg-secondary rounded-m rounded-tr-xl overflow-hidden items-center justify-center relative">
+      <div className="hidden md:flex w-full aspect-450/737 bg-secondary rounded-m rounded-tr-xl overflow-hidden items-center justify-center relative">
         <AnimatePresence>
           <motion.div
             key={`desktop-${currentIndex}`}
@@ -56,7 +56,7 @@ export default function ImageFrame() {
             <Image 
               src={CurrentDesktopImage} 
               fill 
-              sizes="(max-width: 1200px) 50vw, 600px"
+              sizes="calc(450/1170 * 100cqw)"
               className="object-cover object-bottom" 
               alt="Stage of Life Desktop" 
             />

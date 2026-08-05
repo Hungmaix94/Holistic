@@ -19,7 +19,7 @@ export default function HomePage() {
       </div>
 
       {/* Stage Of Life Section */}
-      <div className="w-full z-1 mt-10">
+      <div className="w-full z-1">
         <StageOfLife />
       </div>
 
