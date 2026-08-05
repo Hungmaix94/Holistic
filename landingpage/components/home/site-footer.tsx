@@ -1,11 +1,12 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
 import { FormEvent, useState, type ComponentType, type SVGProps } from 'react'
 
 import {
   EmailPathHolistic,
+  FooterDividerHolistic,
+  FooterMarkHolistic,
   MapMarkerDotHolistic,
   MapMarkerPathHolistic,
   PhonePathHolistic,
@@ -109,23 +110,21 @@ export function SiteFooter() {
       next.phone = 'Enter a valid phone number.'
     if (email && !/^\S+@\S+\.\S+$/.test(email))
       next.email = 'Enter a valid email address.'
-    if (!String(form.get('message') || '').trim())
-      next.message = 'Enter a message.'
     setErrors(next)
     setStatus(
       Object.keys(next).length
         ? `Please correct ${Object.keys(next).length} field errors.`
-        : 'Your message is ready to send. A delivery endpoint has not been connected yet.'
+        : 'Form validated. Submission is not connected yet.'
     )
   }
   return (
     <footer className="footer-root" data-visual-section="footer">
       <section
         id="contact"
-        className="contact-shell"
+        className="contact-shell px-base-pading"
         aria-labelledby="contact-title"
       >
-        <div className="contact-card page-container">
+        <div className="contact-card max-w-page container mx-auto">
           <h2 id="contact-title">
             <span>Contact</span> now
           </h2>
@@ -146,7 +145,7 @@ export function SiteFooter() {
                   type="email"
                   error={errors.email}
                 />
-                <Field id="message" label="Message" error={errors.message} />
+                <Field id="message" label="Message" />
                 <Button type="submit" className="contact-submit">
                   <span>Send to us</span>
                 </Button>
@@ -160,15 +159,15 @@ export function SiteFooter() {
                 <h3>Contact now</h3>
                 <p>
                   HolisticVN delivers dedicated care services that truly feel
-                  just like family. We’re here to listen, care, and help you
-                  enjoy life every day.
+                  just like family. We&apos;re here to listen, care, and help
+                  you enjoy life every day.
                 </p>
               </div>
               <ul>
                 <li>
                   <LocationIcon />
                   <span>
-                    6/50–52 Anzac Parade,
+                    6/50-52 Anzac Parade,
                     <br />
                     Kensington NSW 2033
                   </span>
@@ -197,32 +196,32 @@ export function SiteFooter() {
         </div>
       </section>
       <div className="footer-gradient">
-        <div className="footer-content page-container">
-          <Image
-            src="/holistic/footer-mark.svg"
-            alt="Holistic Care and Services"
-            className="footer-mark"
-            width={276}
-            height={229}
-          />
-          <div className="footer-navigation">
-            <Image
-              src="/holistic/footer-divider.svg"
-              alt=""
-              width={1170}
-              height={1}
+        <div className="footer-shell px-base-pading">
+          <div className="footer-content max-w-page container mx-auto">
+            <FooterMarkHolistic
+              aria-label="Holistic Care and Services"
+              className="footer-mark"
+              height={229}
+              role="img"
+              width={276}
             />
-            <nav aria-label="Footer navigation">
-              {links.map(({ sectionTitle, sectionId }) => (
-                <Link href={sectionId} key={sectionId}>
-                  {sectionTitle}
-                </Link>
-              ))}
-            </nav>
-          </div>
-          <div className="legal">
-            <span>ABN: 37 691 320 304</span>
-            <span>© 2026 HolisticVN. All rights reserved.</span>
+            <div className="footer-navigation">
+              <FooterDividerHolistic
+                aria-hidden="true"
+                className="footer-divider"
+              />
+              <nav aria-label="Footer navigation">
+                {links.map(({ sectionTitle, sectionId }) => (
+                  <Link href={sectionId} key={sectionId}>
+                    {sectionTitle}
+                  </Link>
+                ))}
+              </nav>
+            </div>
+            <div className="legal">
+              <span>ABN: 37 691 320 304</span>
+              <span>&copy; 2026 HolisticVN. All rights reserved.</span>
+            </div>
           </div>
         </div>
       </div>

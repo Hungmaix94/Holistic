@@ -8,6 +8,7 @@ import {
   LogoHolistic,
   MenuVectorHolistic,
 } from '@/components/assets/holistic'
+import { Button } from '@/components/ui/button'
 
 const links = [
   { sectionTitle: 'About', sectionId: '#about' },
@@ -39,44 +40,51 @@ export function SiteHeader() {
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <div className="header-inner page-container">
-          <Link href="#main-content" aria-label="Holistic home">
-            <LogoHolistic
-              className="header-logo"
-              width={158}
-              height={41.617}
-              aria-hidden="true"
-            />
-          </Link>
-          <nav className="desktop-nav" aria-label="Primary navigation">
-            {links.map(({ sectionTitle, sectionId }) => (
-              <Link href={sectionId} key={sectionId}>
-                {sectionTitle}
-              </Link>
-            ))}
-          </nav>
-          <div className="header-actions">
-            <a href="tel:+61412985100" className="talk-button">
-              <span>Talk to Us</span>
-            </a>
-            <button
-              type="button"
-              className="menu-button"
-              aria-label={
-                open ? 'Close navigation menu' : 'Open navigation menu'
-              }
-              aria-expanded={open}
-              onClick={() => setOpen(!open)}
-            >
-              {open ? (
-                <CloseVectorHolistic
-                  className="menu-icon menu-icon-close"
-                  aria-hidden="true"
-                />
-              ) : (
-                <MenuVectorHolistic className="menu-icon" aria-hidden="true" />
-              )}
-            </button>
+        <div className="header-shell px-base-pading">
+          <div className="header-inner max-w-page container mx-auto">
+            <Link href="#main-content" aria-label="Holistic home">
+              <LogoHolistic
+                className="header-logo"
+                width={158}
+                height={41.617}
+                aria-hidden="true"
+              />
+            </Link>
+            <nav className="desktop-nav" aria-label="Primary navigation">
+              {links.map(({ sectionTitle, sectionId }) => (
+                <Link href={sectionId} key={sectionId}>
+                  {sectionTitle}
+                </Link>
+              ))}
+            </nav>
+            <div className="header-actions">
+              <Button asChild className="talk-button" size="xs" variant="ghost">
+                <a href="tel:+61412985100">Talk to Us</a>
+              </Button>
+              <Button
+                className="menu-button"
+                size="icon-xs"
+                type="button"
+                variant="ghost"
+                aria-label={
+                  open ? 'Close navigation menu' : 'Open navigation menu'
+                }
+                aria-expanded={open}
+                onClick={() => setOpen(!open)}
+              >
+                {open ? (
+                  <CloseVectorHolistic
+                    className="menu-icon menu-icon-close"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <MenuVectorHolistic
+                    className="menu-icon"
+                    aria-hidden="true"
+                  />
+                )}
+              </Button>
+            </div>
           </div>
         </div>
       </header>
@@ -98,9 +106,11 @@ export function SiteHeader() {
                   aria-hidden="true"
                 />
               </Link>
-              <button
-                type="button"
+              <Button
                 className="menu-button"
+                size="icon-xs"
+                type="button"
+                variant="ghost"
                 aria-label="Close navigation menu"
                 onClick={() => setOpen(false)}
               >
@@ -108,7 +118,7 @@ export function SiteHeader() {
                   className="menu-icon menu-icon-close"
                   aria-hidden="true"
                 />
-              </button>
+              </Button>
             </div>
             <nav className="mobile-nav" aria-label="Mobile navigation">
               {links.map(({ sectionTitle, sectionId }) => (
