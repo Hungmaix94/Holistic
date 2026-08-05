@@ -11,7 +11,7 @@ export default function ServicesList() {
   };
 
   return (
-    <div className="flex flex-col gap-base-m-base w-full">
+    <div className="flex flex-col gap-base-m-base w-full md:pt-base-4xl md:px-base-3xl">
       {STAGE_OF_LIFE_SERVICES.map((service) => (
         <ServiceItem
           key={service.id}

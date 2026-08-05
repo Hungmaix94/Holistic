@@ -1,5 +1,6 @@
 'use client';
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { STAGE_OF_LIFE_IMAGES_MOBILE, STAGE_OF_LIFE_IMAGES_DESKTOP } from './constants';
 
@@ -30,7 +31,13 @@ export default function ImageFrame() {
             transition={{ duration: 0.8, ease: "easeInOut" }}
             className="w-full h-full absolute inset-0"
           >
-            <img src={CurrentMobileImage} className="w-full h-full object-contain" alt="Stage of Life Mobile" />
+            <Image 
+              src={CurrentMobileImage} 
+              fill 
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="object-contain" 
+              alt="Stage of Life Mobile" 
+            />
           </motion.div>
         </AnimatePresence>
       </div>
@@ -46,7 +53,13 @@ export default function ImageFrame() {
             transition={{ duration: 0.8, ease: "easeInOut" }}
             className="w-full h-full absolute inset-0"
           >
-            <img src={CurrentDesktopImage} className="w-full h-full object-cover object-bottom" alt="Stage of Life Desktop" />
+            <Image 
+              src={CurrentDesktopImage} 
+              fill 
+              sizes="(max-width: 1200px) 50vw, 600px"
+              className="object-cover object-bottom" 
+              alt="Stage of Life Desktop" 
+            />
           </motion.div>
         </AnimatePresence>
       </div>

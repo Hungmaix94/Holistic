@@ -14,7 +14,7 @@ export default function StageOfLife() {
           - Mobile: ServicesList first, ImageFrame second (DOM order handles this with order classes)
           - Desktop (md+): ImageFrame on the left (450/1170 width), ServicesList on the right
         */}
-        <div className="flex flex-col md:flex-row gap-base-3xl md:gap-0 md:justify-between py-base-4xl px-base-3xl w-full">
+        <div className="flex flex-col md:flex-row gap-base-3xl md:gap-0 md:justify-between pt-base-4xl px-base-3xl md:p-0 w-full">
           <div className="order-2 md:order-1 w-full md:w-[calc(450/1170*100%)]">
             <ImageFrame />
           </div>
