@@ -1,6 +1,8 @@
 import {
   ImageContainerBackground,
   DesktopImageContainerBackground,
+  BannerBackground,
+  HeroBackground,
 } from './background'
 import { ExpandIcon1Icon, ExpandIcon } from './icon'
 import {
@@ -28,6 +30,18 @@ export const ASSET_META = [
   {
     name: 'DesktopImageContainerBackground',
     component: DesktopImageContainerBackground,
+    group: 'background',
+    colorsCount: 4,
+  },
+  {
+    name: 'BannerBackground',
+    component: BannerBackground,
+    group: 'background',
+    colorsCount: 2,
+  },
+  {
+    name: 'HeroBackground',
+    component: HeroBackground,
     group: 'background',
     colorsCount: 4,
   },

@@ -21,7 +21,7 @@ const HERO_STATS = [
 
 export default function HeroStats() {
   return (
-    <div className="w-full h-fit flex items-center justify-between min-[450px]:grid min-[450px]:grid-cols-2 min-[450px]:justify-items-center md:flex md:flex-row md:justify-between md:items-start">
+    <div className="z-1 w-full h-fit flex items-center justify-between min-[450px]:grid min-[450px]:grid-cols-2 min-[450px]:justify-items-center md:flex md:flex-row md:justify-between md:items-start">
       {HERO_STATS.map((col, colIndex) => (
         <div key={colIndex} className="flex flex-col w-42.25 gap-base-6xl min-[450px]:w-auto md:contents">
           {col.map((stat, statIndex) => (

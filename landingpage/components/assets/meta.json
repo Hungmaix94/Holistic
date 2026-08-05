@@ -78,5 +78,15 @@
     "name": "Group91Image",
     "group": "image",
     "colorsCount": 0
+  },
+  {
+    "name": "BannerBackground",
+    "group": "background",
+    "colorsCount": 2
+  },
+  {
+    "name": "HeroBackground",
+    "group": "background",
+    "colorsCount": 4
   }
 ]

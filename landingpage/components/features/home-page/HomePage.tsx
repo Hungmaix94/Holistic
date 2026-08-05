@@ -5,7 +5,7 @@ import { StageOfLife } from './stage-of-life';
 
 export default function HomePage() {
   return (
-    <div className="@container container mx-auto relative min-h-screen w-full flex flex-col pt-13.25 md:pt-21 ">
+    <div className="mx-auto relative min-h-screen w-full flex flex-col">
       {/* Hero Section */}
       <div className="w-full">
         {/* Mobile View */}
@@ -19,7 +19,7 @@ export default function HomePage() {
       </div>
 
       {/* Stage Of Life Section */}
-      <div className="w-full mt-10">
+      <div className="w-full z-1 mt-10">
         <StageOfLife />
       </div>
 

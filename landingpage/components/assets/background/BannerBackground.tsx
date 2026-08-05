@@ -13,13 +13,11 @@ const SvgBannerBackground = (props: SVGProps<SVGSVGElement>) => (
     <path
       fill="url(#BannerBackground_svg__a)"
       d="M0 0h1440v910H0z"
-      transform="translate(0 57)"
     />
     <path
       fill="url(#BannerBackground_svg__b)"
       fillOpacity={0.3}
       d="M0 0h1440v910H0z"
-      transform="translate(0 57)"
     />
     <path
       fill="url(#BannerBackground_svg__paint0_linear_4275_48121)"

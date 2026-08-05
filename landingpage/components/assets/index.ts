@@ -1,4 +1,5 @@
 export * from './background'
+export * from './holistic'
 export * from './icon'
 export * from './image'
 export * from './meta'

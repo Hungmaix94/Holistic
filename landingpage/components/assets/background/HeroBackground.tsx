@@ -13,14 +13,12 @@ const SvgHeroBackground = (props: SVGProps<SVGSVGElement>) => (
     <path
       fill="url(#HeroBackground_svg__a)"
       d="M0 0h1440v910H0z"
-      transform="translate(0 57)"
     />
-    <path fill="var(--icon-color-1, white)" d="M0 57h1440v910H0z" />
+    <path fill="var(--icon-color-1, white)" d="M0 0h1440v910H0z" />
     <path
       fill="url(#HeroBackground_svg__b)"
       fillOpacity={0.3}
       d="M0 0h1440v910H0z"
-      transform="translate(0 57)"
     />
     <path fill="url(#HeroBackground_svg__c)" d="M0 0h1440v1215H0z" />
     <path fill="url(#HeroBackground_svg__d)" d="M585 100h831v592H585z" />
