@@ -1,19 +1,57 @@
 'use client'
 
-import { FormEvent, useState } from 'react'
+import Link from 'next/link'
+import { FormEvent, useState, type ComponentType, type SVGProps } from 'react'
+
+import {
+  EmailPathHolistic,
+  FooterDividerHolistic,
+  FooterMarkHolistic,
+  MapMarkerDotHolistic,
+  MapMarkerPathHolistic,
+  PhonePathHolistic,
+  ServiceIconPathHolistic,
+} from '@/components/assets/holistic'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+
 type FieldName = 'name' | 'phone' | 'email' | 'message'
 type Errors = Partial<Record<FieldName, string>>
+
 const links = [
-  'About Us',
-  'Why Us',
-  'Service',
-  'Our team',
-  'Questions',
-  'Client',
-  'Blog',
-  'Contact',
-]
-const icon = (file: string) => <img src={`/holistic/${file}`} alt="" />
+  { sectionTitle: 'About Us', sectionId: '#about' },
+  { sectionTitle: 'Why Us', sectionId: '#why-us' },
+  { sectionTitle: 'Service', sectionId: '#service' },
+  { sectionTitle: 'Our team', sectionId: '#our-team' },
+  { sectionTitle: 'Questions', sectionId: '#questions' },
+  { sectionTitle: 'Client', sectionId: '#client' },
+  { sectionTitle: 'Blog', sectionId: '#blog' },
+  { sectionTitle: 'Contact', sectionId: '#contact' },
+] as const
+
+type Icon = ComponentType<SVGProps<SVGSVGElement>>
+
+const icon = (IconComponent: Icon) => (
+  <span className="contact-icon" aria-hidden="true">
+    <IconComponent aria-hidden="true" />
+  </span>
+)
+
+function LocationIcon() {
+  return (
+    <span
+      className="location-icon"
+      data-visual-role="location-icon"
+      aria-hidden="true"
+    >
+      <MapMarkerPathHolistic
+        className="location-icon-body"
+        aria-hidden="true"
+      />
+      <MapMarkerDotHolistic className="location-icon-dot" aria-hidden="true" />
+    </span>
+  )
+}
 
 function Field({
   id,
@@ -29,19 +67,25 @@ function Field({
   error?: string
 }) {
   return (
-    <div className="field">
+    <div className="field" data-field={id}>
       <label className="sr-only" htmlFor={id}>
         {label}
       </label>
-      <input
-        id={id}
-        name={id}
-        type={type}
-        required={required}
-        placeholder={`${label}${required ? ' *' : ''}`}
-        aria-invalid={Boolean(error)}
-        aria-describedby={error ? `${id}-error` : undefined}
-      />
+      <div className="field-control">
+        <Input
+          id={id}
+          name={id}
+          type={type}
+          required={required}
+          placeholder=" "
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${id}-error` : undefined}
+        />
+        <span className="field-label" aria-hidden="true">
+          {label}
+          {required && <span>*</span>}
+        </span>
+      </div>
       {error && (
         <p id={`${id}-error`} role="alert">
           {error}
@@ -66,23 +110,21 @@ export function SiteFooter() {
       next.phone = 'Enter a valid phone number.'
     if (email && !/^\S+@\S+\.\S+$/.test(email))
       next.email = 'Enter a valid email address.'
-    if (!String(form.get('message') || '').trim())
-      next.message = 'Enter a message.'
     setErrors(next)
     setStatus(
       Object.keys(next).length
         ? `Please correct ${Object.keys(next).length} field errors.`
-        : 'Your message is ready to send. A delivery endpoint has not been connected yet.'
+        : 'Form validated. Submission is not connected yet.'
     )
   }
   return (
-    <footer className="footer-root">
+    <footer className="footer-root" data-visual-section="footer">
       <section
         id="contact"
-        className="contact-shell"
+        className="contact-shell px-base-pading"
         aria-labelledby="contact-title"
       >
-        <div className="contact-card">
+        <div className="contact-card max-w-page container mx-auto">
           <h2 id="contact-title">
             <span>Contact</span> now
           </h2>
@@ -103,13 +145,10 @@ export function SiteFooter() {
                   type="email"
                   error={errors.email}
                 />
-                <Field
-                  id="message"
-                  label="Message"
-                  required
-                  error={errors.message}
-                />
-                <button type="submit">Send to us</button>
+                <Field id="message" label="Message" />
+                <Button type="submit" className="contact-submit">
+                  <span>Send to us</span>
+                </Button>
               </div>
               <p className="sr-only" aria-live="polite">
                 {status}
@@ -120,21 +159,21 @@ export function SiteFooter() {
                 <h3>Contact now</h3>
                 <p>
                   HolisticVN delivers dedicated care services that truly feel
-                  just like family. We’re here to listen, care, and help you
-                  enjoy life every day.
+                  just like family. We&apos;re here to listen, care, and help
+                  you enjoy life every day.
                 </p>
               </div>
               <ul>
                 <li>
-                  {icon('map-marker-path.svg')}
+                  <LocationIcon />
                   <span>
-                    6/50–52 Anzac Parade,
+                    6/50-52 Anzac Parade,
                     <br />
                     Kensington NSW 2033
                   </span>
                 </li>
                 <li>
-                  {icon('service-icon-path.svg')}
+                  {icon(ServiceIconPathHolistic)}
                   <span>
                     7 Kalora Avenue,
                     <br />
@@ -142,13 +181,13 @@ export function SiteFooter() {
                   </span>
                 </li>
                 <li>
-                  {icon('email-path.svg')}
+                  {icon(EmailPathHolistic)}
                   <a href="mailto:admin@holisticvn.com.au">
                     admin@holisticvn.com.au
                   </a>
                 </li>
                 <li>
-                  {icon('phone-path.svg')}
+                  {icon(PhonePathHolistic)}
                   <a href="tel:+61412985100">0412 985 100</a>
                 </li>
               </ul>
@@ -157,31 +196,33 @@ export function SiteFooter() {
         </div>
       </section>
       <div className="footer-gradient">
-        <img
-          src="/holistic/footer-mark.svg"
-          alt="Holistic Care and Services"
-          className="footer-mark"
-        />
-        <div className="footer-navigation">
-          <img src="/holistic/footer-divider.svg" alt="" />
-          <nav aria-label="Footer navigation">
-            {links.map(link => (
-              <a
-                href={
-                  link === 'Contact'
-                    ? '#contact'
-                    : `#${link.toLowerCase().replace(' ', '-')}`
-                }
-                key={link}
-              >
-                {link}
-              </a>
-            ))}
-          </nav>
-        </div>
-        <div className="legal">
-          <span>ABN: 37 691 320 304</span>
-          <span>© 2026 HolisticVN. All rights reserved.</span>
+        <div className="footer-shell px-base-pading">
+          <div className="footer-content max-w-page container mx-auto">
+            <FooterMarkHolistic
+              aria-label="Holistic Care and Services"
+              className="footer-mark"
+              height={229}
+              role="img"
+              width={276}
+            />
+            <div className="footer-navigation">
+              <FooterDividerHolistic
+                aria-hidden="true"
+                className="footer-divider"
+              />
+              <nav aria-label="Footer navigation">
+                {links.map(({ sectionTitle, sectionId }) => (
+                  <Link href={sectionId} key={sectionId}>
+                    {sectionTitle}
+                  </Link>
+                ))}
+              </nav>
+            </div>
+            <div className="legal">
+              <span>ABN: 37 691 320 304</span>
+              <span>&copy; 2026 HolisticVN. All rights reserved.</span>
+            </div>
+          </div>
         </div>
       </div>
     </footer>

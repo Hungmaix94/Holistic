@@ -1,100 +1,123 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { useState } from 'react'
+
+import { LogoHolistic } from '@/components/assets/holistic'
+import { Button } from '@/components/ui/button'
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet'
 
 const links = [
-  ['About', '#about'],
-  ['Why Us', '#why-us'],
-  ['Service', '#service'],
-  ['Our Team', '#our-team'],
-  ['Blog', '#blog'],
-  ['Contact', '#contact'],
+  { sectionTitle: 'About', sectionId: '#about' },
+  { sectionTitle: 'Why Us', sectionId: '#why-us' },
+  { sectionTitle: 'Service', sectionId: '#service' },
+  { sectionTitle: 'Our Team', sectionId: '#our-team' },
+  { sectionTitle: 'Blog', sectionId: '#blog' },
+  { sectionTitle: 'Contact', sectionId: '#contact' },
 ] as const
+
+function MenuIcon({ open }: { open: boolean }) {
+  return (
+    <span className="menu-icon" data-open={open} aria-hidden="true">
+      <span />
+      <span />
+      <span />
+    </span>
+  )
+}
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
-  useEffect(() => {
-    const close = (event: KeyboardEvent) =>
-      event.key === 'Escape' && setOpen(false)
-    window.addEventListener('keydown', close)
-    return () => window.removeEventListener('keydown', close)
-  }, [])
+
   return (
-    <header className="site-header">
-      <a className="skip-link" href="#main-content">
-        Skip to content
-      </a>
-      <div className="header-inner">
-        <a href="#main-content" aria-label="Holistic home">
-          <img
-            src="/holistic/logo.svg"
-            alt="Holistic Care and Services"
-            className="header-logo"
-          />
+    <Sheet open={open} onOpenChange={setOpen}>
+      <header className="site-header" data-visual-section="header">
+        <a className="skip-link" href="#main-content">
+          Skip to content
         </a>
-        <nav className="desktop-nav" aria-label="Primary navigation">
-          {links.map(([name, href]) => (
-            <a href={href} key={href}>
-              {name}
-            </a>
-          ))}
-        </nav>
-        <div className="header-actions">
-          <a href="#contact" className="talk-button">
-            Talk to Us
-          </a>
-          <button
-            type="button"
-            className="menu-button"
-            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={open}
-            onClick={() => setOpen(!open)}
-          >
-            <img
-              src={
-                open
-                  ? '/holistic/close-vector.svg'
-                  : '/holistic/menu-vector.svg'
-              }
-              alt=""
-            />
-          </button>
-        </div>
-      </div>
-      {open && (
-        <div className="menu-overlay" onMouseDown={() => setOpen(false)}>
-          <aside
-            className="mobile-drawer"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile navigation"
-            onMouseDown={event => event.stopPropagation()}
-          >
-            <div className="drawer-header">
-              <img
-                src="/holistic/logo.svg"
-                alt="Holistic Care and Services"
+        <div className="header-shell px-base-pading">
+          <div className="header-inner max-w-page container mx-auto">
+            <Link href="#main-content" aria-label="Holistic home">
+              <LogoHolistic
                 className="header-logo"
+                width={158}
+                height={41.617}
+                aria-hidden="true"
               />
-              <button
-                type="button"
-                className="menu-button"
-                aria-label="Close navigation menu"
-                onClick={() => setOpen(false)}
-              >
-                <img src="/holistic/close-vector.svg" alt="" />
-              </button>
-            </div>
-            <nav className="mobile-nav" aria-label="Mobile navigation">
-              {links.map(([name, href]) => (
-                <a href={href} key={href} onClick={() => setOpen(false)}>
-                  {name}
-                </a>
+            </Link>
+            <nav className="desktop-nav" aria-label="Primary navigation">
+              {links.map(({ sectionTitle, sectionId }) => (
+                <Link href={sectionId} key={sectionId}>
+                  {sectionTitle}
+                </Link>
               ))}
             </nav>
-          </aside>
+            <div className="header-actions">
+              <Button asChild className="talk-button" size="xs" variant="ghost">
+                <a href="tel:+61412985100">Talk to Us</a>
+              </Button>
+              <SheetTrigger asChild>
+                <Button
+                  className="menu-button"
+                  size="icon-xs"
+                  type="button"
+                  variant="ghost"
+                  aria-label={
+                    open ? 'Close navigation menu' : 'Open navigation menu'
+                  }
+                >
+                  <MenuIcon open={open} />
+                </Button>
+              </SheetTrigger>
+            </div>
+          </div>
         </div>
-      )}
-    </header>
+      </header>
+      <SheetContent
+        side="right"
+        className="mobile-drawer"
+        aria-label="Mobile navigation"
+      >
+        <SheetTitle className="sr-only">Mobile navigation</SheetTitle>
+        <SheetDescription className="sr-only">
+          HolisticVN navigation links
+        </SheetDescription>
+        <div className="drawer-header">
+          <Link href="#main-content" aria-label="Holistic home">
+            <LogoHolistic
+              className="drawer-logo"
+              width={158}
+              height={41.617}
+              aria-hidden="true"
+            />
+          </Link>
+          <SheetClose asChild>
+            <Button
+              className="drawer-close-button"
+              size="icon-xs"
+              type="button"
+              variant="ghost"
+              aria-label="Close navigation menu"
+            >
+              <MenuIcon open />
+            </Button>
+          </SheetClose>
+        </div>
+        <nav className="mobile-nav" aria-label="Mobile navigation">
+          {links.map(({ sectionTitle, sectionId }) => (
+            <SheetClose asChild key={sectionId}>
+              <Link href={sectionId}>{sectionTitle}</Link>
+            </SheetClose>
+          ))}
+        </nav>
+      </SheetContent>
+    </Sheet>
   )
 }
