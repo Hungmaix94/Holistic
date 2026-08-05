@@ -243,3 +243,248 @@
   }
 }
 
+.why-us {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--base-7xl);
+  overflow: hidden;
+  color: var(--color-static-content-dark);
+}
+
+.why-us-header {
+  display: flex;
+  width: min(51.875rem, calc(100% - 1.875rem));
+  flex-direction: column;
+  align-items: center;
+  gap: var(--base-xs);
+  text-align: center;
+}
+
+.why-us-header h1 {
+  margin: 0;
+  font-family: var(--typeface-content-family-heading);
+  font-size: var(--typography-font-size-heading-h3);
+  font-weight: var(--typeface-content-font-weight-medium);
+  line-height: var(--line-height-120);
+}
+
+.why-us-accent {
+  color: var(--color-static-content-brand-1);
+}
+
+.why-us-header p {
+  margin: 0;
+  color: var(--color-static-content-secondary);
+  font-family: var(--typeface-content-family-paragraph);
+  font-size: var(--typography-font-size-paragraph-p);
+  font-weight: var(--typeface-content-font-weight-regular);
+  line-height: var(--line-height-150);
+}
+
+.why-us-cards-shell {
+  display: flex;
+  width: min(89.625rem, 100%);
+  flex-direction: column;
+  align-items: center;
+  gap: var(--base-4xl);
+}
+
+.why-us-cards-viewport {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.why-us-cards-viewport[data-dragging='true'] {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+.why-us-cards-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.why-us-cards {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: var(--base-2xl);
+}
+
+.why-us-card {
+  position: relative;
+  width: 21rem;
+  height: 26.1875rem;
+  flex: 0 0 21rem;
+  overflow: hidden;
+  border-radius: var(--radius-xs) var(--radius-l) var(--radius-xs)
+    var(--radius-xs);
+  color: var(--color-static-content-light);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.why-us-card-image,
+.why-us-card-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.why-us-card-image {
+  overflow: hidden;
+}
+
+.why-us-card-image img {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+.image-lifestyle,
+.image-daily,
+.image-vietnamese,
+.image-autism {
+  width: 187.05%;
+  height: 100%;
+}
+
+.image-lifestyle {
+  top: 0;
+  left: -11.95%;
+}
+
+.image-daily {
+  top: 0;
+  left: -55.59%;
+}
+
+.image-vietnamese {
+  top: 0;
+  left: -50.39%;
+}
+
+.image-autism {
+  top: 0;
+  left: -52.18%;
+}
+
+.image-person {
+  top: -6.68%;
+  left: -0.1%;
+  width: 100.2%;
+  height: 120.53%;
+}
+
+.why-us-card-overlay {
+  background: linear-gradient(to top, rgb(0 0 0 / 40%) 43.269%, transparent);
+}
+
+.why-us-card-content {
+  position: absolute;
+  top: 15.625rem;
+  left: 1.5rem;
+  display: flex;
+  width: 18rem;
+  flex-direction: column;
+  gap: var(--base-l);
+}
+
+.why-us-card-content h2 {
+  margin: 0;
+  font-family: var(--typeface-content-family-sub-heading);
+  font-size: var(--typography-font-size-subheading-sh1);
+  font-weight: var(--typeface-content-font-weight-medium);
+  line-height: var(--line-height-130);
+}
+
+.why-us-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--base-m-base);
+}
+
+.why-us-card-copy > img {
+  width: 100%;
+  height: 0.0625rem;
+}
+
+.why-us-card-copy p {
+  margin: 0;
+  font-family: var(--typeface-content-family-paragraph);
+  font-size: var(--typography-font-size-paragraph-p);
+  font-weight: var(--typeface-content-font-weight-regular);
+  line-height: var(--line-height-150);
+}
+
+.why-us-pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--base-2xs);
+}
+
+.why-us-pagination button {
+  display: grid;
+  width: 0.625rem;
+  height: 0.625rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.why-us-pagination button:focus-visible {
+  outline: 0.125rem solid var(--color-static-content-brand-1);
+  outline-offset: 0.1875rem;
+}
+
+.why-us-pagination img {
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
+@media (max-width: 47.9375rem) {
+  .why-us {
+    padding-block: var(--base-vertical);
+  }
+
+  .why-us-header h1 {
+    max-width: 22.625rem;
+  }
+
+  .why-us-cards {
+    gap: 0;
+  }
+
+  .why-us-card {
+    margin-inline: max(0px, calc((100vw - 21rem) / 2));
+    border-radius: var(--radius-xs) var(--radius-l) var(--radius-xs)
+      var(--radius-xs);
+    scroll-snap-align: center;
+  }
+
+  .why-us-card.mobile-hidden {
+    display: none;
+  }
+
+  .why-us-card--daily .image-daily {
+    top: -6.68%;
+    left: -0.1%;
+    width: 100.2%;
+    height: 120.53%;
+  }
+
+  .why-us-card--vietnamese .image-vietnamese {
+    left: -50.79%;
+  }
+
+  .why-us-card--autism .image-autism {
+    left: -12.99%;
+  }
+}
+

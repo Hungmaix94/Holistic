@@ -1,6 +1,12 @@
 'use client'
 
-import { useEffect, useRef, useState, type UIEvent } from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+  type UIEvent,
+} from 'react'
 
 const cards = [
   {
@@ -67,6 +73,7 @@ const dotCount = 4
 const autoplayDelay = 3200
 const resumeDelay = 3200
 const carouselCopies = [0, 1, 2] as const
+const dragThreshold = 5
 
 function getCycle(viewport: HTMLDivElement) {
   const middleFirst = viewport.querySelector<HTMLElement>(
@@ -111,13 +118,25 @@ function getCardIndex(viewport: HTMLDivElement, position: number) {
   const gutter =
     Number.parseFloat(getComputedStyle(viewport).scrollPaddingLeft) || 0
 
-  return middleCards.reduce((closestIndex, card, index) => {
+  const closestIndex = middleCards.reduce((closestIndex, card, index) => {
     const closest = Math.abs(
       middleCards[closestIndex].offsetLeft - gutter - position
     )
     const distance = Math.abs(card.offsetLeft - gutter - position)
     return distance < closest ? index : closestIndex
   }, 0)
+
+  return Number(middleCards[closestIndex].dataset.cardIndex)
+}
+
+function getVisibleMiddleCards(viewport: HTMLDivElement) {
+  return [
+    ...viewport.querySelectorAll<HTMLElement>('[data-carousel-copy="1"]'),
+  ].filter(card => card.offsetWidth > 0)
+}
+
+function getInitialVisibleIndex() {
+  return window.matchMedia('(max-width: 767px)').matches ? 2 : 1
 }
 
 function WhyUsCard({
@@ -143,7 +162,7 @@ function WhyUsCard({
           {mobileImage ? (
             <source media="(max-width: 767px)" srcSet={mobileImage} />
           ) : null}
-          <img className={imageClass} src={image} alt="" />
+          <img className={imageClass} src={image} alt="" draggable={false} />
         </picture>
       </div>
       <div className="why-us-card-overlay" />
@@ -164,6 +183,16 @@ export function WhyUs() {
   const autoplayTimerRef = useRef<number | undefined>(undefined)
   const resumeTimerRef = useRef<number | undefined>(undefined)
   const scheduleAutoplayRef = useRef<(() => void) | null>(null)
+  const dragRef = useRef<{
+    axis: 'pending' | 'horizontal' | 'vertical'
+    pointerId: number
+    startX: number
+    startY: number
+    startScrollLeft: number
+    lastX: number
+    lastTime: number
+    velocity: number
+  } | null>(null)
   const [activeDot, setActiveDot] = useState(0)
 
   const updateActiveDot = (viewport: HTMLDivElement) => {
@@ -174,7 +203,14 @@ export function WhyUs() {
       viewport.scrollLeft < cycle.start || viewport.scrollLeft >= cycle.end
         ? normalizeLoop(viewport)
         : viewport.scrollLeft
-    setActiveDot(getCardIndex(viewport, position) % dotCount)
+    const visibleCards = getVisibleMiddleCards(viewport)
+    const cardIndex = getCardIndex(viewport, position)
+    const visibleIndex = visibleCards.findIndex(
+      card => Number(card.dataset.cardIndex) === cardIndex
+    )
+    setActiveDot(
+      (visibleIndex - getInitialVisibleIndex() + dotCount) % dotCount
+    )
   }
 
   const handleCardsScroll = (event: UIEvent<HTMLDivElement>) => {
@@ -199,6 +235,87 @@ export function WhyUs() {
     }, resumeDelay)
   }
 
+  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (
+      !event.isPrimary ||
+      (event.pointerType === 'mouse' && event.button !== 0)
+    )
+      return
+
+    pauseAutoplay()
+    event.currentTarget.setPointerCapture(event.pointerId)
+    dragRef.current = {
+      axis: 'pending',
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      startScrollLeft: event.currentTarget.scrollLeft,
+      lastX: event.clientX,
+      lastTime: event.timeStamp,
+      velocity: 0,
+    }
+  }
+
+  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current
+    if (!drag || drag.pointerId !== event.pointerId) return
+
+    const deltaX = event.clientX - drag.startX
+    const deltaY = event.clientY - drag.startY
+    if (drag.axis === 'pending') {
+      if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < dragThreshold) return
+      drag.axis =
+        Math.abs(deltaX) > Math.abs(deltaY) ? 'horizontal' : 'vertical'
+      if (drag.axis === 'horizontal')
+        event.currentTarget.dataset.dragging = 'true'
+    }
+    if (drag.axis !== 'horizontal') return
+
+    event.preventDefault()
+    const elapsed = Math.max(event.timeStamp - drag.lastTime, 1)
+    drag.velocity = (drag.lastX - event.clientX) / elapsed
+    drag.lastX = event.clientX
+    drag.lastTime = event.timeStamp
+    event.currentTarget.scrollLeft = drag.startScrollLeft - deltaX
+  }
+
+  const finishDrag = (
+    event: ReactPointerEvent<HTMLDivElement>,
+    projectVelocity = true
+  ) => {
+    const viewport = event.currentTarget
+    const drag = dragRef.current
+    if (!drag || drag.pointerId !== event.pointerId) return
+
+    dragRef.current = null
+    delete viewport.dataset.dragging
+    if (viewport.hasPointerCapture(event.pointerId))
+      viewport.releasePointerCapture(event.pointerId)
+
+    if (drag.axis === 'horizontal') {
+      const gutter =
+        Number.parseFloat(getComputedStyle(viewport).scrollPaddingLeft) || 0
+      const projected =
+        viewport.scrollLeft + (projectVelocity ? drag.velocity * 260 : 0)
+      const cards = [
+        ...viewport.querySelectorAll<HTMLElement>('.why-us-card'),
+      ].filter(card => card.offsetWidth > 0)
+      const target = cards.reduce<HTMLElement | null>((closest, card) => {
+        if (!closest) return card
+        return Math.abs(card.offsetLeft - gutter - projected) <
+          Math.abs(closest.offsetLeft - gutter - projected)
+          ? card
+          : closest
+      }, null)
+      if (target)
+        viewport.scrollTo({
+          left: target.offsetLeft - gutter,
+          behavior: 'smooth',
+        })
+    }
+    resumeAutoplay()
+  }
+
   const handleDotClick = (dotIndex: number) => {
     const viewport = viewportRef.current
     if (!viewport) return
@@ -208,11 +325,16 @@ export function WhyUs() {
     const gutter =
       Number.parseFloat(getComputedStyle(viewport).scrollPaddingLeft) || 0
     const position = viewport.scrollLeft
+    const visibleCards = getVisibleMiddleCards(viewport)
+    const initialIndex = getInitialVisibleIndex()
+    const targetCard =
+      visibleCards[(initialIndex + dotIndex) % visibleCards.length]
+    const targetCardIndex = Number(targetCard?.dataset.cardIndex)
     const candidates = [
       ...viewport.querySelectorAll<HTMLElement>('[data-card-index]'),
     ]
       .filter(card => card.offsetWidth > 0)
-      .filter(card => Number(card.dataset.cardIndex) % dotCount === dotIndex)
+      .filter(card => Number(card.dataset.cardIndex) === targetCardIndex)
       .map(card => ({
         left: card.offsetLeft - gutter,
         distance: Math.abs(card.offsetLeft - gutter - position),
@@ -250,7 +372,14 @@ export function WhyUs() {
       if (!cycle || cycle.width <= 0) return
 
       if (!initialized) {
-        jumpTo(viewport, cycle.start)
+        const visibleCards = getVisibleMiddleCards(viewport)
+        const initialCard = visibleCards[getInitialVisibleIndex()]
+        const gutter =
+          Number.parseFloat(getComputedStyle(viewport).scrollPaddingLeft) || 0
+        jumpTo(
+          viewport,
+          initialCard ? initialCard.offsetLeft - gutter : cycle.start
+        )
         initialized = true
       }
       updateActiveDot(viewport)
@@ -332,9 +461,11 @@ export function WhyUs() {
           tabIndex={0}
           ref={viewportRef}
           onScroll={handleCardsScroll}
-          onPointerDown={pauseAutoplay}
-          onPointerUp={resumeAutoplay}
-          onPointerCancel={resumeAutoplay}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={finishDrag}
+          onPointerCancel={event => finishDrag(event, false)}
+          onLostPointerCapture={event => finishDrag(event, false)}
         >
           <div className="why-us-cards">
             {carouselCopies.flatMap(copy =>
