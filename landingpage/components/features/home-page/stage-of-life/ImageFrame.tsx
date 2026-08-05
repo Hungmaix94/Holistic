@@ -30,7 +30,7 @@ export default function ImageFrame() {
             transition={{ duration: 0.8, ease: "easeInOut" }}
             className="w-full h-full absolute inset-0"
           >
-            <CurrentMobileImage className="w-full h-full object-contain" />
+            <img src={CurrentMobileImage} className="w-full h-full object-contain" alt="Stage of Life Mobile" />
           </motion.div>
         </AnimatePresence>
       </div>
@@ -46,10 +46,7 @@ export default function ImageFrame() {
             transition={{ duration: 0.8, ease: "easeInOut" }}
             className="w-full h-full absolute inset-0"
           >
-            <CurrentDesktopImage 
-              className="w-full h-full object-cover" 
-              preserveAspectRatio="xMidYMax slice" 
-            />
+            <img src={CurrentDesktopImage} className="w-full h-full object-cover object-bottom" alt="Stage of Life Desktop" />
           </motion.div>
         </AnimatePresence>
       </div>

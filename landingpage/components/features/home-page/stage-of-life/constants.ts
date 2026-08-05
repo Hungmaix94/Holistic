@@ -1,34 +1,19 @@
-import { 
-  Group11Image, 
-  Group21Image, 
-  Group31Image, 
-  Group41Image, 
-  Group71Image, 
-  Group81Image,
-  Group91Image,
-  Group101Image,
-  Group111Image,
-  Group121Image,
-  Group131Image,
-  Group141Image
-} from '@/components/assets/image';
-
 export const STAGE_OF_LIFE_IMAGES_MOBILE = [
-  Group11Image,
-  Group21Image,
-  Group31Image,
-  Group41Image,
-  Group71Image,
-  Group81Image,
+  '/images/Group 1 1.png',
+  '/images/Group 2 1.png',
+  '/images/Group 3 1.png',
+  '/images/Group 4 1.png',
+  '/images/Group 7 1.png',
+  '/images/Group 8 1.png',
 ];
 
 export const STAGE_OF_LIFE_IMAGES_DESKTOP = [
-  Group91Image,
-  Group101Image,
-  Group111Image,
-  Group121Image,
-  Group131Image,
-  Group141Image,
+  '/images/Group 9 1.png',
+  '/images/Group 10 1.png',
+  '/images/Group 11 1.png',
+  '/images/Group 12 1.png',
+  '/images/Group 13 1.png',
+  '/images/Group 14 1.png',
 ];
 
 export const STAGE_OF_LIFE_SERVICES = [

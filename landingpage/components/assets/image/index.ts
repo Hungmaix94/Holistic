@@ -1,12 +1,1 @@
-export { default as Group101Image } from './Group101Image'
-export { default as Group111Image } from './Group111Image'
-export { default as Group11Image } from './Group11Image'
-export { default as Group121Image } from './Group121Image'
-export { default as Group131Image } from './Group131Image'
-export { default as Group141Image } from './Group141Image'
-export { default as Group21Image } from './Group21Image'
-export { default as Group31Image } from './Group31Image'
-export { default as Group41Image } from './Group41Image'
-export { default as Group71Image } from './Group71Image'
-export { default as Group81Image } from './Group81Image'
-export { default as Group91Image } from './Group91Image'
+export {};
