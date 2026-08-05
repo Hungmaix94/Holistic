@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import { BlogListHeader } from './BlogListHeader';
 import { SvgMainBlogCard } from './SvgMainBlogCard';
 import { BlogListGrid } from './BlogListGrid';
@@ -10,8 +10,16 @@ import { BLOGS, ITEMS_PER_PAGE, PAGINATION_META } from './constants';
 
 export const BlogList = () => {
   const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
   const pageParam = searchParams.get('page');
   const currentPage = pageParam ? Math.max(1, parseInt(pageParam, 10)) : 1;
+
+  const handlePageChange = (newPage: number) => {
+    const params = new URLSearchParams(searchParams);
+    params.set('page', newPage.toString());
+    router.push(`${pathname}?${params.toString()}`);
+  };
 
   // Calculate items for current page
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
@@ -35,7 +43,11 @@ export const BlogList = () => {
           <BlogListGrid blogs={regularBlogs} />
           
           {PAGINATION_META.totalPages > 1 && (
-            <Pagination meta={{ currentPage, totalPages: PAGINATION_META.totalPages }} />
+            <Pagination 
+              currentPage={currentPage} 
+              totalPages={PAGINATION_META.totalPages} 
+              onPageChange={handlePageChange} 
+            />
           )}
         </div>
       </div>
