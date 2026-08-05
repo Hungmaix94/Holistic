@@ -17,7 +17,15 @@ prompt/
 /coverage
 
 # next.js
-/.next/
+# .next/ is COMMITTED on purpose: the server lacks RAM to run `next build`,
+# so it pulls prebuilt output from git and only runs `next start`.
+# Everything below is dev-only junk that must stay out of the repo —
+# /.next/dev alone is ~440MB after running `next dev`.
+/.next/cache/
+/.next/dev/
+/.next/trace
+/.next/trace-build
+/.next/diagnostics/
 /out/
 
 # production

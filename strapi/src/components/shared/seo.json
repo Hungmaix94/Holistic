@@ -21,6 +21,18 @@
       "multiple": false,
       "required": false,
       "allowedTypes": ["images"]
+    },
+    "keywords": {
+      "type": "text"
+    },
+    "metaRobots": {
+      "type": "string"
+    },
+    "canonicalURL": {
+      "type": "string"
+    },
+    "structuredData": {
+      "type": "json"
     }
   }
 }
