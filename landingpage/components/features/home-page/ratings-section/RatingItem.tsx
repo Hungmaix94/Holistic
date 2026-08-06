@@ -14,11 +14,11 @@ interface RatingItemProps {
 
 export default function RatingItem({ stars, comment, user }: RatingItemProps) {
   return (
-    <div className="w-[81vw] max-w-[320px] md:max-w-[400px] aspect-[320/271] flex flex-col shrink-0">
+    <div className="w-[81vw] max-w-[320px] md:max-w-100 aspect-320/271 flex flex-col shrink-0">
       {/* div comment */}
-      <div className="flex-1 bg-static-background-secondary rounded-t-[var(--radius-xs)] rounded-tr-[var(--radius-m)] relative">
+      <div className="flex-1 bg-static-background-secondary rounded-l-xs rounded-tr-m relative">
         {/* div(để layout) */}
-        <div className="mt-[25px] mx-[40px] flex flex-col gap-base-l h-[calc(190/271*100%)] justify-start items-start">
+        <div className="mt-6.25 mx-10 flex flex-col gap-base-l h-[calc(190/271*100%)] justify-start items-start">
           {/* 5 ngôi sao */}
           <div className="flex flex-row gap-base-2xs">
             {Array.from({ length: 5 }).map((_, i) => (

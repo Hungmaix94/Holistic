@@ -7,7 +7,7 @@ import RatingsSection from './ratings-section/RatingsSection';
 
 export default function HomePage() {
   return (
-    <div className="@container container mx-auto relative min-h-screen w-full flex flex-col pt-13.25 md:pt-21 ">
+    <div className="mx-auto relative min-h-screen w-full flex flex-col pt-13.25 md:pt-21 ">
       {/* Hero Section */}
       <div className="w-full">
         {/* Mobile View */}

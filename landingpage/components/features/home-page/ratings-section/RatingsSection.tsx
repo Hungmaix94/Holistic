@@ -48,7 +48,7 @@ export default function RatingsSection() {
 
   return (
     <section className="w-full py-base-vertical bg-static-background-primary overflow-hidden relative">
-      <div className="flex flex-col gap-base-7xl w-full mx-auto">
+      <div className="@container container overflow-hidden flex flex-col gap-base-7xl w-full mx-auto">
         {/* Header container with section padding */}
         <div className="px-base-pading md:px-base-s lg:px-base-7xl xl:px-base-pading">
           <Header />
@@ -57,7 +57,7 @@ export default function RatingsSection() {
         {/* Slider spans full width on mobile, but respects section padding on desktop */}
         <div className="w-full flex flex-col gap-base-4xl md:px-base-s lg:px-base-7xl xl:px-base-pading">
           {/* Slider Viewport (Embla) */}
-          <div className="overflow-hidden w-full" ref={emblaRef}>
+          <div className=" w-full" ref={emblaRef}>
             {/* Slider Container */}
             <div className="flex">
               {SLIDES_DATA.map((item, index) => (
