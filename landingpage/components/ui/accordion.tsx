@@ -63,7 +63,7 @@ function AccordionContent({
       className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
       {...props}
     >
-      <div className={cn("w-full h-[var(--radix-accordion-content-height)]", className)}>
+      <div className={cn("w-full", className)}>
         {children}
       </div>
     </AccordionPrimitive.Content>
