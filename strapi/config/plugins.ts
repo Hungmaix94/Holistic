@@ -41,6 +41,24 @@ const config = ({
       },
     },
   },
+  email: {
+    config: {
+      provider: 'nodemailer',
+      providerOptions: {
+        host: env('ZOHO_MAIL_SMTP_HOST', 'smtp.zoho.com'),
+        port: env.int('ZOHO_MAIL_SMTP_PORT', 587),
+        secure: env.bool('ZOHO_MAIL_SMTP_SECURE', false),
+        auth: {
+          user: env('ZOHO_MAIL_SOURCE_EMAIL'),
+          pass: env('ZOHO_MAIL_PASSWORD'),
+        },
+      },
+      settings: {
+        defaultFrom: env('ZOHO_MAIL_FROM'),
+        defaultReplyTo: env('ZOHO_MAIL_INFO_EMAIL'),
+      },
+    },
+  },
 });
 
 export default config;

@@ -48,12 +48,12 @@ export default function QuestionsContact() {
 
   return (
     <section className="w-full py-base-vertical px-base-pading md:px-base-s lg:px-base-7xl xl:px-base-pading bg-static-background-secondary overflow-hidden">
-      <div className="flex flex-col gap-base-7xl w-full mx-auto">
+      <div className="overflow-hidden @container container flex flex-col gap-base-7xl w-full mx-auto">
         <Header />
         
         <div className="w-full flex flex-col gap-base-4xl">
           {/* Slider Viewport (Embla) */}
-          <div className="overflow-hidden @container" ref={emblaRef}>
+          <div className="overflow-hidden" ref={emblaRef}>
             {/* Slider Container */}
             <div className="flex">
               {SLIDES_DATA.map((item, index) => (

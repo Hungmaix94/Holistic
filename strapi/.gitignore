@@ -125,7 +125,11 @@ coverage
 license.txt
 exports
 .strapi
-dist
-build
 .strapi-updater.json
 .strapi-cloud.json
+
+# Build output is COMMITTED on purpose: the server runs out of RAM during
+# `strapi build` (OOM-killed, exit 137), so it pulls a prebuilt dist/ from git
+# and only runs `yarn start`. Do NOT re-add `dist` or `build` here — a bare
+# `build` pattern also matches dist/build, silently dropping the admin panel.
+dist/tsconfig.tsbuildinfo
