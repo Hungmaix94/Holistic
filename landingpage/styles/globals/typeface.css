@@ -5,13 +5,25 @@
   --font-sub-heading: var(--typeface-content-family-sub-heading);
   --font-paragraph: var(--typeface-content-family-paragraph);
   --font-caption: var(--typeface-content-family-caption);
-  --font-weight-typeface-content-font-weight-semibold: var(--typeface-content-font-weight-semibold);
-  --font-weight-typeface-content-font-weight-bold: var(--typeface-content-font-weight-bold);
-  --font-weight-typeface-content-font-weight-medium: var(--typeface-content-font-weight-medium);
-  --font-weight-typeface-content-font-weight-regular: var(--typeface-content-font-weight-regular);
+  --font-weight-typeface-content-font-weight-semibold: var(
+    --typeface-content-font-weight-semibold
+  );
+  --font-weight-typeface-content-font-weight-bold: var(
+    --typeface-content-font-weight-bold
+  );
+  --font-weight-typeface-content-font-weight-medium: var(
+    --typeface-content-font-weight-medium
+  );
+  --font-weight-typeface-content-font-weight-regular: var(
+    --typeface-content-font-weight-regular
+  );
   --font-typeface-button-family-button: var(--typeface-button-family-button);
-  --font-weight-typeface-button-font-weight-bold: var(--typeface-button-font-weight-bold);
-  --font-weight-typeface-button-font-weight-regular: var(--typeface-button-font-weight-regular);
+  --font-weight-typeface-button-font-weight-bold: var(
+    --typeface-button-font-weight-bold
+  );
+  --font-weight-typeface-button-font-weight-regular: var(
+    --typeface-button-font-weight-regular
+  );
 }
 
 :root {
