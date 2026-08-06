@@ -148,7 +148,7 @@
 
   .cards {
     width: 898px;
-    gap: var(--base-4xl);
+    gap: var(--base-5xl);
   }
 
   .card {
