@@ -4,6 +4,7 @@ import '@fontsource-variable/alan-sans'
 import { SiteFooter } from '@/components/home/site-footer'
 import { SiteHeader } from '@/components/home/site-header'
 import './globals.css'
+import { SeoApi } from '@/api/seo.api'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -25,13 +26,8 @@ export async function generateMetadata(): Promise<Metadata> {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.holisticvn.com.au';
     const baseUrl = apiUrl.endsWith('/') ? apiUrl.slice(0, -1) : apiUrl;
     
-    // Fetch Global SEO (Tận dụng cơ chế dedupe/cache của Next.js, không sợ bị gọi đúp API)
-    const res = await fetch(`${baseUrl}/api/global?populate=favicon,defaultSeo.shareImage`, {
-      headers: { 'Authorization': `Bearer ${process.env.NEXT_PUBLIC_API_KEY}` },
-      next: { revalidate: 3600 } 
-    });
-
-    const data = await res.json();
+    // Sử dụng SeoApi tập trung
+    const data = await SeoApi.getGlobalSeo();
     const globalData = data.data;
 
     if (!globalData) return { title: 'HolisticVN' };
