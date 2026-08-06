@@ -1,6 +1,13 @@
 'use client'
 
-import { useLayoutEffect, useRef, useState, type UIEvent } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type UIEvent,
+} from 'react'
 import { useHorizontalDrag } from './use-horizontal-drag'
 import styles from './our-team.module.css'
 
@@ -27,69 +34,17 @@ const cards = [
   },
 ] as const
 
-const initialIndex = 0
+const initialIndex = 1
+const autoplayDelay = 3200
+const carouselQuery = '(max-width: 1024px)'
 
 export function OurTeam() {
   const viewportRef = useRef<HTMLDivElement>(null)
-  const initialScrollFramesRef = useRef<number[]>([])
   const isInitializingRef = useRef(false)
   const [activeIndex, setActiveIndex] = useState(initialIndex)
-  const { isDragging, ...dragEvents } = useHorizontalDrag()
+  const [isInteracting, setIsInteracting] = useState(false)
 
-  useLayoutEffect(() => {
-    if (!window.matchMedia('(max-width: 1023px)').matches) return
-
-    const viewport = viewportRef.current
-    const card =
-      viewport?.querySelectorAll<HTMLElement>('[data-team-card]')[initialIndex]
-    if (!viewport || !card) return
-
-    const targetOffset =
-      card.offsetLeft - (viewport.clientWidth - card.offsetWidth) / 2
-    isInitializingRef.current = true
-    setActiveIndex(initialIndex)
-    viewport.scrollLeft = Math.max(
-      0,
-      Math.min(targetOffset, viewport.scrollWidth - viewport.clientWidth)
-    )
-
-    const firstFrame = window.requestAnimationFrame(() => {
-      const secondFrame = window.requestAnimationFrame(() => {
-        isInitializingRef.current = false
-        initialScrollFramesRef.current = []
-      })
-      initialScrollFramesRef.current = [secondFrame]
-    })
-    initialScrollFramesRef.current = [firstFrame]
-
-    return () => {
-      isInitializingRef.current = false
-      initialScrollFramesRef.current.forEach(frame =>
-        window.cancelAnimationFrame(frame)
-      )
-      initialScrollFramesRef.current = []
-    }
-  }, [])
-
-  const syncActiveIndex = (viewport: HTMLDivElement) => {
-    const centre = viewport.scrollLeft + viewport.clientWidth / 2
-    const cards = [
-      ...viewport.querySelectorAll<HTMLElement>('[data-team-card]'),
-    ]
-    const nearest = cards.reduce(
-      (current, card, index) =>
-        Math.abs(card.offsetLeft + card.offsetWidth / 2 - centre) <
-        Math.abs(
-          cards[current].offsetLeft + cards[current].offsetWidth / 2 - centre
-        )
-          ? index
-          : current,
-      0
-    )
-    setActiveIndex(nearest)
-  }
-
-  const scrollToCard = (index: number) => {
+  const scrollToCard = useCallback((index: number) => {
     setActiveIndex(index)
     window.requestAnimationFrame(() => {
       const viewport = viewportRef.current
@@ -102,6 +57,88 @@ export function OurTeam() {
         behavior: 'smooth',
       })
     })
+  }, [])
+
+  const { isDragging, ...dragEvents } = useHorizontalDrag({
+    onInteractionEnd: () => {
+      const viewport = viewportRef.current
+      if (viewport) syncActiveIndex(viewport)
+      setIsInteracting(false)
+    },
+    onInteractionStart: () => setIsInteracting(true),
+  })
+
+  useLayoutEffect(() => {
+    if (!window.matchMedia(carouselQuery).matches) return
+
+    const viewport = viewportRef.current
+    if (!viewport) return
+
+    isInitializingRef.current = true
+    let frame: number | undefined
+    const timer = window.setTimeout(() => {
+      const card =
+        viewport?.querySelectorAll<HTMLElement>('[data-team-card]')[
+          initialIndex
+        ]
+      if (!card) {
+        isInitializingRef.current = false
+        return
+      }
+      const maximumScrollLeft = viewport.scrollWidth - viewport.clientWidth
+      if (maximumScrollLeft < card.offsetWidth) return
+      const targetOffset =
+        card.offsetLeft - (viewport.clientWidth - card.offsetWidth) / 2
+      setActiveIndex(initialIndex)
+      viewport.scrollLeft = Math.max(
+        0,
+        Math.min(targetOffset, maximumScrollLeft)
+      )
+      frame = window.requestAnimationFrame(() => {
+        isInitializingRef.current = false
+      })
+    }, 0)
+
+    return () => {
+      isInitializingRef.current = false
+      window.clearTimeout(timer)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (
+      isInteracting ||
+      !window.matchMedia(carouselQuery).matches ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
+      return
+
+    const timer = window.setTimeout(
+      () => scrollToCard((activeIndex + 1) % cards.length),
+      autoplayDelay
+    )
+    return () => window.clearTimeout(timer)
+  }, [activeIndex, isInteracting, scrollToCard])
+
+  const syncActiveIndex = (viewport: HTMLDivElement) => {
+    const centre = viewport.scrollLeft + viewport.clientWidth / 2
+    const teamCards = [
+      ...viewport.querySelectorAll<HTMLElement>('[data-team-card]'),
+    ]
+    const nearest = teamCards.reduce(
+      (current, card, index) =>
+        Math.abs(card.offsetLeft + card.offsetWidth / 2 - centre) <
+        Math.abs(
+          teamCards[current].offsetLeft +
+            teamCards[current].offsetWidth / 2 -
+            centre
+        )
+          ? index
+          : current,
+      0
+    )
+    setActiveIndex(nearest)
   }
 
   return (
@@ -119,7 +156,7 @@ export function OurTeam() {
         </h2>
         <p>
           Our team brings together expertise, warmth, and a genuine passion for
-          making a difference in people’s lives
+          making a difference in people&apos;s lives
         </p>
       </header>
 
@@ -153,10 +190,9 @@ export function OurTeam() {
                   draggable={false}
                 />
                 <h3>{card.title}</h3>
-                <p>
-                  {card.role}.
-                  <br />
-                  Bằng cấp: {card.qualifications}.
+                <p className={styles.role}>{card.role}</p>
+                <p className={styles.qualifications}>
+                  Qualifications: {card.qualifications}
                 </p>
               </article>
             ))}

@@ -15,9 +15,7 @@ const cards = [
     description:
       'We focus on living, not just care. Every service is designed around enjoying life',
     image: '/holistic/why-us/lifestyle-figma.jpg',
-    mobileImage: undefined,
     imageClass: 'image-lifestyle',
-    mobileHidden: false,
   },
   {
     id: 'daily',
@@ -25,8 +23,6 @@ const cards = [
     description: "Happiness isn't optional, it's central to everything we do",
     image: '/holistic/why-us/daily-joy-figma.jpg',
     imageClass: 'image-daily',
-    mobileImage: '/holistic/why-us/person-centred-figma.jpg',
-    mobileHidden: false,
   },
   {
     id: 'vietnamese',
@@ -35,8 +31,6 @@ const cards = [
       'Deep respect, warmth, and family-oriented care rooted in culture',
     image: '/holistic/why-us/vietnamese-values.jpg',
     imageClass: 'image-vietnamese',
-    mobileImage: '/holistic/why-us/autism-friendly-figma.jpg',
-    mobileHidden: false,
   },
   {
     id: 'person',
@@ -44,9 +38,7 @@ const cards = [
     description:
       'Individualised support that adapts to your unique needs and goals',
     image: '/holistic/why-us/person-centred-figma.jpg',
-    mobileImage: undefined,
     imageClass: 'image-person',
-    mobileHidden: true,
   },
   {
     id: 'autism',
@@ -54,22 +46,17 @@ const cards = [
     description: 'Inclusive, neurodiversity-affirming environments for all',
     image: '/holistic/why-us/autism-friendly-figma.jpg',
     imageClass: 'image-autism',
-    mobileImage: '/holistic/why-us/lifestyle-figma.jpg',
-    mobileHidden: false,
   },
   {
     id: 'community',
     title: 'Community-Driven',
     description:
       'Local, trusted, and deeply connected to the communities we serve',
-    image: '/holistic/why-us/person-centred-figma.jpg',
-    mobileImage: undefined,
-    imageClass: 'image-person',
-    mobileHidden: false,
+    image: '/holistic/why-us/community-driven-figma.jpg',
+    imageClass: 'image-community',
   },
 ] as const
 
-const dotCount = 4
 const autoplayDelay = 3200
 const resumeDelay = 3200
 const carouselCopies = [0, 1, 2, 3, 4] as const
@@ -173,7 +160,7 @@ export function WhyUs() {
 
   const finishAt = useCallback((index: number) => {
     logicalIndexRef.current = index
-    setActiveDot(modulo(index, dotCount))
+    setActiveDot(modulo(index, geometryRef.current.points.length))
     setActiveCardIndex(modulo(index + 1, cards.length))
     viewportRef.current?.setAttribute('data-logical-index', String(index))
   }, [])
@@ -252,7 +239,7 @@ export function WhyUs() {
         cycle: step * middle.length,
         points,
         origin,
-        alignment: window.matchMedia('(max-width: 767px)').matches
+        alignment: window.matchMedia('(max-width: 701px)').matches
           ? (viewport.clientWidth - middle[0].offsetWidth) / 2
           : 0,
       }
@@ -343,7 +330,9 @@ export function WhyUs() {
   const goTo = (dot: number) => {
     pauseAutoplay()
     moveTo(
-      logicalIndexRef.current + dot - modulo(logicalIndexRef.current, dotCount)
+      logicalIndexRef.current +
+        dot -
+        modulo(logicalIndexRef.current, geometryRef.current.points.length)
     )
   }
 
@@ -380,7 +369,7 @@ export function WhyUs() {
               cards.map((card, cardIndex) => (
                 <article
                   key={`${copy}-${card.id}`}
-                  className={`why-us-card why-us-card--${card.id} ${card.mobileHidden ? 'mobile-hidden' : ''}`}
+                  className={`why-us-card why-us-card--${card.id}`}
                   data-carousel-copy={copy}
                   data-card-id={card.id}
                   data-card-index={cardIndex}
@@ -392,20 +381,12 @@ export function WhyUs() {
                   aria-hidden={copy === 2 ? undefined : true}
                 >
                   <div className="why-us-card-image">
-                    <picture>
-                      {card.mobileImage ? (
-                        <source
-                          media="(max-width: 767px)"
-                          srcSet={card.mobileImage}
-                        />
-                      ) : null}
-                      <img
-                        className={card.imageClass}
-                        src={card.image}
-                        alt=""
-                        draggable={false}
-                      />
-                    </picture>
+                    <img
+                      className={card.imageClass}
+                      src={card.image}
+                      alt=""
+                      draggable={false}
+                    />
                   </div>
                   <div className="why-us-card-overlay" />
                   <div className="why-us-card-content">
@@ -422,9 +403,9 @@ export function WhyUs() {
         </div>
         <div
           className="why-us-pagination"
-          aria-label={`Cards position ${activeDot + 1} of ${dotCount}`}
+          aria-label={`Cards position ${activeDot + 1} of ${cards.length}`}
         >
-          {Array.from({ length: dotCount }, (_, index) => (
+          {Array.from({ length: cards.length }, (_, index) => (
             <button
               key={index}
               type="button"
