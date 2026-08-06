@@ -13,7 +13,7 @@ interface ServiceItemProps {
 export default function ServiceItem({ id, title, heading, list }: ServiceItemProps) {
   return (
     <AccordionItem value={`item-${id}`} className="group/item flex flex-col w-full border-none">
-      <AccordionTrigger className="flex justify-between items-center w-full focus:outline-none">
+      <AccordionTrigger className="cursor-pointer flex justify-between items-center w-full focus:outline-none">
         <h3 
           className="text-subheading-sh1 group-data-[state=open]/item:text-interaction-action-content-secondary-active group-data-[state=closed]/item:text-interaction-action-content-secondary-base transition-colors"
         >
@@ -26,7 +26,7 @@ export default function ServiceItem({ id, title, heading, list }: ServiceItemPro
         </div>
       </AccordionTrigger>
 
-      <AccordionContent className="mt-base-l">
+      <AccordionContent className=" mt-base-l">
         <div className="flex flex-col gap-2">
           {heading && (
             <div className="text-subheading-sh4 font-typeface-content-font-weight-regular text-static-content-dark text-line-height-130">

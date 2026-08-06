@@ -1,19 +1,19 @@
 export const STAGE_OF_LIFE_IMAGES_MOBILE = [
-  '/images/Group 1 1.png',
-  '/images/Group 2 1.png',
-  '/images/Group 3 1.png',
-  '/images/Group 4 1.png',
-  '/images/Group 7 1.png',
-  '/images/Group 8 1.png',
+  '/images/stage_of_life_1.png',
+  '/images/stage_of_life_2.png',
+  '/images/stage_of_life_3.png',
+  '/images/stage_of_life_4.png',
+  '/images/stage_of_life_7.png',
+  '/images/stage_of_life_8.png',
 ];
 
 export const STAGE_OF_LIFE_IMAGES_DESKTOP = [
-  '/images/Group 9 1.png',
-  '/images/Group 10 1.png',
-  '/images/Group 11 1.png',
-  '/images/Group 12 1.png',
-  '/images/Group 13 1.png',
-  '/images/Group 14 1.png',
+  '/images/stage_of_life_9.png',
+  '/images/stage_of_life_10.png',
+  '/images/stage_of_life_11.png',
+  '/images/stage_of_life_12.png',
+  '/images/stage_of_life_13.png',
+  '/images/stage_of_life_14.png',
 ];
 
 export const STAGE_OF_LIFE_SERVICES = [
