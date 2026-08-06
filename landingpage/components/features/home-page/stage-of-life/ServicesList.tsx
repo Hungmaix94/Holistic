@@ -12,7 +12,8 @@ export default function ServicesList() {
           key={service.id}
           id={service.id}
           title={service.title}
-          description={service.description}
+          heading={service.heading}
+          list={service.list}
         />
       ))}
     </Accordion>
