@@ -22,8 +22,7 @@ const cards = [
   {
     id: 'daily',
     title: 'Daily Joy & Fun',
-    description:
-      'Happiness isnâ€™t optional, itâ€™s central to everything we do',
+    description: "Happiness isn't optional, it's central to everything we do",
     image: '/holistic/why-us/daily-joy-figma.jpg',
     imageClass: 'image-daily',
     mobileImage: '/holistic/why-us/person-centred-figma.jpg',
@@ -362,8 +361,9 @@ export function WhyUs() {
           <span> Different</span>
         </h1>
         <p>
-          Weâ€™re not just another care provider. Weâ€™re a community of people
-          who believe that everyone deserves to enjoy life, every single day
+          We&apos;re not just another care provider. We&apos;re a community of
+          people who believe that everyone deserves to enjoy life, every single
+          day
         </p>
       </header>
       <div className="why-us-cards-shell">
