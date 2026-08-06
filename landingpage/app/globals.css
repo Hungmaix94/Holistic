@@ -292,21 +292,36 @@
 
 .why-us-cards-shell {
   display: flex;
-  width: min(89.625rem, 100%);
+  width: min(21rem, 100%);
   flex-direction: column;
   align-items: center;
   gap: var(--base-4xl);
 }
 
 .why-us-cards-viewport {
-  --why-us-page-gutter: max(0.9375rem, calc((100vw - 73.125rem) / 2));
-  box-sizing: border-box;
   width: 100%;
   overflow: hidden;
-  padding-inline: var(--why-us-page-gutter);
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
+}
+
+@media (min-width: 43.875rem) {
+  .why-us-cards-shell {
+    width: 43.875rem;
+  }
+}
+
+@media (min-width: 66.75rem) {
+  .why-us-cards-shell {
+    width: 66.75rem;
+  }
+}
+
+@media (min-width: 89.625rem) {
+  .why-us-cards-shell {
+    width: 89.625rem;
+  }
 }
 
 .why-us-cards-viewport[data-dragging='true'] {
@@ -463,12 +478,8 @@
     gap: 0;
   }
 
-  .why-us-cards-viewport {
-    padding-inline: 0;
-  }
-
   .why-us-card {
-    margin-inline: max(0px, calc((100vw - 21rem) / 2));
+    margin-inline: 0;
     border-radius: var(--radius-xs) var(--radius-l) var(--radius-xs)
       var(--radius-xs);
   }
