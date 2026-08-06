@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { ImageWithFallback } from './ImageWithFallback';
 import { InfoCard } from './InfoCard';
 
@@ -9,6 +10,7 @@ interface SvgMainBlogCardProps {
     title: string;
     contentPreview: string;
     publishDate: string;
+    slug?: string;
   };
 }
 
@@ -18,6 +20,8 @@ export const SvgMainBlogCard: React.FC<SvgMainBlogCardProps> = ({ blog }) => {
   const stepX = 770; 
   const stepY = 408; 
   const r = 20;
+  
+  const href = `/blogs/${blog.slug || blog.id}`;
 
   // Hàm tạo CSS Variables cho từng breakpoint
   const getVars = (div2W: number, div3H: number) => {
@@ -35,7 +39,7 @@ export const SvgMainBlogCard: React.FC<SvgMainBlogCardProps> = ({ blog }) => {
   };
 
   return (
-    <div className="relative w-full bg-transparent group">
+    <Link href={href} className="relative w-full bg-transparent group block cursor-pointer">
       <style>{`
         .dynamic-blog-card {
           /* Thông số mặc định cho md (768px trở lên) */
@@ -113,6 +117,6 @@ export const SvgMainBlogCard: React.FC<SvgMainBlogCardProps> = ({ blog }) => {
         </div>
       </div>
 
-    </div>
+    </Link>
   );
 };
