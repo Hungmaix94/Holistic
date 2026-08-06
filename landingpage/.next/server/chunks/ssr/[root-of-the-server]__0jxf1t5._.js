@@ -5,25 +5,25 @@ module.exports = [
       require('next/dist/shared/lib/no-fallback-error.external.js')
     )
   },
-  23553,
-  (a, b, c) => {
-    'use strict'
-    c._ = function (a) {
-      return a && a.__esModule ? a : { default: a }
-    }
-  },
   66516,
   a => {
     a.v(
-      '/_next/static/media/favicon.2vob68tjqpejf.ico' +
+      '/_next/static/media/favicon.286jnfbefp0dh.ico' +
         (globalThis.NEXT_CLIENT_ASSET_SUFFIX || '')
     )
   },
   43874,
   a => {
     'use strict'
-    let b = { src: a.i(66516).default, width: 256, height: 256 }
+    let b = { src: a.i(66516).default, width: 48, height: 48 }
     a.s(['default', 0, b])
+  },
+  23553,
+  (a, b, c) => {
+    'use strict'
+    c._ = function (a) {
+      return a && a.__esModule ? a : { default: a }
+    }
   },
   51639,
   (a, b, c) => {
@@ -244,4 +244,4 @@ body { margin: 0; color: var(--next-error-text); background: var(--next-error-bg
   },
 ]
 
-//# sourceMappingURL=%5Broot-of-the-server%5D__1y88eyp._.js.map
+//# sourceMappingURL=%5Broot-of-the-server%5D__0jxf1t5._.js.map

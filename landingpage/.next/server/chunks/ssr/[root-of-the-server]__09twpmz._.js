@@ -62,6 +62,16 @@ module.exports = [
     'use strict'
     b.exports = a.r(22584).vendored['react-ssr'].React
   },
+  14413,
+  (a, b, c) => {
+    'use strict'
+    b.exports = a.r(22584).vendored.contexts.AppRouterContext
+  },
+  78541,
+  (a, b, c) => {
+    'use strict'
+    b.exports = a.r(22584).vendored['react-ssr'].ReactServerDOMTurbopackClient
+  },
   67901,
   (a, b, c) => {
     'use strict'
@@ -69,4 +79,4 @@ module.exports = [
   },
 ]
 
-//# sourceMappingURL=%5Broot-of-the-server%5D__0gtl71k._.js.map
+//# sourceMappingURL=%5Broot-of-the-server%5D__09twpmz._.js.map

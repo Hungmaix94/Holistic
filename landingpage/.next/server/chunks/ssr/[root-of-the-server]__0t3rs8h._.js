@@ -253,17 +253,6 @@ module.exports = [
         require('next/dist/server/app-render/dynamic-access-async-storage.external.js')
     )
   },
-  2924,
-  (a, b, c) => {
-    'use strict'
-    b.exports = a.r(51168).vendored['react-rsc'].ReactServerDOMTurbopackServer
-  },
-  70406,
-  (a, b, c) => {
-    b.exports = a.x('next/dist/compiled/@opentelemetry/api', () =>
-      require('next/dist/compiled/@opentelemetry/api')
-    )
-  },
   18622,
   (a, b, c) => {
     b.exports = a.x(
@@ -282,11 +271,22 @@ module.exports = [
     'use strict'
     b.exports = a.r(51168).vendored['react-rsc'].ReactJsxRuntime
   },
+  2924,
+  (a, b, c) => {
+    'use strict'
+    b.exports = a.r(51168).vendored['react-rsc'].ReactServerDOMTurbopackServer
+  },
   25166,
   (a, b, c) => {
     'use strict'
     b.exports = a.r(51168).vendored['react-rsc'].React
   },
+  70406,
+  (a, b, c) => {
+    b.exports = a.x('next/dist/compiled/@opentelemetry/api', () =>
+      require('next/dist/compiled/@opentelemetry/api')
+    )
+  },
 ]
 
-//# sourceMappingURL=%5Broot-of-the-server%5D__163kh_6._.js.map
+//# sourceMappingURL=%5Broot-of-the-server%5D__0t3rs8h._.js.map

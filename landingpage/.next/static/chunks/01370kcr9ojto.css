@@ -1,0 +1,172 @@
+.our-team-module__FUiZVq__section {
+  align-items: center;
+  gap: var(--base-7xl);
+  padding-block: var(--base-vertical);
+  color: var(--color-static-content-dark);
+  background: linear-gradient(#fff0 0%, #81e9de 129.65%);
+  flex-direction: column;
+  display: flex;
+  overflow: hidden;
+}
+.our-team-module__FUiZVq__header {
+  align-items: center;
+  gap: var(--base-xs);
+  text-align: center;
+  flex-direction: column;
+  width: min(44.5625rem, 100% - 1.875rem);
+  display: flex;
+}
+.our-team-module__FUiZVq__header h2 {
+  font-family: var(--typeface-content-family-heading);
+  font-size: var(--typography-font-size-heading-h3);
+  white-space: nowrap;
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.our-team-module__FUiZVq__accent {
+  color: var(--color-static-content-brand-1);
+}
+.our-team-module__FUiZVq__mobileAccent {
+  color: inherit;
+}
+.our-team-module__FUiZVq__header p,
+.our-team-module__FUiZVq__card p {
+  font-family: var(--typeface-content-family-paragraph);
+  text-align: center;
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.our-team-module__FUiZVq__header p {
+  color: var(--color-static-content-secondary);
+  font-size: var(--typography-font-size-paragraph-p);
+}
+.our-team-module__FUiZVq__cardsShell {
+  flex-direction: column;
+  align-items: center;
+  width: min(60.625rem, 100%);
+  display: flex;
+}
+.our-team-module__FUiZVq__cardsViewport {
+  -webkit-user-select: none;
+  user-select: none;
+  width: 100%;
+  max-width: 100%;
+}
+.our-team-module__FUiZVq__cardsViewport img {
+  -webkit-user-drag: none;
+}
+.our-team-module__FUiZVq__cards {
+  justify-content: space-between;
+  align-items: flex-start;
+  display: flex;
+}
+.our-team-module__FUiZVq__card {
+  flex-direction: column;
+  flex: 0 0 270px;
+  align-items: center;
+  gap: 4px;
+  width: 270px;
+  display: flex;
+}
+.our-team-module__FUiZVq__card > img {
+  object-fit: cover;
+  width: 247.302px;
+  height: 296.001px;
+  display: block;
+}
+.our-team-module__FUiZVq__card h3 {
+  width: 100%;
+  font-family: var(--typeface-content-family-heading);
+  font-size: var(--typography-font-size-subheading-sh1);
+  text-align: center;
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.our-team-module__FUiZVq__card p {
+  width: 246px;
+  color: var(--color-static-content-color-2);
+  font-size: var(--typography-font-size-caption-c1);
+}
+.our-team-module__FUiZVq__pagination {
+  display: none;
+}
+@media (max-width: 1024px) {
+  .our-team-module__FUiZVq__header h2 {
+    white-space: normal;
+  }
+  .our-team-module__FUiZVq__mobileAccent {
+    color: var(--color-static-content-brand-1);
+  }
+  .our-team-module__FUiZVq__cardsShell {
+    gap: var(--base-4xl);
+    width: 100%;
+  }
+  .our-team-module__FUiZVq__cardsViewport {
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    cursor: grab;
+    touch-action: pan-y;
+    max-width: none;
+    scroll-padding-inline: calc(50% - 135px);
+    overflow-x: auto;
+  }
+  .our-team-module__FUiZVq__cardsViewport::-webkit-scrollbar {
+    display: none;
+  }
+  .our-team-module__FUiZVq__cardsViewport[data-dragging='true'] {
+    cursor: grabbing;
+  }
+  .our-team-module__FUiZVq__cardsViewport[data-dragging='true'],
+  .our-team-module__FUiZVq__cardsViewport[data-inertia='true'] {
+    scroll-snap-type: none;
+  }
+  .our-team-module__FUiZVq__cards {
+    gap: var(--base-4xl);
+    width: 898px;
+  }
+  .our-team-module__FUiZVq__card {
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+  .our-team-module__FUiZVq__pagination {
+    align-items: center;
+    gap: var(--base-xs);
+    display: flex;
+  }
+  .our-team-module__FUiZVq__pagination button {
+    cursor: pointer;
+    background: 0 0;
+    border: 0;
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    display: grid;
+  }
+  .our-team-module__FUiZVq__pagination button:focus-visible {
+    outline: 2px solid var(--color-static-content-brand-1);
+    outline-offset: 3px;
+  }
+  .our-team-module__FUiZVq__pagination img {
+    width: 10px;
+    height: 10px;
+    display: block;
+  }
+}
+@media (max-width: 898px) {
+  .our-team-module__FUiZVq__cards {
+    width: max-content;
+    padding-inline: calc(50vw - 135px);
+  }
+}
+@media (min-width: 899px) and (max-width: 1024px) {
+  .our-team-module__FUiZVq__cardsViewport {
+    justify-content: center;
+    display: flex;
+  }
+  .our-team-module__FUiZVq__cards {
+    flex: 0 0 898px;
+  }
+}

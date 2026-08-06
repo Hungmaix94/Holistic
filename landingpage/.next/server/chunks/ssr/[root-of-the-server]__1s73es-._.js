@@ -8,14 +8,14 @@ module.exports = [
   66516,
   a => {
     a.v(
-      '/_next/static/media/favicon.2vob68tjqpejf.ico' +
+      '/_next/static/media/favicon.286jnfbefp0dh.ico' +
         (globalThis.NEXT_CLIENT_ASSET_SUFFIX || '')
     )
   },
   43874,
   a => {
     'use strict'
-    let b = { src: a.i(66516).default, width: 256, height: 256 }
+    let b = { src: a.i(66516).default, width: 48, height: 48 }
     a.s(['default', 0, b])
   },
   15728,
