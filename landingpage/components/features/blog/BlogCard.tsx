@@ -1,5 +1,5 @@
 import React from 'react';
-import Image from 'next/image';
+import { ImageWithFallback } from './ImageWithFallback';
 
 interface BlogCardProps {
   blog: {
@@ -16,7 +16,7 @@ export const BlogCard: React.FC<BlogCardProps> = ({ blog }) => {
     <div className="w-full flex flex-row md:flex-col gap-base-m-base md:gap-2.5">
       {/* Thumbnail */}
       <div className="relative shrink-0 w-[45.93%] md:w-full aspect-[166.74/109] md:aspect-335/219">
-        <Image 
+        <ImageWithFallback 
           src={blog.thumbnail} 
           alt="Blog thumbnail" 
           fill 

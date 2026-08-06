@@ -1,5 +1,5 @@
 import React from 'react';
-import Image from 'next/image';
+import { ImageWithFallback } from './ImageWithFallback';
 import { InfoCard } from './InfoCard';
 
 interface SvgMainBlogCardProps {
@@ -75,7 +75,7 @@ export const SvgMainBlogCard: React.FC<SvgMainBlogCardProps> = ({ blog }) => {
             WebkitMaskRepeat: 'no-repeat',
           }}
         >
-          <Image 
+          <ImageWithFallback 
             src={blog.thumbnail} 
             alt="thumbnail" 
             fill 
@@ -104,7 +104,7 @@ export const SvgMainBlogCard: React.FC<SvgMainBlogCardProps> = ({ blog }) => {
       <div className="flex flex-col gap-base-l md:hidden  relative z-20">
         {/* Ảnh */}
         <div className="relative w-full aspect-309/202 rounded-xs rounded-tr-xl overflow-hidden">
-          <Image src={blog.thumbnail} alt="thumbnail" fill className="object-cover" priority />
+          <ImageWithFallback src={blog.thumbnail} alt="thumbnail" fill className="object-cover" priority />
         </div>
 
         {/* Info Div */}
