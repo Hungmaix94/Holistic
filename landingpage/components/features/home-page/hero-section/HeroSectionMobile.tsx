@@ -13,7 +13,7 @@ export default function HeroSectionMobile() {
       className="relative w-full aspect-393/1215 overflow-hidden flex flex-col justify-end"
     >
       {/* Background Image */}
-      <div className="absolute inset-0 -z-10 w-full h-full">
+      <div className="absolute inset-0 z-0 w-full h-full">
         <ImageContainerBackground 
           className="w-full h-full object-cover object-top" 
           preserveAspectRatio="xMidYMin slice"
@@ -21,11 +21,12 @@ export default function HeroSectionMobile() {
       </div>
 
       {/* Banner Container */}
-      <div className="absolute bottom-0 w-full flex flex-col items-center gap-7.5 py-base-vertical px-base-pading-2">
+      <div className="absolute bottom-0 w-full flex flex-col items-center py-base-vertical px-base-pading-2">
         <HeroEllipse className="top-0" />
-        <HeroBannerText />
-        {/* Div mới có độ cao 256px */}
-          <HeroStats />
+        <div className="w-full flex flex-col @container container mx-auto gap-7.5">
+        <HeroBannerText />  
+        <HeroStats />
+        </div>
       </div>
     </section>
   );

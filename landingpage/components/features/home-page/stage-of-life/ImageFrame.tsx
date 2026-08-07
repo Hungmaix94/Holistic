@@ -1,5 +1,6 @@
 'use client';
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { STAGE_OF_LIFE_IMAGES_MOBILE, STAGE_OF_LIFE_IMAGES_DESKTOP } from './constants';
 
@@ -30,13 +31,19 @@ export default function ImageFrame() {
             transition={{ duration: 0.8, ease: "easeInOut" }}
             className="w-full h-full absolute inset-0"
           >
-            <CurrentMobileImage className="w-full h-full object-contain" />
+            <Image 
+              src={CurrentMobileImage} 
+              fill 
+              sizes="100%"
+              className="object-contain" 
+              alt="Stage of Life Mobile" 
+            />
           </motion.div>
         </AnimatePresence>
       </div>
 
       {/* Desktop Image */}
-      <div className="hidden md:flex w-full aspect-[450/737] bg-secondary rounded-m rounded-tr-xl overflow-hidden items-center justify-center relative">
+      <div className="hidden md:flex w-full aspect-450/737 bg-secondary rounded-m rounded-tr-xl overflow-hidden items-center justify-center relative">
         <AnimatePresence>
           <motion.div
             key={`desktop-${currentIndex}`}
@@ -46,9 +53,12 @@ export default function ImageFrame() {
             transition={{ duration: 0.8, ease: "easeInOut" }}
             className="w-full h-full absolute inset-0"
           >
-            <CurrentDesktopImage 
-              className="w-full h-full object-cover" 
-              preserveAspectRatio="xMidYMax slice" 
+            <Image 
+              src={CurrentDesktopImage} 
+              fill 
+              sizes="calc(450/1170 * 100cqw)"
+              className="object-cover object-bottom" 
+              alt="Stage of Life Desktop" 
             />
           </motion.div>
         </AnimatePresence>

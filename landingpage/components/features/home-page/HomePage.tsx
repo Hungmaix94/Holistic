@@ -6,7 +6,7 @@ import QuestionsContact from './questions-contact';
 
 export default function HomePage() {
   return (
-    <div className="mx-auto relative min-h-screen w-full flex flex-col pt-13.25 md:pt-21 ">
+    <div className="mx-auto relative min-h-screen w-full flex flex-col">
       {/* Hero Section */}
       <div className="w-full">
         {/* Mobile View */}
@@ -20,7 +20,7 @@ export default function HomePage() {
       </div>
 
       {/* Stage Of Life Section */}
-      <div className="w-full">
+      <div className="w-full z-1">
         <StageOfLife />
       </div>
 
