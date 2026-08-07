@@ -21,7 +21,7 @@ export default function QuestionItem({ title, content, imageMobile, imageDesktop
   return (
     <div className="flex flex-col md:flex-row gap-base-l w-full h-full items-stretch">
       {/* Card Part - Left on Desktop, Top on Mobile */}
-      <div className={` order-1 md:order-1 w-full md:w-[calc(342/1440*140cqw)] lg:w-[calc(342/1440*120cqw)] xl:w-[calc(342/1440*100cqw)] p-base-3xl flex flex-col items-start gap-base-l self-stretch rounded-xs rounded-tr-l md:rounded-2xs md:rounded-tr-m xl:rounded-xs xl:rounded-tr-l min-h-[calc(186/336*100cqw)] ${bgClass}`}>
+      <div className={` order-1 md:order-1 w-full md:w-[calc(342/1440*140cqw)] lg:w-[calc(342/1440*120cqw)] xl:w-[calc(342/1440*100cqw)] p-base-3xl flex flex-col items-start gap-base-l self-stretch rounded-xs rounded-tr-l md:rounded-2xs md:rounded-tr-m xl:rounded-xs xl:rounded-tr-l min-h-[calc(186/336*100cqw)] md:min-h-0 ${bgClass}`}>
         <div className="flex flex-col gap-base-s w-full">
           <h3 className={`text-subheading-sh3 md:text-subheading-sh4 xl:text-subheading-sh3 ${titleColor}`}>{title}</h3>
           <div className={`w-full h-px ${dividerColor}`} />
