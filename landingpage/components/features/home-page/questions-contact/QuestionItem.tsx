@@ -26,7 +26,7 @@ export default function QuestionItem({ title, content, imageMobile, imageDesktop
           <h3 className={`text-subheading-sh3 md:text-subheading-sh4 xl:text-subheading-sh3 ${titleColor}`}>{title}</h3>
           <div className={`w-full h-px ${dividerColor}`} />
         </div>
-        <p className={`text-caption-c1 md:text-caption-c2 xl:text-caption-c1 ${contentColor}`}>{content}</p>
+        <p className={`text-caption-c1 md:text-caption-c2 xl:text-caption-c1 font-normal! ${contentColor}`}>{content}</p>
       </div>
 
       {/* Image Part - Right on Desktop, Bottom on Mobile */}
