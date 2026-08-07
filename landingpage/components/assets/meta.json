@@ -20,68 +20,18 @@
     "colorsCount": 1
   },
   {
-    "name": "Group11Image",
-    "group": "image",
-    "colorsCount": 0
+    "name": "BannerBackground",
+    "group": "background",
+    "colorsCount": 2
   },
   {
-    "name": "Group21Image",
-    "group": "image",
-    "colorsCount": 0
+    "name": "HeroBackground",
+    "group": "background",
+    "colorsCount": 4
   },
   {
-    "name": "Group31Image",
-    "group": "image",
-    "colorsCount": 0
-  },
-  {
-    "name": "Group41Image",
-    "group": "image",
-    "colorsCount": 0
-  },
-  {
-    "name": "Group71Image",
-    "group": "image",
-    "colorsCount": 0
-  },
-  {
-    "name": "Group81Image",
-    "group": "image",
-    "colorsCount": 0
-  },
-  {
-    "name": "Group101Image",
-    "group": "image",
-    "colorsCount": 0
-  },
-  {
-    "name": "Group111Image",
-    "group": "image",
-    "colorsCount": 0
-  },
-  {
-    "name": "Group121Image",
-    "group": "image",
-    "colorsCount": 0
-  },
-  {
-    "name": "Group131Image",
-    "group": "image",
-    "colorsCount": 0
-  },
-  {
-    "name": "Group141Image",
-    "group": "image",
-    "colorsCount": 0
-  },
-  {
-    "name": "Group91Image",
-    "group": "image",
-    "colorsCount": 0
-  },
-  {
-    "name": "Doticon",
-    "group": "icon",
+    "name": "EllipseShape",
+    "group": "shape",
     "colorsCount": 1
   },
   {

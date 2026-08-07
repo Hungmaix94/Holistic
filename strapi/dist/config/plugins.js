@@ -1,0 +1,59 @@
+'use strict';
+Object.defineProperty(exports, '__esModule', { value: true });
+const allowedMediaTypes = [
+  'image/*',
+  'video/*',
+  'audio/*',
+  'application/pdf',
+  'application/msword',
+  'application/vnd.openxmlformats-officedocument.*',
+  'text/plain',
+  'text/csv',
+];
+const deniedExecutableTypes = [
+  'application/vnd.microsoft.portable-executable',
+  'application/x-msdownload',
+  'application/x-msdos-program',
+  'application/x-executable',
+  'application/x-dosexec',
+  'application/x-sh',
+  'text/x-shellscript',
+  'application/x-mach-binary',
+];
+const config = ({ env }) => ({
+  'users-permissions': {
+    config: {
+      jwtManagement: 'refresh',
+      sessions: {
+        httpOnly: true,
+      },
+    },
+  },
+  upload: {
+    config: {
+      security: {
+        allowedTypes: allowedMediaTypes,
+        deniedTypes: deniedExecutableTypes,
+      },
+    },
+  },
+  email: {
+    config: {
+      provider: 'nodemailer',
+      providerOptions: {
+        host: env('ZOHO_MAIL_SMTP_HOST', 'smtp.zoho.com'),
+        port: env.int('ZOHO_MAIL_SMTP_PORT', 587),
+        secure: env.bool('ZOHO_MAIL_SMTP_SECURE', false),
+        auth: {
+          user: env('ZOHO_MAIL_SOURCE_EMAIL'),
+          pass: env('ZOHO_MAIL_PASSWORD'),
+        },
+      },
+      settings: {
+        defaultFrom: env('ZOHO_MAIL_FROM'),
+        defaultReplyTo: env('ZOHO_MAIL_INFO_EMAIL'),
+      },
+    },
+  },
+});
+exports.default = config;
