@@ -18,7 +18,7 @@ export default function RatingItem({ stars, comment, user }: RatingItemProps) {
       {/* div comment */}
       <div className="flex-1 bg-static-background-secondary rounded-l-xs rounded-tr-m relative">
         {/* div(để layout) */}
-        <div className="mt-6.25 mx-10 flex flex-col gap-base-l h-[calc(190/271*100%)] justify-start items-start">
+        <div className="mt-6.25 mx-10 flex flex-col gap-base-l h-[70.11%] justify-start items-start">
           {/* 5 ngôi sao */}
           <div className="flex flex-row gap-base-2xs">
             {Array.from({ length: 5 }).map((_, i) => (
@@ -38,8 +38,8 @@ export default function RatingItem({ stars, comment, user }: RatingItemProps) {
       <div className="flex flex-row">
         {/* info */}
         <div className="bg-static-background-secondary w-[calc(215/320*100%)] shrink-0">
-          <div className="bg-static-background-primary rounded-tr-[var(--radius-xs)] p-base-l flex flex-row gap-[var(--base-m-base)] items-center h-full">
-            <div className="w-[50px] h-[50px] rounded-full overflow-hidden shrink-0 bg-static-background-secondary">
+          <div className="bg-static-background-primary rounded-tr-xs p-base-l flex flex-row gap-base-m-base items-center h-full">
+            <div className="w-12.5 h-12.5 rounded-full overflow-hidden shrink-0 bg-static-background-secondary">
               <Image 
                 src={user.avatar} 
                 width={50} 
@@ -57,7 +57,7 @@ export default function RatingItem({ stars, comment, user }: RatingItemProps) {
 
         {/* div rỗng phục vụ trang trí */}
         <div className="flex-1 bg-static-background-primary relative">
-          <div className="absolute inset-0 bg-static-background-secondary rounded-b-[var(--radius-xs)]"></div>
+          <div className="absolute inset-0 bg-static-background-secondary rounded-b-xs"></div>
         </div>
       </div>
     </div>
