@@ -18,5 +18,35 @@
     "name": "ChevronRightIcon",
     "group": "icon",
     "colorsCount": 2
+  },
+  {
+    "name": "DesktopImageContainerBackground",
+    "group": "background",
+    "colorsCount": 4
+  },
+  {
+    "name": "ExpandIcon1Icon",
+    "group": "icon",
+    "colorsCount": 1
+  },
+  {
+    "name": "ExpandIcon",
+    "group": "icon",
+    "colorsCount": 1
+  },
+  {
+    "name": "BannerBackground",
+    "group": "background",
+    "colorsCount": 2
+  },
+  {
+    "name": "HeroBackground",
+    "group": "background",
+    "colorsCount": 4
+  },
+  {
+    "name": "EllipseShape",
+    "group": "shape",
+    "colorsCount": 1
   }
 ]

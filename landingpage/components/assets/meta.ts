@@ -1,6 +1,13 @@
-import { ImageContainerBackground } from './background'
+import {
+  ImageContainerBackground,
+  DesktopImageContainerBackground,
+  BannerBackground,
+  HeroBackground,
+} from './background'
 import { BlogListShape } from './shape'
 import { ChevronLeftIcon, ChevronRightIcon } from './icon'
+import { ExpandIcon1Icon, ExpandIcon } from './icon'
+import { EllipseShape } from './shape'
 
 export const ASSET_META = [
   {
@@ -26,5 +33,37 @@ export const ASSET_META = [
     component: ChevronRightIcon,
     group: 'icon',
     colorsCount: 2,
+  },
+  {
+    name: 'DesktopImageContainerBackground',
+    component: DesktopImageContainerBackground,
+    group: 'background',
+    colorsCount: 4,
+  },
+  {
+    name: 'BannerBackground',
+    component: BannerBackground,
+    group: 'background',
+    colorsCount: 2,
+  },
+  {
+    name: 'HeroBackground',
+    component: HeroBackground,
+    group: 'background',
+    colorsCount: 4,
+  },
+  {
+    name: 'ExpandIcon1Icon',
+    component: ExpandIcon1Icon,
+    group: 'icon',
+    colorsCount: 1,
+  },
+  { name: 'ExpandIcon', component: ExpandIcon, group: 'icon', colorsCount: 1 },
+  
+  {
+    name: 'EllipseShape',
+    component: EllipseShape,
+    group: 'shape',
+    colorsCount: 1,
   },
 ]
