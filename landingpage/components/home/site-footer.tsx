@@ -19,14 +19,14 @@ type FieldName = 'name' | 'phone' | 'email' | 'message'
 type Errors = Partial<Record<FieldName, string>>
 
 const links = [
-  { sectionTitle: 'About Us', sectionId: '#about' },
-  { sectionTitle: 'Why Us', sectionId: '#why-us' },
-  { sectionTitle: 'Service', sectionId: '#service' },
-  { sectionTitle: 'Our team', sectionId: '#our-team' },
-  { sectionTitle: 'Questions', sectionId: '#questions' },
-  { sectionTitle: 'Client', sectionId: '#client' },
-  { sectionTitle: 'Blog', sectionId: '#blog' },
-  { sectionTitle: 'Contact', sectionId: '#contact' },
+  { sectionTitle: 'About Us', sectionId: '/#about' },
+  { sectionTitle: 'Why Us', sectionId: '/#why-us' },
+  { sectionTitle: 'Service', sectionId: '/#service' },
+  { sectionTitle: 'Our team', sectionId: '/#our-team' },
+  { sectionTitle: 'Questions', sectionId: '/#questions' },
+  { sectionTitle: 'Client', sectionId: '/#client' },
+  { sectionTitle: 'Blog', sectionId: '/#blog' },
+  { sectionTitle: 'Contact', sectionId: '/#contact' },
 ] as const
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>
