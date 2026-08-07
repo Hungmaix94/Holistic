@@ -32,11 +32,11 @@ export default function QuestionItem({ title, content, imageMobile, imageDesktop
       {/* Image Part - Right on Desktop, Bottom on Mobile */}
       <div className="order-2 md:order-2 w-full md:w-38.25 lg:w-43.75 xl:w-51.25 flex flex-col md:h-full xl:h-full">
         {/* Mobile Image */}
-        <div className="md:hidden w-full aspect-342/205 rounded-circle overflow-hidden relative">
+        <div className="bg-[#C6E1E4] md:hidden w-full aspect-342/205 rounded-circle overflow-hidden relative">
           <Image src={imageMobile} alt={title} fill className="object-cover" />
         </div>
         {/* Desktop Image */}
-        <div className="hidden md:flex w-full rounded-circle overflow-hidden relative h-full">
+        <div className="bg-[#C6E1E4] hidden md:flex w-full rounded-circle overflow-hidden relative h-full">
           <Image src={imageDesktop} alt={title} fill className="object-cover" />
         </div>
       </div>

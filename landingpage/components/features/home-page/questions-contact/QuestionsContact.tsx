@@ -62,7 +62,7 @@ export default function QuestionsContact() {
 
         <div className="gap-base-4xl flex w-full flex-col">
           {/* Slider Viewport (Embla) */}
-          <div className="overflow-hidden px-base-pading" ref={emblaRef}>
+          <div className="overflow-hidden px-10 md:px-base-pading" ref={emblaRef}>
             {/* Slider Container */}
             <div className="flex">
               {SLIDES_DATA.map((item, index) => (
