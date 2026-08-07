@@ -16,11 +16,11 @@ export const InfoCard: React.FC<InfoCardProps> = ({ blog }) => {
           className="text-heading-h5 text-static-content-dark m-0 line-clamp-2 md:line-clamp-1"
           dangerouslySetInnerHTML={{ __html: blog.title }}
         />
-        <p className="text-subheading-sh4 text-static-content-secondary line-clamp-2 m-0 text-line-height-130">
+        <p className="text-subheading-sh4 text-static-content-secondary line-clamp-2 m-0 font-normal leading-[130%]">
           {blog.contentPreview}
         </p>
       </div>
-      <p className="uppercase text-static-content-teritary text-paragraph-p m-0 text-line-height-150">
+      <p className="uppercase text-static-content-teritary text-paragraph-p-m m-0 font-normal">
         {blog.publishDate}
       </p>
     </div>

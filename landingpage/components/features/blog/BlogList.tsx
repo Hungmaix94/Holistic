@@ -39,7 +39,7 @@ export const BlogList: React.FC<BlogListProps> = ({
     <div className="@container container overflow-hidden mx-auto w-full flex flex-col items-center">
       <BlogListHeader />
 
-      <div className="flex flex-col w-full px-base-pading md:px-base-5xl lg:px-base-pading pb-base-vertical md:pb-0 gap-base-4xl md:gap-base-7xl min-h-[500px]">
+      <div className="flex flex-col w-full px-base-pading md:px-base-5xl lg:px-base-pading pb-base-vertical md:pb-0 gap-base-4xl md:gap-base-7xl min-h-125">
         {mainBlog && <SvgMainBlogCard blog={mainBlog} />}
 
         <div className="flex flex-col w-full">

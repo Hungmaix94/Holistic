@@ -33,12 +33,12 @@ export const BlogCard: React.FC<BlogCardProps> = ({ blog }) => {
       <div className="flex flex-col justify-center md:justify-start md:px-base-s items-start gap-base-xs md:gap-2.5 ">
         <h3 
           className="text-subheading-sh3 text-static-content-dark 
-          md:text-subheading-sh3 md:text-static-content-secondary text-line-height-130
+          md:text-subheading-sh3 md:text-static-content-secondary leading-[130%]
           line-clamp-3 md:line-clamp-2 transition-colors duration-300 group-hover:text-primary"
           dangerouslySetInnerHTML={{ __html: blog.title }}
         />
         <p className="text-paragraph-p text-static-content-teritary
-        md:text-caption-c1 text-line-height-150
+        md:text-caption-c1 leading-[150%] font-normal!
         ">{blog.publishDate}</p>
       </div>
     </Link>

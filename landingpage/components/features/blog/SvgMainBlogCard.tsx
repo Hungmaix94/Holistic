@@ -56,7 +56,7 @@ export const SvgMainBlogCard: React.FC<SvgMainBlogCardProps> = ({ blog }) => {
         /* xl: 1280px trở lên -> Tỷ lệ mẫu ban đầu */
         @container (min-width: 1280px) {
           .dynamic-blog-card {
-            ${getVars(480, 350)}
+            ${getVars(500, 367)}
           }
         }
       `}</style>
@@ -110,7 +110,7 @@ export const SvgMainBlogCard: React.FC<SvgMainBlogCardProps> = ({ blog }) => {
       <div className="flex flex-col gap-base-l md:hidden  relative z-20">
         {/* Ảnh */}
         <div className="relative w-full aspect-309/202 rounded-xs rounded-tr-xl overflow-hidden">
-          <ImageWithFallback src={blog.thumbnail} alt="thumbnail" fill className="object-cover" priority />
+          <ImageWithFallback src={blog.thumbnail} alt="thumbnail" fill sizes="100vw" className="object-cover" priority />
         </div>
 
         {/* Info Div */}
