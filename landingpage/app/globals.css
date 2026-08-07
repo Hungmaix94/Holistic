@@ -761,6 +761,18 @@
   line-height: 1.6875rem;
 }
 
+.contact-status {
+  margin: 1rem 0 0;
+  color: var(--color-static-content-brand-1);
+  font-family: var(--typeface-content-family-paragraph);
+  font-size: 0.875rem;
+  line-height: 1.3125rem;
+}
+
+.contact-status--error {
+  color: var(--color-global-colors-red-600);
+}
+
 .contact-details {
   display: grid;
   box-sizing: border-box;

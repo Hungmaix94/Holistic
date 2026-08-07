@@ -98,24 +98,66 @@ function Field({
 export function SiteFooter() {
   const [errors, setErrors] = useState<Errors>({})
   const [status, setStatus] = useState('')
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const [statusType, setStatusType] = useState<'error' | 'success' | ''>('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    const form = new FormData(event.currentTarget)
-    const phone = String(form.get('phone') || '')
-    const email = String(form.get('email') || '')
+    if (isSubmitting) return
+
+    const formElement = event.currentTarget
+    const form = new FormData(formElement)
+    const name = String(form.get('name') || '').trim()
+    const phone = String(form.get('phone') || '').trim()
+    const email = String(form.get('email') || '').trim()
+    const message = String(form.get('message') || '').trim()
     const next: Errors = {}
-    if (!String(form.get('name') || '').trim()) next.name = 'Enter your name.'
+    if (!name) next.name = 'Enter your name.'
     if (!phone.trim()) next.phone = 'Enter your phone number.'
     else if (phone.replace(/\D/g, '').length < 8)
       next.phone = 'Enter a valid phone number.'
-    if (email && !/^\S+@\S+\.\S+$/.test(email))
+    if (!email) next.email = 'Enter your email address.'
+    else if (!/^\S+@\S+\.\S+$/.test(email))
       next.email = 'Enter a valid email address.'
+    if (!message) next.message = 'Enter a message.'
     setErrors(next)
-    setStatus(
-      Object.keys(next).length
-        ? `Please correct ${Object.keys(next).length} field errors.`
-        : 'Form validated. Submission is not connected yet.'
-    )
+    if (Object.keys(next).length) {
+      setStatusType('error')
+      setStatus(`Please correct ${Object.keys(next).length} field errors.`)
+      return
+    }
+
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL
+    if (!apiUrl) {
+      setStatusType('error')
+      setStatus('Unable to send your message. Please try again later.')
+      return
+    }
+
+    setIsSubmitting(true)
+    setStatusType('')
+    setStatus('Sending your message...')
+    try {
+      const response = await fetch(new URL('api/contacts', apiUrl).toString(), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          data: { name, phoneNumber: phone, email, message },
+        }),
+      })
+      if (!response.ok)
+        throw new Error(`Contact request failed: ${response.status}`)
+
+      formElement.reset()
+      setErrors({})
+      setStatusType('success')
+      setStatus('Thanks for contacting us. We will be in touch soon.')
+    } catch {
+      setStatusType('error')
+      setStatus('Unable to send your message. Please try again later.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
   return (
     <footer className="footer-root" data-visual-section="footer">
@@ -143,16 +185,32 @@ export function SiteFooter() {
                   id="email"
                   label="Email"
                   type="email"
+                  required
                   error={errors.email}
                 />
-                <Field id="message" label="Message" />
-                <Button type="submit" className="contact-submit">
-                  <span>Send to us</span>
+                <Field
+                  id="message"
+                  label="Message"
+                  required
+                  error={errors.message}
+                />
+                <Button
+                  type="submit"
+                  className="contact-submit"
+                  disabled={isSubmitting}
+                >
+                  <span>{isSubmitting ? 'Sending...' : 'Send to us'}</span>
                 </Button>
               </div>
-              <p className="sr-only" aria-live="polite">
-                {status}
-              </p>
+              {status && (
+                <p
+                  className={`contact-status contact-status--${statusType}`}
+                  role={statusType === 'error' ? 'alert' : 'status'}
+                  aria-live="polite"
+                >
+                  {status}
+                </p>
+              )}
             </form>
             <address className="contact-details">
               <div>
