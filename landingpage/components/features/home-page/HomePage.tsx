@@ -2,6 +2,7 @@ import React from 'react';
 import HeroSectionMobile from './hero-section/HeroSectionMobile';
 import HeroSectionDesktop from './hero-section/HeroSectionDesktop';
 import { StageOfLife } from './stage-of-life';
+import QuestionsContact from './questions-contact';
 
 export default function HomePage() {
   return (
@@ -23,6 +24,10 @@ export default function HomePage() {
         <StageOfLife />
       </div>
 
+      {/* Questions & Contact Section */}
+      <div className="w-full">
+        <QuestionsContact />
+      </div>
     </div>
   );
 }
