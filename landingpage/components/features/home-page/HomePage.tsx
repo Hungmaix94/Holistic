@@ -11,40 +11,32 @@ import { OurTeam } from '@/components/home/our-team'
 export default function HomePage() {
   return (
     <div className="relative mx-auto flex min-h-screen w-full flex-col">
-      {/* Hero Section */}
-      <div className="w-full">
-        {/* Mobile View */}
+      <div className="w-full" id="about">
         <div className="block md:hidden">
           <HeroSectionMobile />
         </div>
-        {/* Desktop View */}
         <div className="hidden md:block">
           <HeroSectionDesktop />
         </div>
       </div>
 
-      {/* Why Us Section */}
-      <div className="w-full mb-50">
+      <div className="mb-50 w-full">
         <WhyUs />
       </div>
 
-      {/* Stage Of Life Section */}
-      <div className="z-1 w-full">
+      <div className="z-1 w-full" data-scroll-reveal id="service">
         <StageOfLife />
       </div>
 
-      {/* Our Team Section */}
       <div className="w-full">
         <OurTeam />
       </div>
-      
-      {/* Questions & Contact Section */}
-      <div className="w-full">
+
+      <div className="w-full" data-scroll-reveal id="questions">
         <QuestionsContact />
       </div>
 
-      {/* Rating Section */}
-      <div className="w-full">
+      <div className="w-full" data-scroll-reveal id="client">
         <RatingsSection />
       </div>
 
