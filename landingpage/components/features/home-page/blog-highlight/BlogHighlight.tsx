@@ -28,7 +28,7 @@ export function BlogHighlight() {
 
   return (
     <section className={styles.section} id="blog" aria-labelledby="blog-title">
-      <header className={styles.header}>
+      <div className={styles.header}>
         <h2 id="blog-title">
           Blog <span>Highlight</span>
         </h2>
@@ -36,7 +36,7 @@ export function BlogHighlight() {
           We&apos;re a community of people who believe that everyone deserves to
           enjoy life, every single day.
         </p>
-      </header>
+      </div>
 
       <div className={styles.content}>
         <Post className={styles.featured} post={featuredPost}>
@@ -59,7 +59,7 @@ export function BlogHighlight() {
         </Post>
 
         <div className={styles.supportingPosts}>
-          {supportingPosts.map((post) => (
+          {supportingPosts.map(post => (
             <Post className={styles.supportingPost} key={post.id} post={post}>
               <div className={styles.supportingImage}>
                 <Image alt={post.title} fill sizes="167px" src={post.image} />
