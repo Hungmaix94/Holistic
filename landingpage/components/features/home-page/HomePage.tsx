@@ -3,6 +3,7 @@ import HeroSectionMobile from './hero-section/HeroSectionMobile';
 import HeroSectionDesktop from './hero-section/HeroSectionDesktop';
 import { StageOfLife } from './stage-of-life';
 import QuestionsContact from './questions-contact';
+import RatingsSection from './ratings-section/RatingsSection';
 
 export default function HomePage() {
   return (
@@ -27,6 +28,11 @@ export default function HomePage() {
       {/* Questions & Contact Section */}
       <div className="w-full">
         <QuestionsContact />
+      </div>
+
+      {/* Rating Section */}
+      <div className="w-full">
+        <RatingsSection />
       </div>
     </div>
   );

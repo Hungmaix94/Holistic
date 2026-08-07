@@ -47,7 +47,7 @@ export const BlogApi = {
       const coverUrl = article.cover?.url;
       const fullImageUrl = coverUrl 
         ? (coverUrl.startsWith('http') ? coverUrl : `${baseUrl}${coverUrl}`)
-        : '/images/test.webp';
+        : '/images/blog_thumb_placeholder.jpg'; // Placeholder nếu không có ảnh
 
       return {
         id: article.id,

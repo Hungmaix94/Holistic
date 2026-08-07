@@ -6,7 +6,7 @@ import {
 } from './background'
 import { BlogListShape } from './shape'
 import { ChevronLeftIcon, ChevronRightIcon } from './icon'
-import { ExpandIcon1Icon, ExpandIcon } from './icon'
+import { ExpandIcon1Icon, ExpandIcon, Staricon, DotIcon } from './icon'
 import { EllipseShape } from './shape'
 
 export const ASSET_META = [
@@ -59,6 +59,8 @@ export const ASSET_META = [
     colorsCount: 1,
   },
   { name: 'ExpandIcon', component: ExpandIcon, group: 'icon', colorsCount: 1 },
+  { name: 'Doticon', component: DotIcon, group: 'icon', colorsCount: 1 },
+  { name: 'Staricon', component: Staricon, group: 'icon', colorsCount: 1 },
   
   {
     name: 'EllipseShape',

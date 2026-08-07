@@ -86,6 +86,7 @@ export const SvgMainBlogCard: React.FC<SvgMainBlogCardProps> = ({ blog }) => {
             sizes="100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105" 
             priority
+            loading="eager"
           />
         </div>
 
