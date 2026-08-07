@@ -83,6 +83,7 @@ export const SvgMainBlogCard: React.FC<SvgMainBlogCardProps> = ({ blog }) => {
             src={blog.thumbnail} 
             alt="thumbnail" 
             fill 
+            sizes="100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105" 
             priority
           />

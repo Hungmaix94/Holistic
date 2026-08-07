@@ -7,7 +7,7 @@ interface ImageWithFallbackProps extends ImageProps {
   fallbackSrc?: string;
 }
 
-export const ImageWithFallback = ({ fallbackSrc = '/images/test.webp', src, alt, ...rest }: ImageWithFallbackProps) => {
+export const ImageWithFallback = ({ fallbackSrc = '/images/blog_thumb_placeholder.jpg', src, alt, ...rest }: ImageWithFallbackProps) => {
   const [imgSrc, setImgSrc] = useState(src || fallbackSrc);
 
   return (
