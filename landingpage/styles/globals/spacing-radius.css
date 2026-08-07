@@ -10,7 +10,7 @@
   --spacing-base-6xl: var(--base-6xl);
   --spacing-base-7xl: var(--base-7xl);
   --spacing-base-l: var(--base-l);
-  --spacing-base-m(base): var(--base-m(base));
+  --spacing-base-m-base: var(--base-m-base);
   --spacing-base-number: var(--base-number);
   --spacing-base-pading: var(--base-pading);
   --spacing-base-pading-2: var(--base-pading-2);
@@ -31,32 +31,32 @@
 }
 
 :root {
-    --base-2xl: 40px;
-    --base-2xs: 6px;
-    --base-3xl: 24px;
-    --base-3xs: 4px;
-    --base-4xl: 24px;
-    --base-4xs: 2px;
-    --base-5xl: 44px;
-    --base-6xl: 40px;
-    --base-7xl: 48px;
-    --base-l: 16px;
-    --base-m-base: 10px;
-    --base-number: 100px;
-    --base-pading: 15px;
-    --base-pading-2: 15px;
-    --base-s: 8px;
-    --base-vertical: 60px;
-    --base-xl: 14px;
-    --base-xs: 6px;
-    --radius-2xl: 100px;
-    --radius-3xl: 650px;
-    --radius-circle: 1000px;
-    --radius-l: 40px;
-    --radius-m: 20px;
-    --radius-s: 30px;
-    --radius-xl: 80px;
-    --radius-xs: 20px;
+  --base-2xl: 40px;
+  --base-2xs: 6px;
+  --base-3xl: 24px;
+  --base-3xs: 4px;
+  --base-4xl: 24px;
+  --base-4xs: 2px;
+  --base-5xl: 44px;
+  --base-6xl: 40px;
+  --base-7xl: 48px;
+  --base-l: 16px;
+  --base-m-base: 10px;
+  --base-number: 100px;
+  --base-pading: 15px;
+  --base-pading-2: 15px;
+  --base-s: 8px;
+  --base-vertical: 60px;
+  --base-xl: 14px;
+  --base-xs: 6px;
+  --radius-2xl: 100px;
+  --radius-3xl: 650px;
+  --radius-circle: 1000px;
+  --radius-l: 40px;
+  --radius-m: 20px;
+  --radius-s: 30px;
+  --radius-xl: 80px;
+  --radius-xs: 20px;
 }
 
 @media (min-width: 768px) {

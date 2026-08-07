@@ -61,7 +61,7 @@ export function SiteHeader() {
             </nav>
             <div className="header-actions">
               <Button asChild className="talk-button" size="xs" variant="ghost">
-                <a href="tel:+61412985100">Talk to Us</a>
+                <a href="#contact">Talk to Us</a>
               </Button>
               <SheetTrigger asChild>
                 <Button

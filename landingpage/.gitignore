@@ -15,15 +15,9 @@
 /coverage
 
 # next.js
-# .next/ is COMMITTED on purpose: the server lacks RAM to run `next build`,
-# so it pulls prebuilt output from git and only runs `next start`.
-# Everything below is dev-only junk that must stay out of the repo —
-# /.next/dev alone is ~440MB after running `next dev`.
-/.next/cache/
-/.next/dev/
-/.next/trace
-/.next/trace-build
-/.next/diagnostics/
+# Build output stays OUT of git. The server cannot run `next build` (not enough
+# RAM), so deploy.sh builds locally and rsyncs .next/ over ssh.
+/.next/
 /out/
 
 # production

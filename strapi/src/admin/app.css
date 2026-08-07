@@ -1,0 +1,20 @@
+/* Typography matched to landingpage tokens
+   (landingpage/styles/globals/typeface.css):
+   headings — Alan Sans Variable, body — Inter Variable */
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: 'Inter Variable', Inter, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Alan Sans Variable', sans-serif;
+}

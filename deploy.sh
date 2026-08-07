@@ -1,20 +1,23 @@
 #!/usr/bin/env bash
 #
-# Deploy flow: build locally -> commit artifacts -> push to GitHub ->
-# server pulls -> server installs deps -> supervisor restarts.
+# Deploy flow: build locally -> commit + push SOURCE -> server pulls ->
+# rsync build output over ssh -> server installs deps -> supervisor restarts.
 #
-# The server never compiles: `strapi build` gets OOM-killed there (exit 137),
-# so strapi/dist and landingpage/.next are committed to the repo and the
+# The server never compiles: `strapi build` gets OOM-killed there (exit 137)
+# and the box has no RAM for `next build` either. Build output is NOT in git —
+# strapi/dist and landingpage/.next are gitignored so commits and PRs stay
+# source-only — so this script ships the artifacts by rsync instead, and the
 # server only runs `yarn install` + `yarn start`.
 #
 # Usage:
-#   ./deploy.sh                          # strapi (default) — build, commit, push, deploy
-#   ./deploy.sh frontend                 # landingpage only (not deployed yet)
+#   ./deploy.sh                          # strapi (default) — build, push, sync, restart
+#   ./deploy.sh frontend                 # landingpage only
 #   ./deploy.sh all                      # both
 #   MSG="fix contact form" ./deploy.sh   # custom commit message
 #   SKIP_BUILD=1 ./deploy.sh             # reuse existing local build output
-#   NO_PUSH=1 ./deploy.sh                # build + commit, stop before push
-#   REMOTE_ONLY=1 ./deploy.sh            # skip local side, just pull+restart server
+#   NO_PUSH=1 ./deploy.sh                # commit source, stop before push (no sync)
+#   REMOTE_ONLY=1 ./deploy.sh            # skip local side: pull + restart only, NO artifact
+#                                        #   sync (server keeps the build output it has)
 #
 set -euo pipefail
 
@@ -55,13 +58,16 @@ build_frontend() {
   cd "$LOCAL_DIR/landingpage"
   yarn install --frozen-lockfile
   NODE_ENV=production yarn build
-  [ -d .next/server ] || die "landingpage/.next/server missing — next build produced no output"
+  # BUILD_ID, not .next/server: `next dev` also fills .next/server, so a dev
+  # tree would pass a directory check while containing no production build.
+  [ -f .next/BUILD_ID ] || die "landingpage/.next/BUILD_ID missing — next build produced no output"
 }
 
 commit_and_push() {
   cd "$LOCAL_DIR"
-  log "Committing build output on branch '$BRANCH'"
+  log "Committing source changes on branch '$BRANCH'"
 
+  # Build output is gitignored, so this only ever picks up source edits.
   git add -A
 
   if git diff --cached --quiet; then
@@ -80,13 +86,13 @@ commit_and_push() {
   git push origin "$BRANCH"
 }
 
-remote_deploy() {
-  local app="$1" program="$2"
-  log "Server: pull + install + restart ($app)"
+remote_pull() {
+  local app="$1"
+  log "Server: pull + install ($app)"
 
-  # reset --hard, not pull: committed build output conflicts on merge and there
-  # is nothing on the server worth preserving in tracked files. Untracked files
-  # (.env, public/uploads/) are NOT touched — no `git clean` here.
+  # reset --hard, not pull: there is nothing on the server worth preserving in
+  # tracked files. Untracked files (.env, public/uploads/, and now the rsynced
+  # dist/ and .next/) are NOT touched — no `git clean` here, on purpose.
   ssh "$REMOTE_HOST" "
     set -e
     export PATH=$REMOTE_NODE_BIN:\$PATH
@@ -97,7 +103,43 @@ remote_deploy() {
     cd $REMOTE_DIR/$app
     yarn install --frozen-lockfile
   "
+}
 
+# Artifacts travel by rsync, not git — see the header. Runs AFTER remote_pull:
+# the pull is what would clobber them if the order were reversed.
+sync_api() {
+  log "Server: sync strapi/dist"
+  # dist/build is the admin panel bundle. Guard before --delete: rsyncing an
+  # empty source dir would wipe the server's working build.
+  [ -d "$LOCAL_DIR/strapi/dist/build" ] || die "strapi/dist/build missing — build first (drop SKIP_BUILD)"
+
+  rsync -az --delete \
+    "$LOCAL_DIR/strapi/dist/" "$REMOTE_HOST:$REMOTE_DIR/strapi/dist/"
+}
+
+sync_frontend() {
+  log "Server: sync landingpage/.next"
+  # BUILD_ID only exists after `next build`. Without this guard a dev-only
+  # .next (which still has server/ and static/) would rsync --delete straight
+  # over the server's working production build.
+  [ -f "$LOCAL_DIR/landingpage/.next/BUILD_ID" ] || die "landingpage/.next/BUILD_ID missing — build first (drop SKIP_BUILD)"
+
+  # Excluded paths are dev/runtime junk, not build output: /cache is Next's
+  # runtime ISR + image cache (server-side, must survive the deploy — an
+  # exclude is also protected from --delete), /dev is ~440MB of `next dev`
+  # leftovers, trace files are local profiling.
+  rsync -az --delete \
+    --exclude='/cache/' \
+    --exclude='/dev/' \
+    --exclude='/diagnostics/' \
+    --exclude='/trace' \
+    --exclude='/trace-build' \
+    "$LOCAL_DIR/landingpage/.next/" "$REMOTE_HOST:$REMOTE_DIR/landingpage/.next/"
+}
+
+restart() {
+  local program="$1"
+  log "Server: restart $program"
   ssh "$REMOTE_HOST" "sudo supervisorctl restart $program"
 }
 
@@ -112,14 +154,18 @@ case "$TARGET" in
       [ -n "${SKIP_BUILD:-}" ] || build_api
       commit_and_push
     fi
-    remote_deploy strapi "$API_PROGRAM"
+    remote_pull strapi
+    [ -n "${REMOTE_ONLY:-}" ] || sync_api
+    restart "$API_PROGRAM"
     ;;
   frontend|landingpage)
     if [ -z "${REMOTE_ONLY:-}" ]; then
       [ -n "${SKIP_BUILD:-}" ] || build_frontend
       commit_and_push
     fi
-    remote_deploy landingpage "$FRONTEND_PROGRAM"
+    remote_pull landingpage
+    [ -n "${REMOTE_ONLY:-}" ] || sync_frontend
+    restart "$FRONTEND_PROGRAM"
     ;;
   all)
     if [ -z "${REMOTE_ONLY:-}" ]; then
@@ -129,8 +175,12 @@ case "$TARGET" in
       fi
       commit_and_push
     fi
-    remote_deploy strapi "$API_PROGRAM"
-    remote_deploy landingpage "$FRONTEND_PROGRAM"
+    remote_pull strapi
+    [ -n "${REMOTE_ONLY:-}" ] || sync_api
+    restart "$API_PROGRAM"
+    remote_pull landingpage
+    [ -n "${REMOTE_ONLY:-}" ] || sync_frontend
+    restart "$FRONTEND_PROGRAM"
     ;;
   *)
     die "unknown target '$TARGET' (expected: api | frontend | all)"
