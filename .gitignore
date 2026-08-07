@@ -1,4 +1,5 @@
 node_modules/
+landingpage/.next/
 .DS_Store
 .env
 .env.local
@@ -12,3 +13,4 @@ yarn-error.log*
 yarn.lock
 package-lock.json
 .next/
+/prompts/

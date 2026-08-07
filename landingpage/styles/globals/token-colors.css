@@ -39,16 +39,36 @@
   --color-global-colors-orange-700: var(--color-global-colors-orange-700);
   --color-global-colors-orange-800: var(--color-global-colors-orange-800);
   --color-global-colors-orange-900: var(--color-global-colors-orange-900);
-  --color-global-colors-lime-yellow-50: var(--color-global-colors-lime-yellow-50);
-  --color-global-colors-lime-yellow-100: var(--color-global-colors-lime-yellow-100);
-  --color-global-colors-lime-yellow-200: var(--color-global-colors-lime-yellow-200);
-  --color-global-colors-lime-yellow-300: var(--color-global-colors-lime-yellow-300);
-  --color-global-colors-lime-yellow-400: var(--color-global-colors-lime-yellow-400);
-  --color-global-colors-lime-yellow-500: var(--color-global-colors-lime-yellow-500);
-  --color-global-colors-lime-yellow-600: var(--color-global-colors-lime-yellow-600);
-  --color-global-colors-lime-yellow-700: var(--color-global-colors-lime-yellow-700);
-  --color-global-colors-lime-yellow-800: var(--color-global-colors-lime-yellow-800);
-  --color-global-colors-lime-yellow-900: var(--color-global-colors-lime-yellow-900);
+  --color-global-colors-lime-yellow-50: var(
+    --color-global-colors-lime-yellow-50
+  );
+  --color-global-colors-lime-yellow-100: var(
+    --color-global-colors-lime-yellow-100
+  );
+  --color-global-colors-lime-yellow-200: var(
+    --color-global-colors-lime-yellow-200
+  );
+  --color-global-colors-lime-yellow-300: var(
+    --color-global-colors-lime-yellow-300
+  );
+  --color-global-colors-lime-yellow-400: var(
+    --color-global-colors-lime-yellow-400
+  );
+  --color-global-colors-lime-yellow-500: var(
+    --color-global-colors-lime-yellow-500
+  );
+  --color-global-colors-lime-yellow-600: var(
+    --color-global-colors-lime-yellow-600
+  );
+  --color-global-colors-lime-yellow-700: var(
+    --color-global-colors-lime-yellow-700
+  );
+  --color-global-colors-lime-yellow-800: var(
+    --color-global-colors-lime-yellow-800
+  );
+  --color-global-colors-lime-yellow-900: var(
+    --color-global-colors-lime-yellow-900
+  );
   --color-global-colors-purple-50: var(--color-global-colors-purple-50);
   --color-global-colors-purple-100: var(--color-global-colors-purple-100);
   --color-global-colors-purple-200: var(--color-global-colors-purple-200);
@@ -83,82 +103,82 @@
 
 :root {
   --color-brand-color-h1: #407255;
-  --color-brand-color-h2: #39DBCA;
-  --color-brand-color-h3: #1F7B71;
-  --color-brand-color-h4-main: #31BBAC;
-  --color-brand-color-h5: #25A093;
-  --color-brand-color-white-0: #FFFFFF;
-  --color-brand-color-white-50: #FFFFFF;
-  --color-brand-color-gray-50: #B7B7B7;
-  --color-global-colors-neutral-0: #FFFFFF;
-  --color-global-colors-neutral-10: #FCFCFE;
-  --color-global-colors-neutral-20: #F7F9FB;
-  --color-global-colors-neutral-30: #F0F2F7;
-  --color-global-colors-neutral-40: #E8ECF3;
-  --color-global-colors-neutral-50: #E1E5EF;
-  --color-global-colors-neutral-60: #D9DFEB;
-  --color-global-colors-neutral-70: #A3A7B0;
-  --color-global-colors-neutral-80: #6D7076;
-  --color-global-colors-neutral-90: #36383B;
+  --color-brand-color-h2: #39dbca;
+  --color-brand-color-h3: #1f7b71;
+  --color-brand-color-h4-main: #31bbac;
+  --color-brand-color-h5: #25a093;
+  --color-brand-color-white-0: #ffffff;
+  --color-brand-color-white-50: #ffffff;
+  --color-brand-color-gray-50: #b7b7b7;
+  --color-global-colors-neutral-0: #ffffff;
+  --color-global-colors-neutral-10: #fcfcfe;
+  --color-global-colors-neutral-20: #f7f9fb;
+  --color-global-colors-neutral-30: #f0f2f7;
+  --color-global-colors-neutral-40: #e8ecf3;
+  --color-global-colors-neutral-50: #e1e5ef;
+  --color-global-colors-neutral-60: #d9dfeb;
+  --color-global-colors-neutral-70: #a3a7b0;
+  --color-global-colors-neutral-80: #6d7076;
+  --color-global-colors-neutral-90: #36383b;
   --color-global-colors-neutral-100: #000000;
-  --color-global-colors-red-50: #FEF2F2;
-  --color-global-colors-red-100: #FEE2E2;
-  --color-global-colors-red-200: #FECACA;
-  --color-global-colors-red-300: #FCA5A5;
-  --color-global-colors-red-400: #F87171;
-  --color-global-colors-red-500: #EF4444;
-  --color-global-colors-red-600: #DC2626;
-  --color-global-colors-red-700: #B91C1C;
-  --color-global-colors-red-800: #991B1B;
-  --color-global-colors-red-900: #7F1D1D;
-  --color-global-colors-orange-50: #FFF7ED;
-  --color-global-colors-orange-100: #FFEDD5;
-  --color-global-colors-orange-200: #FED7AA;
-  --color-global-colors-orange-300: #FDBA74;
-  --color-global-colors-orange-400: #FB923C;
-  --color-global-colors-orange-500: #F97316;
-  --color-global-colors-orange-600: #EA580C;
-  --color-global-colors-orange-700: #C2410C;
-  --color-global-colors-orange-800: #9A3412;
-  --color-global-colors-orange-900: #7C2D12;
-  --color-global-colors-lime-yellow-50: #FEFCE8;
-  --color-global-colors-lime-yellow-100: #FEF9C3;
-  --color-global-colors-lime-yellow-200: #FEF08A;
-  --color-global-colors-lime-yellow-300: #FDE047;
-  --color-global-colors-lime-yellow-400: #FACC15;
-  --color-global-colors-lime-yellow-500: #EAB308;
-  --color-global-colors-lime-yellow-600: #CA8A04;
-  --color-global-colors-lime-yellow-700: #A16207;
-  --color-global-colors-lime-yellow-800: #854D0E;
-  --color-global-colors-lime-yellow-900: #713F12;
-  --color-global-colors-purple-50: #FAF5FF;
-  --color-global-colors-purple-100: #F3E8FF;
-  --color-global-colors-purple-200: #E9D5FF;
-  --color-global-colors-purple-300: #D8B4FE;
-  --color-global-colors-purple-400: #C084FC;
-  --color-global-colors-purple-500: #A855F7;
-  --color-global-colors-purple-600: #9333EA;
-  --color-global-colors-purple-700: #7E22CE;
-  --color-global-colors-purple-800: #6B21A8;
-  --color-global-colors-purple-900: #581C87;
-  --color-global-colors-green-50: #F0FDF4;
-  --color-global-colors-green-100: #DCFCE7;
-  --color-global-colors-green-200: #BBF7D0;
-  --color-global-colors-green-300: #86EFAC;
-  --color-global-colors-green-400: #4ADE80;
-  --color-global-colors-green-500: #22C55E;
-  --color-global-colors-green-600: #16A34A;
-  --color-global-colors-green-700: #15803D;
+  --color-global-colors-red-50: #fef2f2;
+  --color-global-colors-red-100: #fee2e2;
+  --color-global-colors-red-200: #fecaca;
+  --color-global-colors-red-300: #fca5a5;
+  --color-global-colors-red-400: #f87171;
+  --color-global-colors-red-500: #ef4444;
+  --color-global-colors-red-600: #dc2626;
+  --color-global-colors-red-700: #b91c1c;
+  --color-global-colors-red-800: #991b1b;
+  --color-global-colors-red-900: #7f1d1d;
+  --color-global-colors-orange-50: #fff7ed;
+  --color-global-colors-orange-100: #ffedd5;
+  --color-global-colors-orange-200: #fed7aa;
+  --color-global-colors-orange-300: #fdba74;
+  --color-global-colors-orange-400: #fb923c;
+  --color-global-colors-orange-500: #f97316;
+  --color-global-colors-orange-600: #ea580c;
+  --color-global-colors-orange-700: #c2410c;
+  --color-global-colors-orange-800: #9a3412;
+  --color-global-colors-orange-900: #7c2d12;
+  --color-global-colors-lime-yellow-50: #fefce8;
+  --color-global-colors-lime-yellow-100: #fef9c3;
+  --color-global-colors-lime-yellow-200: #fef08a;
+  --color-global-colors-lime-yellow-300: #fde047;
+  --color-global-colors-lime-yellow-400: #facc15;
+  --color-global-colors-lime-yellow-500: #eab308;
+  --color-global-colors-lime-yellow-600: #ca8a04;
+  --color-global-colors-lime-yellow-700: #a16207;
+  --color-global-colors-lime-yellow-800: #854d0e;
+  --color-global-colors-lime-yellow-900: #713f12;
+  --color-global-colors-purple-50: #faf5ff;
+  --color-global-colors-purple-100: #f3e8ff;
+  --color-global-colors-purple-200: #e9d5ff;
+  --color-global-colors-purple-300: #d8b4fe;
+  --color-global-colors-purple-400: #c084fc;
+  --color-global-colors-purple-500: #a855f7;
+  --color-global-colors-purple-600: #9333ea;
+  --color-global-colors-purple-700: #7e22ce;
+  --color-global-colors-purple-800: #6b21a8;
+  --color-global-colors-purple-900: #581c87;
+  --color-global-colors-green-50: #f0fdf4;
+  --color-global-colors-green-100: #dcfce7;
+  --color-global-colors-green-200: #bbf7d0;
+  --color-global-colors-green-300: #86efac;
+  --color-global-colors-green-400: #4ade80;
+  --color-global-colors-green-500: #22c55e;
+  --color-global-colors-green-600: #16a34a;
+  --color-global-colors-green-700: #15803d;
   --color-global-colors-green-800: #166534;
-  --color-global-colors-green-900: #14532D;
-  --color-global-colors-blue-50: #EFF6FF;
-  --color-global-colors-blue-100: #DBEAFE;
-  --color-global-colors-blue-200: #BFDBFE;
-  --color-global-colors-blue-300: #93C5FD;
-  --color-global-colors-blue-400: #60A5FA;
-  --color-global-colors-blue-500: #3B82F6;
-  --color-global-colors-blue-600: #2563EB;
-  --color-global-colors-blue-700: #1D4ED8;
-  --color-global-colors-blue-800: #1E40AF;
-  --color-global-colors-blue-900: #1E3A8A;
+  --color-global-colors-green-900: #14532d;
+  --color-global-colors-blue-50: #eff6ff;
+  --color-global-colors-blue-100: #dbeafe;
+  --color-global-colors-blue-200: #bfdbfe;
+  --color-global-colors-blue-300: #93c5fd;
+  --color-global-colors-blue-400: #60a5fa;
+  --color-global-colors-blue-500: #3b82f6;
+  --color-global-colors-blue-600: #2563eb;
+  --color-global-colors-blue-700: #1d4ed8;
+  --color-global-colors-blue-800: #1e40af;
+  --color-global-colors-blue-900: #1e3a8a;
 }

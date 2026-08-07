@@ -61,7 +61,7 @@ export const ASSET_META = [
   { name: 'ExpandIcon', component: ExpandIcon, group: 'icon', colorsCount: 1 },
   { name: 'Doticon', component: DotIcon, group: 'icon', colorsCount: 1 },
   { name: 'Staricon', component: Staricon, group: 'icon', colorsCount: 1 },
-  
+
   {
     name: 'EllipseShape',
     component: EllipseShape,
