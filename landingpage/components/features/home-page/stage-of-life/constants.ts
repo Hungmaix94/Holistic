@@ -5,7 +5,7 @@ export const STAGE_OF_LIFE_IMAGES_MOBILE = [
   '/images/stage_of_life_4.png',
   '/images/stage_of_life_7.png',
   '/images/stage_of_life_8.png',
-];
+]
 
 export const STAGE_OF_LIFE_IMAGES_DESKTOP = [
   '/images/stage_of_life_9.png',
@@ -14,13 +14,14 @@ export const STAGE_OF_LIFE_IMAGES_DESKTOP = [
   '/images/stage_of_life_12.png',
   '/images/stage_of_life_13.png',
   '/images/stage_of_life_14.png',
-];
+]
 
 export const STAGE_OF_LIFE_SERVICES = [
   {
     id: 1,
     title: 'NDIS Support',
-    heading: 'Empowering participants to live their best life with personalised support.',
+    heading:
+      'Empowering participants to live their best life with personalised support.',
     list: [
       'Social & community participation',
       'Daily living support',
@@ -32,16 +33,15 @@ export const STAGE_OF_LIFE_SERVICES = [
   {
     id: 2,
     title: 'Aged Care',
-    heading: 'Compassionate in-home care that brings comfort and joy to daily life.',
-    list: [
-      'In-home aged care services',
-      'Companionship & daily support',
-    ],
+    heading:
+      'Compassionate in-home care that brings comfort and joy to daily life.',
+    list: ['In-home aged care services', 'Companionship & daily support'],
   },
   {
     id: 3,
     title: 'Family Day Care',
-    heading: 'Autism-friendly, nurturing environments where every child belongs.',
+    heading:
+      'Autism-friendly, nurturing environments where every child belongs.',
     list: [
       'Small, nurturing spaces',
       'Neurodiversity-affirming approach',
@@ -66,7 +66,8 @@ export const STAGE_OF_LIFE_SERVICES = [
   {
     id: 5,
     title: 'Counselling Service',
-    heading: 'A safe and confidential space to talk. Empowering personal growth and resilience.',
+    heading:
+      'A safe and confidential space to talk. Empowering personal growth and resilience.',
     list: [
       'Providing individual counselling sessions to support emotional wellbeing and mental health',
       'Assessing clients’ needs and developing personalised support plans',
@@ -84,4 +85,4 @@ export const STAGE_OF_LIFE_SERVICES = [
       'Conduct community outreach and establish collaborative partnerships with a diverse range of stakeholders, including educational institutions, community organisations, and service providers.',
     ],
   },
-];
+]

@@ -1,1 +1,1 @@
-export { default } from './QuestionsContact';
+export { default } from './QuestionsContact'

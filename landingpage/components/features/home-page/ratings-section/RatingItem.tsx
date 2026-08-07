@@ -1,34 +1,37 @@
-import React from 'react';
-import Image from 'next/image';
-import StarIcon  from '../../../assets/icon/Staricon';
+import React from 'react'
+import Image from 'next/image'
+import StarIcon from '../../../assets/icon/Staricon'
 
 interface RatingItemProps {
-  stars: number;
-  comment: string;
+  stars: number
+  comment: string
   user: {
-    avatar: string;
-    name: string;
-    title: string;
-  };
+    avatar: string
+    name: string
+    title: string
+  }
 }
 
 export default function RatingItem({ stars, comment, user }: RatingItemProps) {
   return (
-    <div className="w-[81vw] max-w-[320px] md:max-w-100 aspect-320/271 flex flex-col shrink-0">
+    <div className="flex aspect-320/271 w-[81vw] max-w-[320px] shrink-0 flex-col md:max-w-100">
       {/* div comment */}
-      <div className="flex-1 bg-static-background-secondary rounded-l-xs rounded-tr-m relative">
+      <div className="bg-static-background-secondary rounded-tr-m relative flex-1 rounded-l-xs">
         {/* div(để layout) */}
-        <div className="mt-6.25 mx-10 flex flex-col gap-base-l h-[70.11%] justify-start items-start">
+        <div className="gap-base-l mx-10 mt-6.25 flex h-[70.11%] flex-col items-start justify-start">
           {/* 5 ngôi sao */}
-          <div className="flex flex-row gap-base-2xs">
+          <div className="gap-base-2xs flex flex-row">
             {Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className={i >= stars ? 'text-global-colors-neutral-80' : ''}>
+              <div
+                key={i}
+                className={i >= stars ? 'text-global-colors-neutral-80' : ''}
+              >
                 <StarIcon />
               </div>
             ))}
           </div>
           {/* comment */}
-          <div className="self-stretch text-caption-c1 text-static-content-secondary leading-[150%] line-clamp-4">
+          <div className="text-caption-c1 text-static-content-secondary line-clamp-4 self-stretch leading-[150%]">
             {comment}
           </div>
         </div>
@@ -38,28 +41,32 @@ export default function RatingItem({ stars, comment, user }: RatingItemProps) {
       <div className="flex flex-row">
         {/* info */}
         <div className="bg-static-background-secondary w-[calc(215/320*100%)] shrink-0">
-          <div className="bg-static-background-primary rounded-tr-xs p-base-l flex flex-row gap-base-m-base items-center h-full">
-            <div className="w-12.5 h-12.5 rounded-full overflow-hidden shrink-0 bg-static-background-secondary">
-              <Image 
-                src={user.avatar} 
-                width={50} 
-                height={50} 
-                alt={user.name} 
-                className="w-full h-full object-cover"
+          <div className="bg-static-background-primary p-base-l gap-base-m-base flex h-full flex-row items-center rounded-tr-xs">
+            <div className="bg-static-background-secondary h-12.5 w-12.5 shrink-0 overflow-hidden rounded-full">
+              <Image
+                src={user.avatar}
+                width={50}
+                height={50}
+                alt={user.name}
+                className="h-full w-full object-cover"
               />
             </div>
-            <div className="flex flex-col min-w-0">
-              <span className="text-paragraph-p text-static-content-dark truncate">{user.name}</span>
-              <span className="text-caption-c2 text-static-content-secondary truncate">{user.title}</span>
+            <div className="flex min-w-0 flex-col">
+              <span className="text-paragraph-p text-static-content-dark truncate">
+                {user.name}
+              </span>
+              <span className="text-caption-c2 text-static-content-secondary truncate">
+                {user.title}
+              </span>
             </div>
           </div>
         </div>
 
         {/* div rỗng phục vụ trang trí */}
-        <div className="flex-1 bg-static-background-primary relative">
-          <div className="absolute inset-0 bg-static-background-secondary rounded-b-xs"></div>
+        <div className="bg-static-background-primary relative flex-1">
+          <div className="bg-static-background-secondary absolute inset-0 rounded-b-xs"></div>
         </div>
       </div>
     </div>
-  );
+  )
 }

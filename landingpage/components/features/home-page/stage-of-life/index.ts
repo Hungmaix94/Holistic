@@ -1,1 +1,1 @@
-export { default as StageOfLife } from './StageOfLife';
+export { default as StageOfLife } from './StageOfLife'

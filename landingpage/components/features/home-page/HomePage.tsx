@@ -1,13 +1,13 @@
-import React from 'react';
-import HeroSectionMobile from './hero-section/HeroSectionMobile';
-import HeroSectionDesktop from './hero-section/HeroSectionDesktop';
-import { StageOfLife } from './stage-of-life';
-import QuestionsContact from './questions-contact';
-import RatingsSection from './ratings-section/RatingsSection';
+import React from 'react'
+import HeroSectionMobile from './hero-section/HeroSectionMobile'
+import HeroSectionDesktop from './hero-section/HeroSectionDesktop'
+import { StageOfLife } from './stage-of-life'
+import QuestionsContact from './questions-contact'
+import RatingsSection from './ratings-section/RatingsSection'
 
 export default function HomePage() {
   return (
-    <div className="mx-auto relative min-h-screen w-full flex flex-col">
+    <div className="relative mx-auto flex min-h-screen w-full flex-col">
       {/* Hero Section */}
       <div className="w-full">
         {/* Mobile View */}
@@ -21,7 +21,7 @@ export default function HomePage() {
       </div>
 
       {/* Stage Of Life Section */}
-      <div className="w-full z-1">
+      <div className="z-1 w-full">
         <StageOfLife />
       </div>
 
@@ -35,5 +35,5 @@ export default function HomePage() {
         <RatingsSection />
       </div>
     </div>
-  );
+  )
 }
