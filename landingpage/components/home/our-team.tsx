@@ -8,6 +8,7 @@ import {
   useState,
   type UIEvent,
 } from 'react'
+import Image from 'next/image'
 import { useHorizontalDrag } from './use-horizontal-drag'
 import styles from './our-team.module.css'
 
@@ -183,9 +184,11 @@ export function OurTeam() {
                 data-visual-role="card"
                 key={card.image}
               >
-                <img
+                <Image
                   data-visual-role="image"
                   src={card.image}
+                  width={247}
+                  height={296}
                   alt=""
                   draggable={false}
                 />
@@ -208,12 +211,14 @@ export function OurTeam() {
               onClick={() => scrollToCard(index)}
               type="button"
             >
-              <img
+              <Image
                 src={
                   index === activeIndex
                     ? '/holistic/our-team/dot-selected.svg'
                     : '/holistic/our-team/dot-default.svg'
                 }
+                width={10}
+                height={10}
                 alt=""
               />
             </button>

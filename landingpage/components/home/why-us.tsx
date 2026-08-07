@@ -44,7 +44,7 @@ const cards = [
     id: 'autism',
     title: 'Autism-Friendly',
     description: 'Inclusive, neurodiversity-affirming environments for all',
-    image: '/holistic/why-us/autism-friendly-figma.jpg',
+    image: '/holistic/why-us/autism-friendly-figma.png',
     imageClass: 'image-autism',
   },
   {
