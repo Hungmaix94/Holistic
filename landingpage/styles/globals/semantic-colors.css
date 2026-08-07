@@ -1,105 +1,307 @@
 @theme inline {
-  --color-interaction-action-content-primary-base: var(--color-interaction-action-content-primary-base);
-  --color-interaction-action-content-primary-hover: var(--color-interaction-action-content-primary-hover);
-  --color-interaction-action-content-primary-active: var(--color-interaction-action-content-primary-active);
-  --color-interaction-action-content-primary-selected: var(--color-interaction-action-content-primary-selected);
-  --color-interaction-action-content-primary-disable: var(--color-interaction-action-content-primary-disable);
-  --color-interaction-action-content-secondary-base: var(--color-interaction-action-content-secondary-base);
-  --color-interaction-action-content-secondary-hover: var(--color-interaction-action-content-secondary-hover);
-  --color-interaction-action-content-secondary-active: var(--color-interaction-action-content-secondary-active);
-  --color-interaction-action-content-secondary-selected: var(--color-interaction-action-content-secondary-selected);
-  --color-interaction-action-content-secondary-disable: var(--color-interaction-action-content-secondary-disable);
-  --color-interaction-action-content-teritary-base: var(--color-interaction-action-content-teritary-base);
-  --color-interaction-action-content-teritary-hover: var(--color-interaction-action-content-teritary-hover);
-  --color-interaction-action-content-teritary-active: var(--color-interaction-action-content-teritary-active);
-  --color-interaction-action-content-teritary-selected: var(--color-interaction-action-content-teritary-selected);
-  --color-interaction-action-content-teritary-disable: var(--color-interaction-action-content-teritary-disable);
-  --color-interaction-action-border-primary-base: var(--color-interaction-action-border-primary-base);
-  --color-interaction-action-border-primary-hover: var(--color-interaction-action-border-primary-hover);
-  --color-interaction-action-border-primary-active: var(--color-interaction-action-border-primary-active);
-  --color-interaction-action-border-primary-select: var(--color-interaction-action-border-primary-select);
-  --color-interaction-action-border-primary-disable: var(--color-interaction-action-border-primary-disable);
-  --color-interaction-action-border-secondary-base: var(--color-interaction-action-border-secondary-base);
-  --color-interaction-action-border-secondary-hover: var(--color-interaction-action-border-secondary-hover);
-  --color-interaction-action-border-secondary-active: var(--color-interaction-action-border-secondary-active);
-  --color-interaction-action-border-secondary-select: var(--color-interaction-action-border-secondary-select);
-  --color-interaction-action-border-secondary-disable: var(--color-interaction-action-border-secondary-disable);
-  --color-interaction-action-background-primary-base: var(--color-interaction-action-background-primary-base);
-  --color-interaction-action-background-primary-hover: var(--color-interaction-action-background-primary-hover);
-  --color-interaction-action-background-primary-active: var(--color-interaction-action-background-primary-active);
-  --color-interaction-action-background-primary-selected: var(--color-interaction-action-background-primary-selected);
-  --color-interaction-action-background-primary-disable: var(--color-interaction-action-background-primary-disable);
-  --color-interaction-action-background-secondary-base: var(--color-interaction-action-background-secondary-base);
-  --color-interaction-action-background-secondary-hover: var(--color-interaction-action-background-secondary-hover);
-  --color-interaction-action-background-secondary-active: var(--color-interaction-action-background-secondary-active);
-  --color-interaction-action-background-secondary-selected: var(--color-interaction-action-background-secondary-selected);
-  --color-interaction-action-background-secondary-disable: var(--color-interaction-action-background-secondary-disable);
-  --color-functional-color-informative-background-primary: var(--color-functional-color-informative-background-primary);
-  --color-functional-color-informative-background-secondary: var(--color-functional-color-informative-background-secondary);
-  --color-functional-color-informative-background-tertiary: var(--color-functional-color-informative-background-tertiary);
-  --color-functional-color-informative-border-primary: var(--color-functional-color-informative-border-primary);
-  --color-functional-color-informative-border-secondary: var(--color-functional-color-informative-border-secondary);
-  --color-functional-color-informative-border-tertiary: var(--color-functional-color-informative-border-tertiary);
-  --color-functional-color-informative-content-primary: var(--color-functional-color-informative-content-primary);
-  --color-functional-color-informative-content-secondary: var(--color-functional-color-informative-content-secondary);
-  --color-functional-color-informative-content-tertiary: var(--color-functional-color-informative-content-tertiary);
-  --color-functional-color-informative-button-primary: var(--color-functional-color-informative-button-primary);
-  --color-functional-color-informative-button-secondary: var(--color-functional-color-informative-button-secondary);
-  --color-functional-color-success-background-primary: var(--color-functional-color-success-background-primary);
-  --color-functional-color-success-background-secondary: var(--color-functional-color-success-background-secondary);
-  --color-functional-color-success-background-tertiary: var(--color-functional-color-success-background-tertiary);
-  --color-functional-color-success-border-primary: var(--color-functional-color-success-border-primary);
-  --color-functional-color-success-border-secondary: var(--color-functional-color-success-border-secondary);
-  --color-functional-color-success-border-tertiary: var(--color-functional-color-success-border-tertiary);
-  --color-functional-color-success-content-primary: var(--color-functional-color-success-content-primary);
-  --color-functional-color-success-content-secondary: var(--color-functional-color-success-content-secondary);
-  --color-functional-color-success-content-tertiary: var(--color-functional-color-success-content-tertiary);
-  --color-functional-color-success-button-primary: var(--color-functional-color-success-button-primary);
-  --color-functional-color-success-button-secondary: var(--color-functional-color-success-button-secondary);
-  --color-functional-color-partial-success-background-primary: var(--color-functional-color-partial-success-background-primary);
-  --color-functional-color-partial-success-background-secondary: var(--color-functional-color-partial-success-background-secondary);
-  --color-functional-color-partial-success-background-tertiary: var(--color-functional-color-partial-success-background-tertiary);
-  --color-functional-color-partial-success-border-primary: var(--color-functional-color-partial-success-border-primary);
-  --color-functional-color-partial-success-border-secondary: var(--color-functional-color-partial-success-border-secondary);
-  --color-functional-color-partial-success-border-tertiary: var(--color-functional-color-partial-success-border-tertiary);
-  --color-functional-color-partial-success-content-primary: var(--color-functional-color-partial-success-content-primary);
-  --color-functional-color-partial-success-content-secondary: var(--color-functional-color-partial-success-content-secondary);
-  --color-functional-color-partial-success-content-tertiary: var(--color-functional-color-partial-success-content-tertiary);
-  --color-functional-color-partial-success-button-primary: var(--color-functional-color-partial-success-button-primary);
-  --color-functional-color-partial-success-button-secondary: var(--color-functional-color-partial-success-button-secondary);
-  --color-functional-color-warning-background-primary: var(--color-functional-color-warning-background-primary);
-  --color-functional-color-warning-background-secondary: var(--color-functional-color-warning-background-secondary);
-  --color-functional-color-warning-background-tertiary: var(--color-functional-color-warning-background-tertiary);
-  --color-functional-color-warning-border-primary: var(--color-functional-color-warning-border-primary);
-  --color-functional-color-warning-border-secondary: var(--color-functional-color-warning-border-secondary);
-  --color-functional-color-warning-border-tertiary: var(--color-functional-color-warning-border-tertiary);
-  --color-functional-color-warning-content-primary: var(--color-functional-color-warning-content-primary);
-  --color-functional-color-warning-content-secondary: var(--color-functional-color-warning-content-secondary);
-  --color-functional-color-warning-content-tertiary: var(--color-functional-color-warning-content-tertiary);
-  --color-functional-color-warning-button-primary: var(--color-functional-color-warning-button-primary);
-  --color-functional-color-warning-button-secondary: var(--color-functional-color-warning-button-secondary);
-  --color-functional-color-error-background-primary: var(--color-functional-color-error-background-primary);
-  --color-functional-color-error-background-secondary: var(--color-functional-color-error-background-secondary);
-  --color-functional-color-error-background-tertiary: var(--color-functional-color-error-background-tertiary);
-  --color-functional-color-error-border-primary: var(--color-functional-color-error-border-primary);
-  --color-functional-color-error-border-secondary: var(--color-functional-color-error-border-secondary);
-  --color-functional-color-error-border-tertiary: var(--color-functional-color-error-border-tertiary);
-  --color-functional-color-error-content-primary: var(--color-functional-color-error-content-primary);
-  --color-functional-color-error-content-secondary: var(--color-functional-color-error-content-secondary);
-  --color-functional-color-error-content-tertiary: var(--color-functional-color-error-content-tertiary);
-  --color-functional-color-error-button-primary: var(--color-functional-color-error-button-primary);
-  --color-functional-color-error-button-secondary: var(--color-functional-color-error-button-secondary);
-  --color-functional-color-pending-background-primary: var(--color-functional-color-pending-background-primary);
-  --color-functional-color-pending-background-secondary: var(--color-functional-color-pending-background-secondary);
-  --color-functional-color-pending-background-tertiary: var(--color-functional-color-pending-background-tertiary);
-  --color-functional-color-pending-border-primary: var(--color-functional-color-pending-border-primary);
-  --color-functional-color-pending-border-secondary: var(--color-functional-color-pending-border-secondary);
-  --color-functional-color-pending-border-tertiary: var(--color-functional-color-pending-border-tertiary);
-  --color-functional-color-pending-content-primary: var(--color-functional-color-pending-content-primary);
-  --color-functional-color-pending-content-secondary: var(--color-functional-color-pending-content-secondary);
-  --color-functional-color-pending-content-tertiary: var(--color-functional-color-pending-content-tertiary);
-  --color-functional-color-pending-button-primary: var(--color-functional-color-pending-button-primary);
-  --color-functional-color-pending-button-secondary: var(--color-functional-color-pending-button-secondary);
+  --color-interaction-action-content-primary-base: var(
+    --color-interaction-action-content-primary-base
+  );
+  --color-interaction-action-content-primary-hover: var(
+    --color-interaction-action-content-primary-hover
+  );
+  --color-interaction-action-content-primary-active: var(
+    --color-interaction-action-content-primary-active
+  );
+  --color-interaction-action-content-primary-selected: var(
+    --color-interaction-action-content-primary-selected
+  );
+  --color-interaction-action-content-primary-disable: var(
+    --color-interaction-action-content-primary-disable
+  );
+  --color-interaction-action-content-secondary-base: var(
+    --color-interaction-action-content-secondary-base
+  );
+  --color-interaction-action-content-secondary-hover: var(
+    --color-interaction-action-content-secondary-hover
+  );
+  --color-interaction-action-content-secondary-active: var(
+    --color-interaction-action-content-secondary-active
+  );
+  --color-interaction-action-content-secondary-selected: var(
+    --color-interaction-action-content-secondary-selected
+  );
+  --color-interaction-action-content-secondary-disable: var(
+    --color-interaction-action-content-secondary-disable
+  );
+  --color-interaction-action-content-teritary-base: var(
+    --color-interaction-action-content-teritary-base
+  );
+  --color-interaction-action-content-teritary-hover: var(
+    --color-interaction-action-content-teritary-hover
+  );
+  --color-interaction-action-content-teritary-active: var(
+    --color-interaction-action-content-teritary-active
+  );
+  --color-interaction-action-content-teritary-selected: var(
+    --color-interaction-action-content-teritary-selected
+  );
+  --color-interaction-action-content-teritary-disable: var(
+    --color-interaction-action-content-teritary-disable
+  );
+  --color-interaction-action-border-primary-base: var(
+    --color-interaction-action-border-primary-base
+  );
+  --color-interaction-action-border-primary-hover: var(
+    --color-interaction-action-border-primary-hover
+  );
+  --color-interaction-action-border-primary-active: var(
+    --color-interaction-action-border-primary-active
+  );
+  --color-interaction-action-border-primary-select: var(
+    --color-interaction-action-border-primary-select
+  );
+  --color-interaction-action-border-primary-disable: var(
+    --color-interaction-action-border-primary-disable
+  );
+  --color-interaction-action-border-secondary-base: var(
+    --color-interaction-action-border-secondary-base
+  );
+  --color-interaction-action-border-secondary-hover: var(
+    --color-interaction-action-border-secondary-hover
+  );
+  --color-interaction-action-border-secondary-active: var(
+    --color-interaction-action-border-secondary-active
+  );
+  --color-interaction-action-border-secondary-select: var(
+    --color-interaction-action-border-secondary-select
+  );
+  --color-interaction-action-border-secondary-disable: var(
+    --color-interaction-action-border-secondary-disable
+  );
+  --color-interaction-action-background-primary-base: var(
+    --color-interaction-action-background-primary-base
+  );
+  --color-interaction-action-background-primary-hover: var(
+    --color-interaction-action-background-primary-hover
+  );
+  --color-interaction-action-background-primary-active: var(
+    --color-interaction-action-background-primary-active
+  );
+  --color-interaction-action-background-primary-selected: var(
+    --color-interaction-action-background-primary-selected
+  );
+  --color-interaction-action-background-primary-disable: var(
+    --color-interaction-action-background-primary-disable
+  );
+  --color-interaction-action-background-secondary-base: var(
+    --color-interaction-action-background-secondary-base
+  );
+  --color-interaction-action-background-secondary-hover: var(
+    --color-interaction-action-background-secondary-hover
+  );
+  --color-interaction-action-background-secondary-active: var(
+    --color-interaction-action-background-secondary-active
+  );
+  --color-interaction-action-background-secondary-selected: var(
+    --color-interaction-action-background-secondary-selected
+  );
+  --color-interaction-action-background-secondary-disable: var(
+    --color-interaction-action-background-secondary-disable
+  );
+  --color-functional-color-informative-background-primary: var(
+    --color-functional-color-informative-background-primary
+  );
+  --color-functional-color-informative-background-secondary: var(
+    --color-functional-color-informative-background-secondary
+  );
+  --color-functional-color-informative-background-tertiary: var(
+    --color-functional-color-informative-background-tertiary
+  );
+  --color-functional-color-informative-border-primary: var(
+    --color-functional-color-informative-border-primary
+  );
+  --color-functional-color-informative-border-secondary: var(
+    --color-functional-color-informative-border-secondary
+  );
+  --color-functional-color-informative-border-tertiary: var(
+    --color-functional-color-informative-border-tertiary
+  );
+  --color-functional-color-informative-content-primary: var(
+    --color-functional-color-informative-content-primary
+  );
+  --color-functional-color-informative-content-secondary: var(
+    --color-functional-color-informative-content-secondary
+  );
+  --color-functional-color-informative-content-tertiary: var(
+    --color-functional-color-informative-content-tertiary
+  );
+  --color-functional-color-informative-button-primary: var(
+    --color-functional-color-informative-button-primary
+  );
+  --color-functional-color-informative-button-secondary: var(
+    --color-functional-color-informative-button-secondary
+  );
+  --color-functional-color-success-background-primary: var(
+    --color-functional-color-success-background-primary
+  );
+  --color-functional-color-success-background-secondary: var(
+    --color-functional-color-success-background-secondary
+  );
+  --color-functional-color-success-background-tertiary: var(
+    --color-functional-color-success-background-tertiary
+  );
+  --color-functional-color-success-border-primary: var(
+    --color-functional-color-success-border-primary
+  );
+  --color-functional-color-success-border-secondary: var(
+    --color-functional-color-success-border-secondary
+  );
+  --color-functional-color-success-border-tertiary: var(
+    --color-functional-color-success-border-tertiary
+  );
+  --color-functional-color-success-content-primary: var(
+    --color-functional-color-success-content-primary
+  );
+  --color-functional-color-success-content-secondary: var(
+    --color-functional-color-success-content-secondary
+  );
+  --color-functional-color-success-content-tertiary: var(
+    --color-functional-color-success-content-tertiary
+  );
+  --color-functional-color-success-button-primary: var(
+    --color-functional-color-success-button-primary
+  );
+  --color-functional-color-success-button-secondary: var(
+    --color-functional-color-success-button-secondary
+  );
+  --color-functional-color-partial-success-background-primary: var(
+    --color-functional-color-partial-success-background-primary
+  );
+  --color-functional-color-partial-success-background-secondary: var(
+    --color-functional-color-partial-success-background-secondary
+  );
+  --color-functional-color-partial-success-background-tertiary: var(
+    --color-functional-color-partial-success-background-tertiary
+  );
+  --color-functional-color-partial-success-border-primary: var(
+    --color-functional-color-partial-success-border-primary
+  );
+  --color-functional-color-partial-success-border-secondary: var(
+    --color-functional-color-partial-success-border-secondary
+  );
+  --color-functional-color-partial-success-border-tertiary: var(
+    --color-functional-color-partial-success-border-tertiary
+  );
+  --color-functional-color-partial-success-content-primary: var(
+    --color-functional-color-partial-success-content-primary
+  );
+  --color-functional-color-partial-success-content-secondary: var(
+    --color-functional-color-partial-success-content-secondary
+  );
+  --color-functional-color-partial-success-content-tertiary: var(
+    --color-functional-color-partial-success-content-tertiary
+  );
+  --color-functional-color-partial-success-button-primary: var(
+    --color-functional-color-partial-success-button-primary
+  );
+  --color-functional-color-partial-success-button-secondary: var(
+    --color-functional-color-partial-success-button-secondary
+  );
+  --color-functional-color-warning-background-primary: var(
+    --color-functional-color-warning-background-primary
+  );
+  --color-functional-color-warning-background-secondary: var(
+    --color-functional-color-warning-background-secondary
+  );
+  --color-functional-color-warning-background-tertiary: var(
+    --color-functional-color-warning-background-tertiary
+  );
+  --color-functional-color-warning-border-primary: var(
+    --color-functional-color-warning-border-primary
+  );
+  --color-functional-color-warning-border-secondary: var(
+    --color-functional-color-warning-border-secondary
+  );
+  --color-functional-color-warning-border-tertiary: var(
+    --color-functional-color-warning-border-tertiary
+  );
+  --color-functional-color-warning-content-primary: var(
+    --color-functional-color-warning-content-primary
+  );
+  --color-functional-color-warning-content-secondary: var(
+    --color-functional-color-warning-content-secondary
+  );
+  --color-functional-color-warning-content-tertiary: var(
+    --color-functional-color-warning-content-tertiary
+  );
+  --color-functional-color-warning-button-primary: var(
+    --color-functional-color-warning-button-primary
+  );
+  --color-functional-color-warning-button-secondary: var(
+    --color-functional-color-warning-button-secondary
+  );
+  --color-functional-color-error-background-primary: var(
+    --color-functional-color-error-background-primary
+  );
+  --color-functional-color-error-background-secondary: var(
+    --color-functional-color-error-background-secondary
+  );
+  --color-functional-color-error-background-tertiary: var(
+    --color-functional-color-error-background-tertiary
+  );
+  --color-functional-color-error-border-primary: var(
+    --color-functional-color-error-border-primary
+  );
+  --color-functional-color-error-border-secondary: var(
+    --color-functional-color-error-border-secondary
+  );
+  --color-functional-color-error-border-tertiary: var(
+    --color-functional-color-error-border-tertiary
+  );
+  --color-functional-color-error-content-primary: var(
+    --color-functional-color-error-content-primary
+  );
+  --color-functional-color-error-content-secondary: var(
+    --color-functional-color-error-content-secondary
+  );
+  --color-functional-color-error-content-tertiary: var(
+    --color-functional-color-error-content-tertiary
+  );
+  --color-functional-color-error-button-primary: var(
+    --color-functional-color-error-button-primary
+  );
+  --color-functional-color-error-button-secondary: var(
+    --color-functional-color-error-button-secondary
+  );
+  --color-functional-color-pending-background-primary: var(
+    --color-functional-color-pending-background-primary
+  );
+  --color-functional-color-pending-background-secondary: var(
+    --color-functional-color-pending-background-secondary
+  );
+  --color-functional-color-pending-background-tertiary: var(
+    --color-functional-color-pending-background-tertiary
+  );
+  --color-functional-color-pending-border-primary: var(
+    --color-functional-color-pending-border-primary
+  );
+  --color-functional-color-pending-border-secondary: var(
+    --color-functional-color-pending-border-secondary
+  );
+  --color-functional-color-pending-border-tertiary: var(
+    --color-functional-color-pending-border-tertiary
+  );
+  --color-functional-color-pending-content-primary: var(
+    --color-functional-color-pending-content-primary
+  );
+  --color-functional-color-pending-content-secondary: var(
+    --color-functional-color-pending-content-secondary
+  );
+  --color-functional-color-pending-content-tertiary: var(
+    --color-functional-color-pending-content-tertiary
+  );
+  --color-functional-color-pending-button-primary: var(
+    --color-functional-color-pending-button-primary
+  );
+  --color-functional-color-pending-button-secondary: var(
+    --color-functional-color-pending-button-secondary
+  );
   --color-static-content-dark: var(--color-static-content-dark);
   --color-static-content-light: var(--color-static-content-light);
   --color-static-content-secondary: var(--color-static-content-secondary);
@@ -121,240 +323,240 @@
 }
 
 :root {
-  --color-interaction-action-content-primary-base: #FCFCFE;
-  --color-interaction-action-content-primary-hover: #31BBAC;
-  --color-interaction-action-content-primary-active: #31BBAC;
-  --color-interaction-action-content-primary-selected: #F7F9FB;
-  --color-interaction-action-content-primary-disable: #E1E5EF;
-  --color-interaction-action-content-secondary-base: #36383B;
+  --color-interaction-action-content-primary-base: #fcfcfe;
+  --color-interaction-action-content-primary-hover: #31bbac;
+  --color-interaction-action-content-primary-active: #31bbac;
+  --color-interaction-action-content-primary-selected: #f7f9fb;
+  --color-interaction-action-content-primary-disable: #e1e5ef;
+  --color-interaction-action-content-secondary-base: #36383b;
   --color-interaction-action-content-secondary-hover: #000000;
-  --color-interaction-action-content-secondary-active: #31BBAC;
-  --color-interaction-action-content-secondary-selected: #36383B;
-  --color-interaction-action-content-secondary-disable: #E8ECF3;
-  --color-interaction-action-content-teritary-base: #6D7076;
-  --color-interaction-action-content-teritary-hover: #1F7B71;
-  --color-interaction-action-content-teritary-active: #31BBAC;
-  --color-interaction-action-content-teritary-selected: #FFFFFF;
-  --color-interaction-action-content-teritary-disable: #E8ECF3;
-  --color-interaction-action-border-primary-base: #6D7076;
-  --color-interaction-action-border-primary-hover: #36383B;
+  --color-interaction-action-content-secondary-active: #31bbac;
+  --color-interaction-action-content-secondary-selected: #36383b;
+  --color-interaction-action-content-secondary-disable: #e8ecf3;
+  --color-interaction-action-content-teritary-base: #6d7076;
+  --color-interaction-action-content-teritary-hover: #1f7b71;
+  --color-interaction-action-content-teritary-active: #31bbac;
+  --color-interaction-action-content-teritary-selected: #ffffff;
+  --color-interaction-action-content-teritary-disable: #e8ecf3;
+  --color-interaction-action-border-primary-base: #6d7076;
+  --color-interaction-action-border-primary-hover: #36383b;
   --color-interaction-action-border-primary-active: #000000;
-  --color-interaction-action-border-primary-select: #36383B;
-  --color-interaction-action-border-primary-disable: #E8ECF3;
-  --color-interaction-action-border-secondary-base: #E8ECF3;
-  --color-interaction-action-border-secondary-hover: #D9DFEB;
-  --color-interaction-action-border-secondary-active: #31BBAC;
-  --color-interaction-action-border-secondary-select: #31BBAC;
-  --color-interaction-action-border-secondary-disable: #F0F2F7;
-  --color-interaction-action-background-primary-base: #31BBAC;
-  --color-interaction-action-background-primary-hover: #36383B;
+  --color-interaction-action-border-primary-select: #36383b;
+  --color-interaction-action-border-primary-disable: #e8ecf3;
+  --color-interaction-action-border-secondary-base: #e8ecf3;
+  --color-interaction-action-border-secondary-hover: #d9dfeb;
+  --color-interaction-action-border-secondary-active: #31bbac;
+  --color-interaction-action-border-secondary-select: #31bbac;
+  --color-interaction-action-border-secondary-disable: #f0f2f7;
+  --color-interaction-action-background-primary-base: #31bbac;
+  --color-interaction-action-background-primary-hover: #36383b;
   --color-interaction-action-background-primary-active: #000000;
-  --color-interaction-action-background-primary-selected: #36383B;
-  --color-interaction-action-background-primary-disable: #F7F9FB;
-  --color-interaction-action-background-secondary-base: #F0F2F7;
-  --color-interaction-action-background-secondary-hover: #E1E5EF;
-  --color-interaction-action-background-secondary-active: #31BBAC;
-  --color-interaction-action-background-secondary-selected: #31BBAC;
-  --color-interaction-action-background-secondary-disable: #F0F2F7;
-  --color-functional-color-informative-background-primary: #3B82F6;
-  --color-functional-color-informative-background-secondary: #EFF6FF;
-  --color-functional-color-informative-background-tertiary: #FFFFFF;
-  --color-functional-color-informative-border-primary: #3B82F6;
-  --color-functional-color-informative-border-secondary: #BFDBFE;
-  --color-functional-color-informative-border-tertiary: #EFF6FF;
-  --color-functional-color-informative-content-primary: #3B82F6;
-  --color-functional-color-informative-content-secondary: #2563EB;
-  --color-functional-color-informative-content-tertiary: #1D4ED8;
-  --color-functional-color-informative-button-primary: #3B82F6;
-  --color-functional-color-informative-button-secondary: #EFF6FF;
-  --color-functional-color-success-background-primary: #22C55E;
-  --color-functional-color-success-background-secondary: #F0FDF4;
-  --color-functional-color-success-background-tertiary: #FFFFFF;
-  --color-functional-color-success-border-primary: #22C55E;
-  --color-functional-color-success-border-secondary: #BBF7D0;
-  --color-functional-color-success-border-tertiary: #F0FDF4;
-  --color-functional-color-success-content-primary: #22C55E;
-  --color-functional-color-success-content-secondary: #16A34A;
-  --color-functional-color-success-content-tertiary: #15803D;
-  --color-functional-color-success-button-primary: #22C55E;
-  --color-functional-color-success-button-secondary: #F0FDF4;
-  --color-functional-color-partial-success-background-primary: #EAB308;
-  --color-functional-color-partial-success-background-secondary: #FEFCE8;
-  --color-functional-color-partial-success-background-tertiary: #FFFFFF;
-  --color-functional-color-partial-success-border-primary: #EAB308;
-  --color-functional-color-partial-success-border-secondary: #FEF08A;
-  --color-functional-color-partial-success-border-tertiary: #FEFCE8;
-  --color-functional-color-partial-success-content-primary: #EAB308;
-  --color-functional-color-partial-success-content-secondary: #CA8A04;
-  --color-functional-color-partial-success-content-tertiary: #A16207;
-  --color-functional-color-partial-success-button-primary: #EAB308;
-  --color-functional-color-partial-success-button-secondary: #FEFCE8;
-  --color-functional-color-warning-background-primary: #F97316;
-  --color-functional-color-warning-background-secondary: #FFF7ED;
-  --color-functional-color-warning-background-tertiary: #FFFFFF;
-  --color-functional-color-warning-border-primary: #F97316;
-  --color-functional-color-warning-border-secondary: #FED7AA;
-  --color-functional-color-warning-border-tertiary: #FFF7ED;
-  --color-functional-color-warning-content-primary: #F97316;
-  --color-functional-color-warning-content-secondary: #EA580C;
-  --color-functional-color-warning-content-tertiary: #C2410C;
-  --color-functional-color-warning-button-primary: #F97316;
-  --color-functional-color-warning-button-secondary: #FFF7ED;
-  --color-functional-color-error-background-primary: #EF4444;
-  --color-functional-color-error-background-secondary: #FEF2F2;
-  --color-functional-color-error-background-tertiary: #FFFFFF;
-  --color-functional-color-error-border-primary: #EF4444;
-  --color-functional-color-error-border-secondary: #FECACA;
-  --color-functional-color-error-border-tertiary: #FEF2F2;
-  --color-functional-color-error-content-primary: #EF4444;
-  --color-functional-color-error-content-secondary: #DC2626;
-  --color-functional-color-error-content-tertiary: #B91C1C;
-  --color-functional-color-error-button-primary: #EF4444;
-  --color-functional-color-error-button-secondary: #FEF2F2;
-  --color-functional-color-pending-background-primary: #A855F7;
-  --color-functional-color-pending-background-secondary: #FAF5FF;
-  --color-functional-color-pending-background-tertiary: #FFFFFF;
-  --color-functional-color-pending-border-primary: #A855F7;
-  --color-functional-color-pending-border-secondary: #E9D5FF;
-  --color-functional-color-pending-border-tertiary: #FAF5FF;
-  --color-functional-color-pending-content-primary: #A855F7;
-  --color-functional-color-pending-content-secondary: #9333EA;
-  --color-functional-color-pending-content-tertiary: #7E22CE;
-  --color-functional-color-pending-button-primary: #A855F7;
-  --color-functional-color-pending-button-secondary: #FAF5FF;
-  --color-static-content-dark: #36383B;
-  --color-static-content-light: #FFFFFF;
-  --color-static-content-secondary: #6D7076;
-  --color-static-content-teritary: #A3A7B0;
-  --color-static-content-brand-1: #31BBAC;
-  --color-static-content-color-2: #1F7B71;
-  --color-static-background-primary: #FFFFFF;
-  --color-static-background-secondary: #F0F2F7;
-  --color-static-background-tertiary: #F7F9FB;
-  --color-static-background-blue: #EFF6FF;
-  --color-static-background-green: #F0FDF4;
-  --color-static-background-red: #FEF2F2;
-  --color-static-background-orange: #FFF7ED;
-  --color-static-background-purple: #FAF5FF;
-  --color-static-background-yellow: #FEFCE8;
-  --color-static-border-primary: #E8ECF3;
-  --color-static-border-secondary: #D9DFEB;
-  --color-static-border-tertiary: #F7F9FB;
+  --color-interaction-action-background-primary-selected: #36383b;
+  --color-interaction-action-background-primary-disable: #f7f9fb;
+  --color-interaction-action-background-secondary-base: #f0f2f7;
+  --color-interaction-action-background-secondary-hover: #e1e5ef;
+  --color-interaction-action-background-secondary-active: #31bbac;
+  --color-interaction-action-background-secondary-selected: #31bbac;
+  --color-interaction-action-background-secondary-disable: #f0f2f7;
+  --color-functional-color-informative-background-primary: #3b82f6;
+  --color-functional-color-informative-background-secondary: #eff6ff;
+  --color-functional-color-informative-background-tertiary: #ffffff;
+  --color-functional-color-informative-border-primary: #3b82f6;
+  --color-functional-color-informative-border-secondary: #bfdbfe;
+  --color-functional-color-informative-border-tertiary: #eff6ff;
+  --color-functional-color-informative-content-primary: #3b82f6;
+  --color-functional-color-informative-content-secondary: #2563eb;
+  --color-functional-color-informative-content-tertiary: #1d4ed8;
+  --color-functional-color-informative-button-primary: #3b82f6;
+  --color-functional-color-informative-button-secondary: #eff6ff;
+  --color-functional-color-success-background-primary: #22c55e;
+  --color-functional-color-success-background-secondary: #f0fdf4;
+  --color-functional-color-success-background-tertiary: #ffffff;
+  --color-functional-color-success-border-primary: #22c55e;
+  --color-functional-color-success-border-secondary: #bbf7d0;
+  --color-functional-color-success-border-tertiary: #f0fdf4;
+  --color-functional-color-success-content-primary: #22c55e;
+  --color-functional-color-success-content-secondary: #16a34a;
+  --color-functional-color-success-content-tertiary: #15803d;
+  --color-functional-color-success-button-primary: #22c55e;
+  --color-functional-color-success-button-secondary: #f0fdf4;
+  --color-functional-color-partial-success-background-primary: #eab308;
+  --color-functional-color-partial-success-background-secondary: #fefce8;
+  --color-functional-color-partial-success-background-tertiary: #ffffff;
+  --color-functional-color-partial-success-border-primary: #eab308;
+  --color-functional-color-partial-success-border-secondary: #fef08a;
+  --color-functional-color-partial-success-border-tertiary: #fefce8;
+  --color-functional-color-partial-success-content-primary: #eab308;
+  --color-functional-color-partial-success-content-secondary: #ca8a04;
+  --color-functional-color-partial-success-content-tertiary: #a16207;
+  --color-functional-color-partial-success-button-primary: #eab308;
+  --color-functional-color-partial-success-button-secondary: #fefce8;
+  --color-functional-color-warning-background-primary: #f97316;
+  --color-functional-color-warning-background-secondary: #fff7ed;
+  --color-functional-color-warning-background-tertiary: #ffffff;
+  --color-functional-color-warning-border-primary: #f97316;
+  --color-functional-color-warning-border-secondary: #fed7aa;
+  --color-functional-color-warning-border-tertiary: #fff7ed;
+  --color-functional-color-warning-content-primary: #f97316;
+  --color-functional-color-warning-content-secondary: #ea580c;
+  --color-functional-color-warning-content-tertiary: #c2410c;
+  --color-functional-color-warning-button-primary: #f97316;
+  --color-functional-color-warning-button-secondary: #fff7ed;
+  --color-functional-color-error-background-primary: #ef4444;
+  --color-functional-color-error-background-secondary: #fef2f2;
+  --color-functional-color-error-background-tertiary: #ffffff;
+  --color-functional-color-error-border-primary: #ef4444;
+  --color-functional-color-error-border-secondary: #fecaca;
+  --color-functional-color-error-border-tertiary: #fef2f2;
+  --color-functional-color-error-content-primary: #ef4444;
+  --color-functional-color-error-content-secondary: #dc2626;
+  --color-functional-color-error-content-tertiary: #b91c1c;
+  --color-functional-color-error-button-primary: #ef4444;
+  --color-functional-color-error-button-secondary: #fef2f2;
+  --color-functional-color-pending-background-primary: #a855f7;
+  --color-functional-color-pending-background-secondary: #faf5ff;
+  --color-functional-color-pending-background-tertiary: #ffffff;
+  --color-functional-color-pending-border-primary: #a855f7;
+  --color-functional-color-pending-border-secondary: #e9d5ff;
+  --color-functional-color-pending-border-tertiary: #faf5ff;
+  --color-functional-color-pending-content-primary: #a855f7;
+  --color-functional-color-pending-content-secondary: #9333ea;
+  --color-functional-color-pending-content-tertiary: #7e22ce;
+  --color-functional-color-pending-button-primary: #a855f7;
+  --color-functional-color-pending-button-secondary: #faf5ff;
+  --color-static-content-dark: #36383b;
+  --color-static-content-light: #ffffff;
+  --color-static-content-secondary: #6d7076;
+  --color-static-content-teritary: #a3a7b0;
+  --color-static-content-brand-1: #31bbac;
+  --color-static-content-color-2: #1f7b71;
+  --color-static-background-primary: #ffffff;
+  --color-static-background-secondary: #f0f2f7;
+  --color-static-background-tertiary: #f7f9fb;
+  --color-static-background-blue: #eff6ff;
+  --color-static-background-green: #f0fdf4;
+  --color-static-background-red: #fef2f2;
+  --color-static-background-orange: #fff7ed;
+  --color-static-background-purple: #faf5ff;
+  --color-static-background-yellow: #fefce8;
+  --color-static-border-primary: #e8ecf3;
+  --color-static-border-secondary: #d9dfeb;
+  --color-static-border-tertiary: #f7f9fb;
 }
 
 .dark {
-  --color-interaction-action-content-primary-base: #6D7076;
-  --color-interaction-action-content-primary-hover: #36383B;
+  --color-interaction-action-content-primary-base: #6d7076;
+  --color-interaction-action-content-primary-hover: #36383b;
   --color-interaction-action-content-primary-active: #000000;
-  --color-interaction-action-content-primary-selected: #36383B;
-  --color-interaction-action-content-primary-disable: #E8ECF3;
-  --color-interaction-action-content-secondary-base: #FCFCFE;
-  --color-interaction-action-content-secondary-hover: #F7F9FB;
-  --color-interaction-action-content-secondary-active: #F0F2F7;
-  --color-interaction-action-content-secondary-selected: #F7F9FB;
-  --color-interaction-action-content-secondary-disable: #E1E5EF;
-  --color-interaction-action-content-teritary-base: #FFFFFF;
-  --color-interaction-action-content-teritary-hover: #FFFFFF;
-  --color-interaction-action-content-teritary-active: #FFFFFF;
-  --color-interaction-action-content-teritary-disable: #FFFFFF;
-  --color-interaction-action-border-primary-base: #FCFCFE;
-  --color-interaction-action-border-primary-hover: #F7F9FB;
-  --color-interaction-action-border-primary-active: #F0F2F7;
-  --color-interaction-action-border-primary-select: #F7F9FB;
-  --color-interaction-action-border-primary-disable: #E1E5EF;
-  --color-interaction-action-border-secondary-hover: #F0F2F7;
-  --color-interaction-action-border-secondary-active: #F7F9FB;
-  --color-interaction-action-border-secondary-select: #FCFCFE;
-  --color-interaction-action-border-secondary-disable: #6D7076;
-  --color-interaction-action-background-primary-base: #E8ECF3;
-  --color-interaction-action-background-primary-hover: #F0F2F7;
-  --color-interaction-action-background-primary-active: #F7F9FB;
-  --color-interaction-action-background-primary-selected: #F0F2F7;
-  --color-interaction-action-background-primary-disable: #E1E5EF;
-  --color-interaction-action-background-secondary-base: #A3A7B0;
-  --color-interaction-action-background-secondary-hover: #36383B;
+  --color-interaction-action-content-primary-selected: #36383b;
+  --color-interaction-action-content-primary-disable: #e8ecf3;
+  --color-interaction-action-content-secondary-base: #fcfcfe;
+  --color-interaction-action-content-secondary-hover: #f7f9fb;
+  --color-interaction-action-content-secondary-active: #f0f2f7;
+  --color-interaction-action-content-secondary-selected: #f7f9fb;
+  --color-interaction-action-content-secondary-disable: #e1e5ef;
+  --color-interaction-action-content-teritary-base: #ffffff;
+  --color-interaction-action-content-teritary-hover: #ffffff;
+  --color-interaction-action-content-teritary-active: #ffffff;
+  --color-interaction-action-content-teritary-disable: #ffffff;
+  --color-interaction-action-border-primary-base: #fcfcfe;
+  --color-interaction-action-border-primary-hover: #f7f9fb;
+  --color-interaction-action-border-primary-active: #f0f2f7;
+  --color-interaction-action-border-primary-select: #f7f9fb;
+  --color-interaction-action-border-primary-disable: #e1e5ef;
+  --color-interaction-action-border-secondary-hover: #f0f2f7;
+  --color-interaction-action-border-secondary-active: #f7f9fb;
+  --color-interaction-action-border-secondary-select: #fcfcfe;
+  --color-interaction-action-border-secondary-disable: #6d7076;
+  --color-interaction-action-background-primary-base: #e8ecf3;
+  --color-interaction-action-background-primary-hover: #f0f2f7;
+  --color-interaction-action-background-primary-active: #f7f9fb;
+  --color-interaction-action-background-primary-selected: #f0f2f7;
+  --color-interaction-action-background-primary-disable: #e1e5ef;
+  --color-interaction-action-background-secondary-base: #a3a7b0;
+  --color-interaction-action-background-secondary-hover: #36383b;
   --color-interaction-action-background-secondary-active: #000000;
-  --color-interaction-action-background-secondary-selected: #36383B;
-  --color-interaction-action-background-secondary-disable: #F7F9FB;
-  --color-functional-color-informative-background-primary: #60A5FA;
-  --color-functional-color-informative-background-secondary: #1E40AF;
-  --color-functional-color-informative-background-tertiary: #1E3A8A;
-  --color-functional-color-informative-border-primary: #93C5FD;
-  --color-functional-color-informative-border-secondary: #2563EB;
-  --color-functional-color-informative-border-tertiary: #1E40AF;
-  --color-functional-color-informative-content-primary: #93C5FD;
-  --color-functional-color-informative-content-secondary: #BFDBFE;
-  --color-functional-color-informative-content-tertiary: #60A5FA;
-  --color-functional-color-informative-button-primary: #DBEAFE;
-  --color-functional-color-informative-button-secondary: #2563EB;
-  --color-functional-color-success-background-primary: #4ADE80;
+  --color-interaction-action-background-secondary-selected: #36383b;
+  --color-interaction-action-background-secondary-disable: #f7f9fb;
+  --color-functional-color-informative-background-primary: #60a5fa;
+  --color-functional-color-informative-background-secondary: #1e40af;
+  --color-functional-color-informative-background-tertiary: #1e3a8a;
+  --color-functional-color-informative-border-primary: #93c5fd;
+  --color-functional-color-informative-border-secondary: #2563eb;
+  --color-functional-color-informative-border-tertiary: #1e40af;
+  --color-functional-color-informative-content-primary: #93c5fd;
+  --color-functional-color-informative-content-secondary: #bfdbfe;
+  --color-functional-color-informative-content-tertiary: #60a5fa;
+  --color-functional-color-informative-button-primary: #dbeafe;
+  --color-functional-color-informative-button-secondary: #2563eb;
+  --color-functional-color-success-background-primary: #4ade80;
   --color-functional-color-success-background-secondary: #166534;
-  --color-functional-color-success-background-tertiary: #14532D;
-  --color-functional-color-success-border-primary: #86EFAC;
-  --color-functional-color-success-border-secondary: #16A34A;
+  --color-functional-color-success-background-tertiary: #14532d;
+  --color-functional-color-success-border-primary: #86efac;
+  --color-functional-color-success-border-secondary: #16a34a;
   --color-functional-color-success-border-tertiary: #166534;
-  --color-functional-color-success-content-primary: #86EFAC;
-  --color-functional-color-success-content-secondary: #BBF7D0;
-  --color-functional-color-success-content-tertiary: #4ADE80;
-  --color-functional-color-success-button-primary: #DCFCE7;
-  --color-functional-color-success-button-secondary: #16A34A;
-  --color-functional-color-partial-success-background-primary: #FACC15;
-  --color-functional-color-partial-success-background-secondary: #854D0E;
-  --color-functional-color-partial-success-background-tertiary: #713F12;
-  --color-functional-color-partial-success-border-primary: #FDE047;
-  --color-functional-color-partial-success-border-secondary: #CA8A04;
-  --color-functional-color-partial-success-border-tertiary: #854D0E;
-  --color-functional-color-partial-success-content-primary: #FDE047;
-  --color-functional-color-partial-success-content-secondary: #FEF08A;
-  --color-functional-color-partial-success-content-tertiary: #FACC15;
-  --color-functional-color-partial-success-button-primary: #FEF9C3;
-  --color-functional-color-partial-success-button-secondary: #CA8A04;
-  --color-functional-color-warning-background-primary: #FB923C;
-  --color-functional-color-warning-background-secondary: #9A3412;
-  --color-functional-color-warning-background-tertiary: #7C2D12;
-  --color-functional-color-warning-border-primary: #FDBA74;
-  --color-functional-color-warning-border-secondary: #EA580C;
-  --color-functional-color-warning-border-tertiary: #9A3412;
-  --color-functional-color-warning-content-primary: #FDBA74;
-  --color-functional-color-warning-content-secondary: #FED7AA;
-  --color-functional-color-warning-content-tertiary: #FB923C;
-  --color-functional-color-warning-button-primary: #FFEDD5;
-  --color-functional-color-warning-button-secondary: #EA580C;
-  --color-functional-color-error-background-primary: #F87171;
-  --color-functional-color-error-background-secondary: #991B1B;
-  --color-functional-color-error-background-tertiary: #7F1D1D;
-  --color-functional-color-error-border-primary: #FCA5A5;
-  --color-functional-color-error-border-secondary: #DC2626;
-  --color-functional-color-error-border-tertiary: #991B1B;
-  --color-functional-color-error-content-primary: #FCA5A5;
-  --color-functional-color-error-content-secondary: #FECACA;
-  --color-functional-color-error-content-tertiary: #F87171;
-  --color-functional-color-error-button-primary: #FEE2E2;
-  --color-functional-color-error-button-secondary: #DC2626;
-  --color-functional-color-pending-background-primary: #C084FC;
-  --color-functional-color-pending-background-secondary: #6B21A8;
-  --color-functional-color-pending-background-tertiary: #581C87;
-  --color-functional-color-pending-border-primary: #D8B4FE;
-  --color-functional-color-pending-border-secondary: #9333EA;
-  --color-functional-color-pending-border-tertiary: #6B21A8;
-  --color-functional-color-pending-content-primary: #D8B4FE;
-  --color-functional-color-pending-content-secondary: #E9D5FF;
-  --color-functional-color-pending-content-tertiary: #C084FC;
-  --color-functional-color-pending-button-primary: #F3E8FF;
-  --color-functional-color-pending-button-secondary: #9333EA;
-  --color-static-content-dark: #FFFFFF;
-  --color-static-content-light: #36383B;
-  --color-static-content-teritary: #6D7076;
-  --color-static-background-primary: #36383B;
-  --color-static-background-secondary: #36383B;
-  --color-static-background-tertiary: #6D7076;
-  --color-static-background-blue: #1E40AF;
+  --color-functional-color-success-content-primary: #86efac;
+  --color-functional-color-success-content-secondary: #bbf7d0;
+  --color-functional-color-success-content-tertiary: #4ade80;
+  --color-functional-color-success-button-primary: #dcfce7;
+  --color-functional-color-success-button-secondary: #16a34a;
+  --color-functional-color-partial-success-background-primary: #facc15;
+  --color-functional-color-partial-success-background-secondary: #854d0e;
+  --color-functional-color-partial-success-background-tertiary: #713f12;
+  --color-functional-color-partial-success-border-primary: #fde047;
+  --color-functional-color-partial-success-border-secondary: #ca8a04;
+  --color-functional-color-partial-success-border-tertiary: #854d0e;
+  --color-functional-color-partial-success-content-primary: #fde047;
+  --color-functional-color-partial-success-content-secondary: #fef08a;
+  --color-functional-color-partial-success-content-tertiary: #facc15;
+  --color-functional-color-partial-success-button-primary: #fef9c3;
+  --color-functional-color-partial-success-button-secondary: #ca8a04;
+  --color-functional-color-warning-background-primary: #fb923c;
+  --color-functional-color-warning-background-secondary: #9a3412;
+  --color-functional-color-warning-background-tertiary: #7c2d12;
+  --color-functional-color-warning-border-primary: #fdba74;
+  --color-functional-color-warning-border-secondary: #ea580c;
+  --color-functional-color-warning-border-tertiary: #9a3412;
+  --color-functional-color-warning-content-primary: #fdba74;
+  --color-functional-color-warning-content-secondary: #fed7aa;
+  --color-functional-color-warning-content-tertiary: #fb923c;
+  --color-functional-color-warning-button-primary: #ffedd5;
+  --color-functional-color-warning-button-secondary: #ea580c;
+  --color-functional-color-error-background-primary: #f87171;
+  --color-functional-color-error-background-secondary: #991b1b;
+  --color-functional-color-error-background-tertiary: #7f1d1d;
+  --color-functional-color-error-border-primary: #fca5a5;
+  --color-functional-color-error-border-secondary: #dc2626;
+  --color-functional-color-error-border-tertiary: #991b1b;
+  --color-functional-color-error-content-primary: #fca5a5;
+  --color-functional-color-error-content-secondary: #fecaca;
+  --color-functional-color-error-content-tertiary: #f87171;
+  --color-functional-color-error-button-primary: #fee2e2;
+  --color-functional-color-error-button-secondary: #dc2626;
+  --color-functional-color-pending-background-primary: #c084fc;
+  --color-functional-color-pending-background-secondary: #6b21a8;
+  --color-functional-color-pending-background-tertiary: #581c87;
+  --color-functional-color-pending-border-primary: #d8b4fe;
+  --color-functional-color-pending-border-secondary: #9333ea;
+  --color-functional-color-pending-border-tertiary: #6b21a8;
+  --color-functional-color-pending-content-primary: #d8b4fe;
+  --color-functional-color-pending-content-secondary: #e9d5ff;
+  --color-functional-color-pending-content-tertiary: #c084fc;
+  --color-functional-color-pending-button-primary: #f3e8ff;
+  --color-functional-color-pending-button-secondary: #9333ea;
+  --color-static-content-dark: #ffffff;
+  --color-static-content-light: #36383b;
+  --color-static-content-teritary: #6d7076;
+  --color-static-background-primary: #36383b;
+  --color-static-background-secondary: #36383b;
+  --color-static-background-tertiary: #6d7076;
+  --color-static-background-blue: #1e40af;
   --color-static-background-green: #166534;
-  --color-static-background-red: #991B1B;
-  --color-static-background-orange: #9A3412;
-  --color-static-background-purple: #6B21A8;
-  --color-static-background-yellow: #854D0E;
-  --color-static-border-primary: #D9DFEB;
-  --color-static-border-secondary: #A3A7B0;
-  --color-static-border-tertiary: #6D7076;
+  --color-static-background-red: #991b1b;
+  --color-static-background-orange: #9a3412;
+  --color-static-background-purple: #6b21a8;
+  --color-static-background-yellow: #854d0e;
+  --color-static-border-primary: #d9dfeb;
+  --color-static-border-secondary: #a3a7b0;
+  --color-static-border-tertiary: #6d7076;
 }
