@@ -1,5 +1,6 @@
 import React from 'react'
 import HeroSectionMobile from './hero-section/HeroSectionMobile'
+import { BlogHighlight } from './blog-highlight/BlogHighlight'
 import HeroSectionDesktop from './hero-section/HeroSectionDesktop'
 import { StageOfLife } from './stage-of-life'
 import QuestionsContact from './questions-contact'
@@ -33,6 +34,10 @@ export default function HomePage() {
       {/* Rating Section */}
       <div className="w-full">
         <RatingsSection />
+      </div>
+
+      <div className="w-full">
+        <BlogHighlight />
       </div>
     </div>
   )
