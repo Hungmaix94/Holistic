@@ -622,6 +622,39 @@ export interface ApiContactContact extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiFeaturedNewsFeaturedNews extends Struct.SingleTypeSchema {
+  collectionName: 'featured_news';
+  info: {
+    description: 'Configure which articles are featured and their positions';
+    displayName: 'Featured News';
+    pluralName: 'featured-newses';
+    singularName: 'featured-news';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::featured-news.featured-news'
+    > &
+      Schema.Attribute.Private;
+    position1: Schema.Attribute.Relation<'oneToOne', 'api::article.article'>;
+    position2: Schema.Attribute.Relation<'oneToOne', 'api::article.article'>;
+    position3: Schema.Attribute.Relation<'oneToOne', 'api::article.article'>;
+    position4: Schema.Attribute.Relation<'oneToOne', 'api::article.article'>;
+    position5: Schema.Attribute.Relation<'oneToOne', 'api::article.article'>;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
   collectionName: 'globals';
   info: {
@@ -1170,6 +1203,7 @@ declare module '@strapi/strapi' {
       'api::author.author': ApiAuthorAuthor;
       'api::category.category': ApiCategoryCategory;
       'api::contact.contact': ApiContactContact;
+      'api::featured-news.featured-news': ApiFeaturedNewsFeaturedNews;
       'api::global.global': ApiGlobalGlobal;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
