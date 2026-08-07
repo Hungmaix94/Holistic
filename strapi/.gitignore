@@ -128,8 +128,8 @@ exports
 .strapi-updater.json
 .strapi-cloud.json
 
-# Build output is COMMITTED on purpose: the server runs out of RAM during
-# `strapi build` (OOM-killed, exit 137), so it pulls a prebuilt dist/ from git
-# and only runs `yarn start`. Do NOT re-add `dist` or `build` here — a bare
-# `build` pattern also matches dist/build, silently dropping the admin panel.
-dist/tsconfig.tsbuildinfo
+# Build output stays OUT of git. The server still cannot build (`strapi build`
+# is OOM-killed there, exit 137) — deploy.sh builds locally and rsyncs dist/
+# to the server over ssh instead of committing it.
+# Anchored with a leading slash so it only matches this folder's dist/.
+/dist/

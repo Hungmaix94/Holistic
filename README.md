@@ -74,16 +74,23 @@ Rules:
 - Branch from `main`, PR into `main`. Direct pushes to `main` happen only via `deploy.sh` build commits.
 - Conventional Commits: `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`.
 - Never commit `.env` files. They are gitignored on both apps and live only on the server.
-- **Build output IS committed on purpose** — `strapi/dist/` and `landingpage/.next/` are tracked (see the comments in each `.gitignore`). Do not "clean up" the repo by ignoring them; the server cannot build (see below). `deploy.sh` creates those commits for you — you don't stage build output by hand.
+- **Build output is not in git.** `strapi/dist/` and `landingpage/.next/` are gitignored, so commits and PRs stay source-only. The server still cannot build — `deploy.sh` rsyncs those folders over ssh at deploy time (see below). Do not force them back into the index with `git add -f`.
 - `--no-verify` only when lint-staged itself is broken, not to skip lint errors.
 
 ---
 
 ## 3. Deployment
 
-`./deploy.sh` does everything: **build locally → commit artifacts → push → server pulls → `yarn install` → supervisor restart.**
+`./deploy.sh` does everything: **build locally → push source → server pulls + `yarn install` → rsync build output over ssh → supervisor restart.**
 
-The server never compiles. `strapi build` gets OOM-killed there (exit 137, 1.9G box), so the admin bundle and the Next output are built on your machine, committed, and the server only runs `yarn start`.
+The server never compiles. `strapi build` gets OOM-killed there (exit 137, 1.9G box) and there is no RAM for `next build` either, so the admin bundle and the Next output are built on your machine. They are **not** committed — `deploy.sh` rsyncs them:
+
+| Local                 | → Server                                    | Notes                                                        |
+| --------------------- | ------------------------------------------- | ------------------------------------------------------------ |
+| `strapi/dist/`        | `/home/ubuntu/aus-holistic-vn/strapi/dist/`  | `--delete`; aborts if `dist/build` (admin panel) is missing   |
+| `landingpage/.next/`  | `/home/ubuntu/aus-holistic-vn/landingpage/.next/` | `--delete`, excludes `cache/`, `dev/`, `trace*`; aborts if `BUILD_ID` is missing |
+
+The sync runs **after** the server's `git reset --hard`, never before — the reset is what would clobber the artifacts. Excluded paths are also protected from `--delete`, so the server's runtime `.next/cache` (ISR + image cache) survives a deploy.
 
 ```bash
 ./deploy.sh              # strapi (default)
@@ -103,9 +110,10 @@ REMOTE_ONLY=1 ./deploy.sh            # skip local side, just pull + restart serv
 ### Before deploying
 
 1. `landingpage/.env.production` exists and points at the production API (frontend deploys only).
-2. `ssh glinteco-server` works — the alias in `~/.ssh/config` carries the user and key.
-3. Working tree is what you want shipped: `deploy.sh` runs `git add -A`, so **every** modified file goes into the deploy commit.
-4. On the server the script runs `git reset --hard origin/$BRANCH`. Tracked files there are discarded; untracked ones (`.env`, `strapi/public/uploads/`) are left alone — no `git clean`.
+2. `ssh glinteco-server` works — the alias in `~/.ssh/config` carries the user and key. `rsync` must exist on both ends (server has 3.2.7 at `/usr/bin/rsync`).
+3. Working tree is what you want shipped: `deploy.sh` runs `git add -A`. Build output is ignored, but every other modified file goes into the deploy commit.
+4. Do **not** pair `SKIP_BUILD=1` with a `.next` left over from `next dev` — that tree has no `BUILD_ID` and the script aborts rather than rsync a dev build over production.
+5. On the server the script runs `git reset --hard origin/$BRANCH`. Tracked files there are discarded; untracked ones (`.env`, `strapi/public/uploads/`, and the rsynced `dist/` + `.next/`) are left alone — no `git clean`.
 
 ### Verify / troubleshoot
 
@@ -121,5 +129,6 @@ Supervisor programs: `api-aus-holistic`, `frontend-aus-holistic` (bare names, no
 Known failure modes:
 - `exec: yarn: not found` / `Exited too quickly` → PATH lost nvm. Supervisor and `deploy.sh` both use the absolute `/home/ubuntu/.nvm/versions/node/v22.22.0/bin`; a node upgrade on the server means updating that path in both places.
 - Exit 137 on the server → someone ran a build there. Build locally.
-- `strapi/dist/build missing` → local `yarn build` produced no admin panel; the script aborts before committing.
+- `strapi/dist/build missing` / `landingpage/.next/BUILD_ID missing` → the local build produced nothing usable; the script aborts before the `rsync --delete` can touch the server.
+- Frontend serving a stale page after a deploy → the artifact sync was skipped (`REMOTE_ONLY=1` does source pull + restart only, no rsync).
 - 413 on admin uploads → nginx `client_max_body_size` (already 50M in the api vhost).
