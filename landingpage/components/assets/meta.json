@@ -33,5 +33,10 @@
     "name": "EllipseShape",
     "group": "shape",
     "colorsCount": 1
+  },
+  {
+    "name": "Staricon",
+    "group": "icon",
+    "colorsCount": 1
   }
 ]
