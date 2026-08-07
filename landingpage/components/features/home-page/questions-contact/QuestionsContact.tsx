@@ -46,9 +46,9 @@ export default function QuestionsContact() {
   const activeDotIndex = activeIndex % ORIGINAL_LENGTH
 
   return (
-    <section className="py-base-vertical px-base-pading md:px-base-s lg:px-base-7xl xl:px-base-pading bg-static-background-secondary w-full overflow-hidden">
-      <div className="gap-base-7xl @container container mx-auto flex w-full flex-col overflow-hidden">
-        <div className="flex flex-col items-center text-center">
+    <section className="py-base-vertical bg-static-background-secondary w-full overflow-hidden">
+      <div className="gap-base-7xl @container flex w-full flex-col overflow-hidden">
+        <div className="flex flex-col items-center text-center container mx-auto px-base-pading md:px-base-s lg:px-base-7xl xl:px-base-pading">
           <h2 className="text-heading-h3">
             <span className="text-static-content-dark">Questions to</span>{' '}
             <span className="text-static-content-brand-1">Contact</span>
@@ -62,7 +62,7 @@ export default function QuestionsContact() {
 
         <div className="gap-base-4xl flex w-full flex-col">
           {/* Slider Viewport (Embla) */}
-          <div className="overflow-hidden" ref={emblaRef}>
+          <div className="overflow-hidden px-base-pading" ref={emblaRef}>
             {/* Slider Container */}
             <div className="flex">
               {SLIDES_DATA.map((item, index) => (
@@ -83,7 +83,7 @@ export default function QuestionsContact() {
           </div>
 
           {/* Dots Indicator */}
-          <div className="gap-base-2xs flex justify-center">
+          <div className="gap-base-2xs flex justify-center container mx-auto px-base-pading md:px-base-s lg:px-base-7xl xl:px-base-pading">
             {QUESTIONS_CONTACT_DATA.map((_, index) => (
               <button
                 key={index}
