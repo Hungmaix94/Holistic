@@ -1,7 +1,0 @@
-import { c6 as r } from './strapi-Fu9-kGmk.js';
-function t(i) {
-  return i == null;
-}
-var o = t;
-const l = r(o);
-export { l as i };
