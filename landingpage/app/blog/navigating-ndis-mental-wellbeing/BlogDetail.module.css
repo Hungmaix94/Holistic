@@ -1,5 +1,5 @@
 .page {
-  padding-bottom: 12.5rem;
+  padding: 0 0.9375rem 12.5rem;
   color: var(--color-static-content-dark);
 }
 
@@ -8,7 +8,7 @@
   flex-direction: column;
   align-items: center;
   gap: 3rem;
-  padding: 5rem max(0.9375rem, calc((100% - 73.125rem) / 2)) 0;
+  padding-top: 5rem;
 }
 
 .hero {
@@ -72,7 +72,7 @@
   margin: 0;
 }
 
-.article header {
+.articleHeader {
   display: flex;
   width: min(54.375rem, 100%);
   flex-direction: column;
@@ -182,7 +182,8 @@
 
 .founders {
   display: flex;
-  width: min(73.125rem, calc(100% - 1.875rem));
+  width: 100%;
+  max-width: 73.125rem;
   flex-direction: column;
   gap: 3rem;
   margin: 12.5rem auto 0;
@@ -274,7 +275,7 @@
 
   .content {
     gap: 1.5rem;
-    padding: 3rem 0.9375rem 0;
+    padding-top: 3rem;
   }
 
   .hero {
@@ -290,7 +291,7 @@
     padding-bottom: 3.75rem;
   }
 
-  .article header {
+  .articleHeader {
     min-height: 10.0625rem;
   }
 

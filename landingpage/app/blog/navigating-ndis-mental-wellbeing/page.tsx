@@ -44,13 +44,13 @@ export default function BlogDetailPage() {
           </span>
         </nav>
         <article className={styles.article}>
-          <header>
+          <div className={styles.articleHeader}>
             <time dateTime="2025-11-21">21 NOVEMBER 2025</time>
             <h1>
               Understanding NDIS Support: How the Right Coordinator Makes All
               the Difference
             </h1>
-          </header>
+          </div>
           <p>
             Navigating the National Disability Insurance Scheme (NDIS) can feel
             overwhelming, especially when you are trying to understand funding
@@ -66,7 +66,7 @@ export default function BlogDetailPage() {
             and unused funding.
           </p>
           <div className={styles.articleSections}>
-            {articles.map((article) => (
+            {articles.map(article => (
               <section key={article.title}>
                 <h2>{article.title}</h2>
                 <p>{article.body}</p>
@@ -105,7 +105,7 @@ export default function BlogDetailPage() {
           <div className={styles.category}>
             <h2>Category</h2>
             <div>
-              {['Holistic', 'Blog', 'Detail'].map((category) => (
+              {['Holistic', 'Blog', 'Detail'].map(category => (
                 <span key={category}>{category}</span>
               ))}
             </div>
@@ -116,13 +116,13 @@ export default function BlogDetailPage() {
         <h2 id="founders-title">Founders corner</h2>
         <div className={styles.foundersViewport}>
           <div className={styles.foundersTrack}>
-            {[0, 1, 2].map((copy) => (
+            {[0, 1, 2].map(copy => (
               <div
                 aria-hidden={copy === 1 ? undefined : true}
                 className={styles.foundersSet}
                 key={copy}
               >
-                {founders.map((founder) => (
+                {founders.map(founder => (
                   <article key={founder.id}>
                     <Image
                       alt=""
