@@ -138,13 +138,16 @@ export function SiteFooter() {
     setStatusType('')
     setStatus('Sending your message...')
     try {
-      const response = await fetch(new URL('api/contacts', apiUrl).toString(), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          data: { name, phoneNumber: phone, email, message },
-        }),
-      })
+      const response = await fetch(
+        new URL('/api/contacts', apiUrl).toString(),
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            data: { name, phoneNumber: phone, email, message },
+          }),
+        }
+      )
       if (!response.ok)
         throw new Error(`Contact request failed: ${response.status}`)
 
