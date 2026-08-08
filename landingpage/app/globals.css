@@ -264,7 +264,6 @@
   flex-direction: column;
   align-items: center;
   gap: var(--base-7xl);
-  padding-bottom: var(--base-vertical);
   overflow: hidden;
   color: var(--color-static-content-dark);
 }
@@ -484,6 +483,12 @@
     margin-inline: 0;
     border-radius: var(--radius-xs) var(--radius-l) var(--radius-xs)
       var(--radius-xs);
+  }
+}
+
+@media (min-width: 48rem) {
+  .why-us {
+    margin-bottom: 200px;
   }
 }
 
