@@ -264,6 +264,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--base-7xl);
+  padding-bottom: var(--base-vertical);
   overflow: hidden;
   color: var(--color-static-content-dark);
 }
