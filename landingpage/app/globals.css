@@ -704,6 +704,10 @@
 }
 .contact-fields {
   display: grid;
+  min-inline-size: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
   gap: 1.875rem;
 }
 .field {
@@ -759,18 +763,6 @@
   font-size: 1.125rem;
   font-weight: 500;
   line-height: 1.6875rem;
-}
-
-.contact-status {
-  margin: 1rem 0 0;
-  color: var(--color-static-content-brand-1);
-  font-family: var(--typeface-content-family-paragraph);
-  font-size: 0.875rem;
-  line-height: 1.3125rem;
-}
-
-.contact-status--error {
-  color: var(--color-global-colors-red-600);
 }
 
 .contact-details {
@@ -1047,14 +1039,5 @@
   }
   .footer-mark {
     width: 10.1875rem;
-  }
-}
-
-@media (min-width: 64.0625rem) {
-  .contact-fields [data-field='email'] {
-    order: 2;
-  }
-  .contact-fields [data-field='phone'] {
-    order: 3;
   }
 }

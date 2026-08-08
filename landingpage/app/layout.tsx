@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Inter } from 'next/font/google'
 import '@fontsource-variable/alan-sans'
 import { SiteFooter } from '@/components/home/site-footer'
 import { SiteHeader } from '@/components/home/site-header'
+import { Toaster } from '@/components/ui/sonner'
 import './globals.css'
 import { SeoApi } from '@/api/seo.api'
 
@@ -83,6 +84,7 @@ export default function RootLayout({
         <SiteHeader />
         {children}
         <SiteFooter />
+        <Toaster />
       </body>
     </html>
   )

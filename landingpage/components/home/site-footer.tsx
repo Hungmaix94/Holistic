@@ -14,6 +14,8 @@ import {
 } from '@/components/assets/holistic'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { fetchClient } from '@/api/client'
+import { toast } from 'sonner'
 
 type FieldName = 'name' | 'phone' | 'email' | 'message'
 type Errors = Partial<Record<FieldName, string>>
@@ -97,8 +99,6 @@ function Field({
 
 export function SiteFooter() {
   const [errors, setErrors] = useState<Errors>({})
-  const [status, setStatus] = useState('')
-  const [statusType, setStatusType] = useState<'error' | 'success' | ''>('')
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -122,42 +122,29 @@ export function SiteFooter() {
     if (!message) next.message = 'Enter a message.'
     setErrors(next)
     if (Object.keys(next).length) {
-      setStatusType('error')
-      setStatus(`Please correct ${Object.keys(next).length} field errors.`)
-      return
-    }
-
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL
-    if (!apiUrl) {
-      setStatusType('error')
-      setStatus('Unable to send your message. Please try again later.')
+      document.getElementById(Object.keys(next)[0])?.focus()
       return
     }
 
     setIsSubmitting(true)
-    setStatusType('')
-    setStatus('Sending your message...')
+    const toastId = toast.loading('Sending your message...')
     try {
-      const response = await fetch(
-        new URL('/api/contacts', apiUrl).toString(),
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            data: { name, phoneNumber: phone, email, message },
-          }),
-        }
-      )
-      if (!response.ok)
-        throw new Error(`Contact request failed: ${response.status}`)
+      await fetchClient('/api/contacts', {
+        method: 'POST',
+        body: JSON.stringify({
+          data: { name, phoneNumber: phone, email, message },
+        }),
+      })
 
       formElement.reset()
       setErrors({})
-      setStatusType('success')
-      setStatus('Thanks for contacting us. We will be in touch soon.')
+      toast.success('Thanks for contacting us. We will be in touch soon.', {
+        id: toastId,
+      })
     } catch {
-      setStatusType('error')
-      setStatus('Unable to send your message. Please try again later.')
+      toast.error('Unable to send your message. Please try again later.', {
+        id: toastId,
+      })
     } finally {
       setIsSubmitting(false)
     }
@@ -174,8 +161,13 @@ export function SiteFooter() {
             <span>Contact</span> now
           </h2>
           <div className="contact-content">
-            <form className="contact-form" noValidate onSubmit={submit}>
-              <div className="contact-fields">
+            <form
+              className="contact-form"
+              noValidate
+              onSubmit={submit}
+              aria-busy={isSubmitting}
+            >
+              <fieldset className="contact-fields" disabled={isSubmitting}>
                 <Field id="name" label="Name" required error={errors.name} />
                 <Field
                   id="phone"
@@ -204,16 +196,7 @@ export function SiteFooter() {
                 >
                   <span>{isSubmitting ? 'Sending...' : 'Send to us'}</span>
                 </Button>
-              </div>
-              {status && (
-                <p
-                  className={`contact-status contact-status--${statusType}`}
-                  role={statusType === 'error' ? 'alert' : 'status'}
-                  aria-live="polite"
-                >
-                  {status}
-                </p>
-              )}
+              </fieldset>
             </form>
             <address className="contact-details">
               <div>
