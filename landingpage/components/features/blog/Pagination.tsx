@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useCallback } from 'react';
+import React, { useState } from 'react';
 import ChevronLeftIcon from '@/components/assets/icon/ChevronLeftIcon';
 import ChevronRightIcon from '@/components/assets/icon/ChevronRightIcon';
 

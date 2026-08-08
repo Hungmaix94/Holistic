@@ -181,7 +181,7 @@ export function TypographySection() {
             )
           })}
 
-          {filteredDevices.every(d => {
+          {filteredDevices.every(() => {
             const hasItems = typographyStructure.categories.some(cat =>
               cat.items.some(
                 item =>

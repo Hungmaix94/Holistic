@@ -381,6 +381,7 @@ export function WhyUs() {
                   aria-hidden={copy === 2 ? undefined : true}
                 >
                   <div className="why-us-card-image">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       className={card.imageClass}
                       src={card.image}
@@ -392,6 +393,7 @@ export function WhyUs() {
                   <div className="why-us-card-content">
                     <h2>{card.title}</h2>
                     <div className="why-us-card-copy">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src="/holistic/why-us/line.svg" alt="" />
                       <p>{card.description}</p>
                     </div>
@@ -413,6 +415,7 @@ export function WhyUs() {
               aria-current={index === activeDot ? 'true' : undefined}
               onClick={() => goTo(index)}
             >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={
                   index === activeDot

@@ -18,6 +18,27 @@ export interface FetchBlogsParams {
   populate?: string;
 }
 
+interface StrapiArticle {
+  id: number;
+  title?: string;
+  description?: string;
+  publishedAt?: string;
+  slug?: string;
+  cover?: {
+    url?: string;
+  };
+}
+
+interface StrapiResponse {
+  data?: StrapiArticle[];
+  meta?: {
+    pagination?: {
+      pageCount?: number;
+      total?: number;
+    };
+  };
+}
+
 export const BlogApi = {
   /**
    * Lấy danh sách Blog (Articles) từ Strapi
@@ -31,7 +52,7 @@ export const BlogApi = {
     } = params;
 
     // fetchClient sẽ tự động gắn BASE_URL và Headers (bao gồm API Key)
-    const data: any = await fetchClient('/api/articles', {
+    const data = await fetchClient<StrapiResponse>('/api/articles', {
       params: {
         'populate': populate,
         'pagination[page]': page.toString(),
@@ -43,7 +64,7 @@ export const BlogApi = {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.holisticvn.com.au';
     const baseUrl = apiUrl.endsWith('/') ? apiUrl.slice(0, -1) : apiUrl;
 
-    const mappedBlogs: BlogData[] = data.data?.map((article: any) => {
+    const mappedBlogs: BlogData[] = data.data?.map((article) => {
       const coverUrl = article.cover?.url;
       const fullImageUrl = coverUrl 
         ? (coverUrl.startsWith('http') ? coverUrl : `${baseUrl}${coverUrl}`)
