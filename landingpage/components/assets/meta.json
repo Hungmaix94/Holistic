@@ -5,6 +5,21 @@
     "colorsCount": 2
   },
   {
+    "name": "BlogListShape",
+    "group": "shape",
+    "colorsCount": 1
+  },
+  {
+    "name": "ChevronLeftIcon",
+    "group": "icon",
+    "colorsCount": 2
+  },
+  {
+    "name": "ChevronRightIcon",
+    "group": "icon",
+    "colorsCount": 2
+  },
+  {
     "name": "DesktopImageContainerBackground",
     "group": "background",
     "colorsCount": 4

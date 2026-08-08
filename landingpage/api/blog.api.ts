@@ -1,0 +1,77 @@
+import { fetchClient } from './client';
+
+const ITEMS_PER_PAGE = 9;
+
+export interface BlogData {
+  id: number;
+  thumbnail: string;
+  title: string;
+  contentPreview: string;
+  publishDate: string;
+  slug: string;
+}
+
+export interface FetchBlogsParams {
+  page?: number;
+  pageSize?: number;
+  sort?: string;
+  populate?: string;
+}
+
+export const BlogApi = {
+  /**
+   * Lấy danh sách Blog (Articles) từ Strapi
+   */
+  getBlogs: async (params: FetchBlogsParams = {}) => {
+    const {
+      page = 1,
+      pageSize = ITEMS_PER_PAGE,
+      sort = 'publishedAt:desc',
+      populate = 'cover'
+    } = params;
+
+    // fetchClient sẽ tự động gắn BASE_URL và Headers (bao gồm API Key)
+    const data: any = await fetchClient('/api/articles', {
+      params: {
+        'populate': populate,
+        'pagination[page]': page.toString(),
+        'pagination[pageSize]': pageSize.toString(),
+        'sort': sort
+      }
+    });
+
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.holisticvn.com.au';
+    const baseUrl = apiUrl.endsWith('/') ? apiUrl.slice(0, -1) : apiUrl;
+
+    const mappedBlogs: BlogData[] = data.data?.map((article: any) => {
+      const coverUrl = article.cover?.url;
+      const fullImageUrl = coverUrl 
+        ? (coverUrl.startsWith('http') ? coverUrl : `${baseUrl}${coverUrl}`)
+        : '/images/blog_thumb_placeholder.jpg'; // Placeholder nếu không có ảnh
+
+      return {
+        id: article.id,
+        title: article.title || '',
+        thumbnail: fullImageUrl,
+        contentPreview: article.description || '',
+        publishDate: article.publishedAt 
+          ? new Date(article.publishedAt).toLocaleDateString('en-GB', { 
+              day: '2-digit', 
+              month: 'long', 
+              year: 'numeric' 
+            }).toUpperCase() 
+          : '',
+        slug: article.slug || '',
+      };
+    }) || [];
+
+    let totalPages = 1;
+    if (data.meta?.pagination?.pageCount) {
+      totalPages = data.meta.pagination.pageCount;
+    } else if (data.meta?.pagination?.total) {
+      totalPages = Math.ceil(data.meta.pagination.total / pageSize);
+    }
+
+    return { blogs: mappedBlogs, totalPages };
+  }
+};

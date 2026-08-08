@@ -4,6 +4,7 @@ import '@fontsource-variable/alan-sans'
 import { SiteFooter } from '@/components/home/site-footer'
 import { SiteHeader } from '@/components/home/site-header'
 import './globals.css'
+import { SeoApi } from '@/api/seo.api'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -20,9 +21,39 @@ const inter = Inter({
   subsets: ['latin'],
 })
 
-export const metadata: Metadata = {
-  title: 'HolisticVN',
-  description: 'Holistic care and services',
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.holisticvn.com.au';
+    const baseUrl = apiUrl.endsWith('/') ? apiUrl.slice(0, -1) : apiUrl;
+    
+    // Sử dụng SeoApi tập trung
+    const data = await SeoApi.getGlobalSeo();
+    const globalData = data.data;
+
+    if (!globalData) return { title: 'HolisticVN' };
+
+    const siteName = globalData.siteName || 'HolisticVN';
+    const seo = globalData.defaultSeo || {};
+    
+    let faviconUrl = '/favicon.ico';
+    if (globalData.favicon?.url) {
+      faviconUrl = globalData.favicon.url.startsWith('http') ? globalData.favicon.url : `${baseUrl}${globalData.favicon.url}`;
+    }
+
+    return {
+      title: {
+        // CẤU HÌNH TEMPLATE TỰ ĐỘNG Ở ĐÂY:
+        // Mọi trang con (như trang Blog) nếu trả về title "Blog", Next.js sẽ tự ghép thành "Blog | HolisticVN"
+        template: `%s | ${siteName}`,
+        default: siteName, // Áp dụng cho trang chủ nếu trang chủ không truyền title
+      },
+      description: seo.metaDescription || globalData.siteDescription,
+      icons: { icon: faviconUrl },
+      // Bạn có thể setup openGraph mặc định ở đây luôn
+    };
+  } catch (error) {
+    return { title: 'HolisticVN' };
+  }
 }
 
 export default function RootLayout({
