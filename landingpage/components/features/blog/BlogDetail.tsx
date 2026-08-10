@@ -3,8 +3,17 @@ import Image from 'next/image'
 import Link from 'next/link'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import { FoundersCornerCarousel } from './FoundersCornerCarousel'
 import rehypeRaw from 'rehype-raw'
 import { BlogDetailData, BlogData } from '@/api/blog.api'
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb'
 
 interface BlogDetailProps {
   blog: BlogDetailData
@@ -14,11 +23,11 @@ interface BlogDetailProps {
 export function BlogDetail({ blog, recommendedBlogs }: BlogDetailProps) {
   return (
     <div className="bg-static-background-primary min-h-screen">
-      <article className="pt-base-7xl px-base-pading gap-base-4xl mb-base-vertical @container container mx-auto flex flex-col">
+      <article className="pt-base-7xl px-base-pading md:px-base-5xl lg:px-base-7xl xl:px-base-pading gap-base-4xl @container container mx-auto flex flex-col">
         {/* Blog Info Container */}
         <div className="gap-base-4xl flex flex-col">
           {/* Ảnh */}
-          <div className="relative aspect-[393/157] w-full overflow-hidden rounded-lg">
+          <div className="rounded-m relative aspect-[393/157] w-full overflow-hidden rounded-tr-xl">
             <Image
               src={blog.thumbnail}
               alt={blog.title}
@@ -28,8 +37,31 @@ export function BlogDetail({ blog, recommendedBlogs }: BlogDetailProps) {
             />
           </div>
 
+          {/* Breadcrumb (Desktop) */}
+          <div className="hidden md:block md:px-[53px] lg:px-[71px] xl:px-[89px]">
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink asChild>
+                    <Link href="/">Home</Link>
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbLink asChild>
+                    <Link href="/blogs">Blog list</Link>
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>{blog.title}</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          </div>
+
           {/* Container chứa nội dung */}
-          <div className="gap-base-2xl flex flex-col">
+          <div className="gap-base-2xl flex flex-col md:px-[53px] lg:px-[71px] xl:px-[89px]">
             {/* Date and Title */}
             <div className="gap-base-3xs flex flex-col">
               <time
@@ -135,7 +167,7 @@ export function BlogDetail({ blog, recommendedBlogs }: BlogDetailProps) {
           </div>
 
           {/* Container chứa author */}
-          <div className="gap-base-l flex flex-col">
+          <div className="gap-base-l flex flex-col md:px-[53px] lg:px-[71px] xl:px-[89px]">
             <h2 className="text-static-content-dark text-subheading-sh2 leading-[130%] font-bold">
               Written by
             </h2>
@@ -145,7 +177,7 @@ export function BlogDetail({ blog, recommendedBlogs }: BlogDetailProps) {
           </div>
 
           {/* Container chứa tag */}
-          <div className="gap-base-l flex flex-col">
+          <div className="gap-base-l flex flex-col md:px-[53px] lg:px-[71px] xl:px-[89px]">
             <h2 className="text-static-content-dark text-subheading-sh2 leading-[130%] font-bold">
               Category
             </h2>
@@ -161,36 +193,16 @@ export function BlogDetail({ blog, recommendedBlogs }: BlogDetailProps) {
             </div>
           </div>
         </div>
-
-        {/* Recommended Blogs Container (ẩn ở mobile) */}
-        {recommendedBlogs && recommendedBlogs.length > 0 && (
-          <div className="gap-base-4xl hidden flex-col md:flex">
-            <h2 className="text-static-content-dark text-heading-h4 font-bold">
-              Recommended Blogs
-            </h2>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              {recommendedBlogs.map((b, i) => (
-                <div
-                  key={i}
-                  className="border-static-border-primary rounded-lg border p-4"
-                >
-                  <div className="relative mb-4 aspect-video w-full overflow-hidden rounded">
-                    <Image
-                      src={b.thumbnail}
-                      alt={b.title}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                  <h3 className="text-subheading-sh2 text-static-content-dark font-bold">
-                    {b.title}
-                  </h3>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
       </article>
+      {/* Recommended Blogs Container (ẩn ở mobile) */}
+      {recommendedBlogs && recommendedBlogs.length > 0 && (
+        <article className="md:px-base-5xl lg:px-base-7xl xl:px-base-pading gap-base-4xl @container container mx-auto hidden flex-col md:my-[106px] md:flex lg:my-[142px] xl:my-[177px]">
+          <h2 className="text-static-content-dark text-heading-h4 font-bold">
+            Founders Corner
+          </h2>
+          <FoundersCornerCarousel blogs={recommendedBlogs} />
+        </article>
+      )}
     </div>
   )
 }

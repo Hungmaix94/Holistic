@@ -20,7 +20,7 @@ function BreadcrumbList({ className, ...props }: React.ComponentProps<'ol'>) {
     <ol
       data-slot="breadcrumb-list"
       className={cn(
-        'text-muted-foreground flex flex-wrap items-center gap-1.5 text-sm wrap-break-word',
+        'gap-base-xs flex flex-row flex-nowrap items-center overflow-hidden',
         className
       )}
       {...props}
@@ -32,7 +32,7 @@ function BreadcrumbItem({ className, ...props }: React.ComponentProps<'li'>) {
   return (
     <li
       data-slot="breadcrumb-item"
-      className={cn('inline-flex items-center gap-1', className)}
+      className={cn('inline-flex shrink-0 items-center gap-1', className)}
       {...props}
     />
   )
@@ -50,7 +50,10 @@ function BreadcrumbLink({
   return (
     <Comp
       data-slot="breadcrumb-link"
-      className={cn('hover:text-foreground transition-colors', className)}
+      className={cn(
+        'text-subheading-sh4 text-center leading-[130%] font-normal !text-[color:var(--color-interaction-action-content-teritary-base)] transition-colors hover:!text-[color:var(--color-interaction-action-content-teritary-hover)] active:!text-[color:var(--color-interaction-action-content-teritary-active)]',
+        className
+      )}
       {...props}
     />
   )
@@ -63,7 +66,10 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<'span'>) {
       role="link"
       aria-disabled="true"
       aria-current="page"
-      className={cn('text-foreground font-normal', className)}
+      className={cn(
+        'text-subheading-sh4 max-w-[150px] truncate text-center leading-[130%] font-normal !text-[color:var(--color-interaction-action-content-teritary-active)] md:max-w-[300px]',
+        className
+      )}
       {...props}
     />
   )
@@ -79,10 +85,13 @@ function BreadcrumbSeparator({
       data-slot="breadcrumb-separator"
       role="presentation"
       aria-hidden="true"
-      className={cn('[&>svg]:size-3.5', className)}
+      className={cn(
+        'text-subheading-sh2 shrink-0 text-center leading-[130%] font-medium !text-[color:var(--color-interaction-action-content-teritary-base)]',
+        className
+      )}
       {...props}
     >
-      {children ?? <ChevronRightIcon />}
+      {children ?? '//'}
     </li>
   )
 }
