@@ -24,7 +24,7 @@ export default function HomePage() {
       </div>
 
       {/* Why Us Section */}
-      <div className="w-full">
+      <div className="w-full mb-50">
         <WhyUs />
       </div>
 
