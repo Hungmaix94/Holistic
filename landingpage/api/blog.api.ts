@@ -19,6 +19,7 @@ export interface BlogDetailData extends BlogData {
     metaTitle?: string
     metaDescription?: string
     keywords?: string
+    canonicalURL?: string
   }
 }
 
@@ -53,6 +54,7 @@ interface StrapiArticle {
     metaTitle?: string
     metaDescription?: string
     keywords?: string
+    canonicalURL?: string
   }
 }
 
