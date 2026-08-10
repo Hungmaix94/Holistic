@@ -39,7 +39,7 @@ export function SiteHeader() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <header
-        className="site-header @container container mx-auto"
+        className="site-header @container"
         data-visual-section="header"
       >
         <div className="header-shell px-base-pading">
@@ -60,9 +60,9 @@ export function SiteHeader() {
               ))}
             </nav>
             <div className="header-actions">
-              <Button asChild className="talk-button" size="xs" variant="ghost">
-                <Link href="/#contact">Talk to Us</Link>
-              </Button>
+              <Link className="talk-button" href="tel:+61412985100">
+                Talk to Us
+              </Link>
               <SheetTrigger asChild>
                 <Button
                   className="menu-button"
