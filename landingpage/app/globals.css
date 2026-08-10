@@ -486,12 +486,6 @@
   }
 }
 
-@media (min-width: 48rem) {
-  .why-us {
-    margin-bottom: 200px;
-  }
-}
-
 .skip-link {
   position: absolute;
   top: 0.5rem;

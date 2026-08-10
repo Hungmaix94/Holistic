@@ -20,7 +20,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      <div className="mb-50 w-full">
+      <div className="mb-0 w-full md:mb-50">
         <WhyUs />
       </div>
 
