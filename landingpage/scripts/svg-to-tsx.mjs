@@ -37,7 +37,7 @@ async function getSvgFiles(dir) {
         files.push(fullPath);
       }
     }
-  } catch (e) {
+  } catch {
     // Ignore if dir does not exist
   }
   return files;
@@ -62,7 +62,7 @@ async function generateIndexFiles(dir) {
             exportsList.push(`export * from './${entry.name}';`);
             hasTsx = true;
           }
-        } catch (e) {
+        } catch {
           // No index.ts in subdirectory
         }
       } else if (entry.name.endsWith(".tsx") && entry.name !== "index.tsx" && entry.name !== "index.ts") {
@@ -91,7 +91,7 @@ async function main() {
         topLevelDirs.push(entry.name);
       }
     }
-  } catch (e) {
+  } catch {
     console.log(`No assets directory found at ${ASSETS_DIR}`);
     return;
   }
@@ -238,7 +238,7 @@ async function main() {
   try {
     const existingMeta = await fs.readFile(metaJsonPath, 'utf8');
     allMeta = JSON.parse(existingMeta);
-  } catch (e) {
+  } catch {
     // Doesn't exist yet
   }
 
@@ -282,12 +282,12 @@ async function main() {
     if (!indexContent.includes("export * from './meta'")) {
       await fs.writeFile(rootIndex, indexContent.trim() + "\nexport * from './meta';\n");
     }
-  } catch(e) {}
+  } catch {}
 
   console.log("Formatting generated files with Prettier...");
   try {
     execSync(`npx prettier --write "${OUTPUT_DIR}/**/*.{ts,tsx}"`, { stdio: "inherit" });
-  } catch (e) {
+  } catch {
     console.warn("Prettier formatting failed or not installed, skipping formatting.");
   }
 

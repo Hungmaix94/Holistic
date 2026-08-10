@@ -51,7 +51,7 @@ export async function generateMetadata(): Promise<Metadata> {
       icons: { icon: faviconUrl },
       // Bạn có thể setup openGraph mặc định ở đây luôn
     };
-  } catch (error) {
+  } catch {
     return { title: 'HolisticVN' };
   }
 }

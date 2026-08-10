@@ -8,7 +8,7 @@ export interface FetchOptions extends RequestInit {
 /**
  * Base fetch client để gọi API chung, tự động ghép BASE_URL và Header
  */
-export const fetchClient = async <T = any>(endpoint: string, options: FetchOptions = {}): Promise<T> => {
+export const fetchClient = async <T = unknown>(endpoint: string, options: FetchOptions = {}): Promise<T> => {
   const { params, headers, ...restOptions } = options;
   
   const baseUrl = BASE_URL.endsWith('/') ? BASE_URL.slice(0, -1) : BASE_URL;

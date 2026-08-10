@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import {
   useCallback,
   useLayoutEffect,
@@ -381,18 +382,20 @@ export function WhyUs() {
                   aria-hidden={copy === 2 ? undefined : true}
                 >
                   <div className="why-us-card-image">
-                    <img
+                    <Image
                       className={card.imageClass}
                       src={card.image}
                       alt=""
                       draggable={false}
+                      width={500}
+                      height={500}
                     />
                   </div>
                   <div className="why-us-card-overlay" />
                   <div className="why-us-card-content">
                     <h2>{card.title}</h2>
                     <div className="why-us-card-copy">
-                      <img src="/holistic/why-us/line.svg" alt="" />
+                      <Image src="/holistic/why-us/line.svg" alt="" width={288} height={1} />
                       <p>{card.description}</p>
                     </div>
                   </div>
@@ -413,13 +416,15 @@ export function WhyUs() {
               aria-current={index === activeDot ? 'true' : undefined}
               onClick={() => goTo(index)}
             >
-              <img
+              <Image
                 src={
                   index === activeDot
                     ? '/holistic/why-us/dot-selected.svg'
                     : '/holistic/why-us/dot-default.svg'
                 }
                 alt=""
+                width={10}
+                height={10}
               />
             </button>
           ))}
