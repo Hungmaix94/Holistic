@@ -27,6 +27,7 @@ export interface FetchBlogsParams {
   pageSize?: number
   sort?: string
   populate?: string
+  category?: string
 }
 
 interface StrapiArticle {
@@ -75,16 +76,23 @@ export const BlogApi = {
       pageSize = ITEMS_PER_PAGE,
       sort = 'publishedAt:desc',
       populate = 'cover',
+      category,
     } = params
+
+    const queryParams: Record<string, string> = {
+      populate: populate,
+      'pagination[page]': page.toString(),
+      'pagination[pageSize]': pageSize.toString(),
+      sort: sort,
+    }
+
+    if (category) {
+      queryParams['filters[category][name][$eq]'] = category
+    }
 
     // fetchClient sẽ tự động gắn BASE_URL và Headers (bao gồm API Key)
     const data = await fetchClient<StrapiResponse>('/api/articles', {
-      params: {
-        populate: populate,
-        'pagination[page]': page.toString(),
-        'pagination[pageSize]': pageSize.toString(),
-        sort: sort,
-      },
+      params: queryParams,
     })
 
     const apiUrl =
