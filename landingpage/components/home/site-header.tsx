@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 import { LogoHolistic } from '@/components/assets/holistic'
 import { Button } from '@/components/ui/button'
@@ -35,13 +35,11 @@ function MenuIcon({ open }: { open: boolean }) {
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
+  const isHashNavigation = useRef(false)
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <header
-        className="site-header @container"
-        data-visual-section="header"
-      >
+      <header className="site-header @container" data-visual-section="header">
         <div className="header-shell px-base-pading">
           <div className="header-inner max-w-page container mx-auto">
             <Link href="/" aria-label="Holistic home">
@@ -54,9 +52,9 @@ export function SiteHeader() {
             </Link>
             <nav className="desktop-nav" aria-label="Primary navigation">
               {links.map(({ sectionTitle, sectionId }) => (
-                <Link href={sectionId} key={sectionId}>
+                <a href={sectionId} key={sectionId}>
                   {sectionTitle}
-                </Link>
+                </a>
               ))}
             </nav>
             <div className="header-actions">
@@ -84,6 +82,12 @@ export function SiteHeader() {
         side="right"
         className="mobile-drawer"
         aria-label="Mobile navigation"
+        onCloseAutoFocus={event => {
+          if (!isHashNavigation.current) return
+
+          event.preventDefault()
+          isHashNavigation.current = false
+        }}
       >
         <SheetTitle className="sr-only">Mobile navigation</SheetTitle>
         <SheetDescription className="sr-only">
@@ -113,7 +117,14 @@ export function SiteHeader() {
         <nav className="mobile-nav" aria-label="Mobile navigation">
           {links.map(({ sectionTitle, sectionId }) => (
             <SheetClose asChild key={sectionId}>
-              <Link href={sectionId}>{sectionTitle}</Link>
+              <a
+                href={sectionId}
+                onClick={() => {
+                  isHashNavigation.current = true
+                }}
+              >
+                {sectionTitle}
+              </a>
             </SheetClose>
           ))}
         </nav>

@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import {
   type FormEvent,
   useState,
@@ -217,9 +216,9 @@ export function SiteFooter() {
               />
               <nav aria-label="Footer navigation">
                 {links.map(({ sectionTitle, sectionId }) => (
-                  <Link href={sectionId} key={sectionId}>
+                  <a href={sectionId} key={sectionId}>
                     {sectionTitle}
-                  </Link>
+                  </a>
                 ))}
               </nav>
             </div>
