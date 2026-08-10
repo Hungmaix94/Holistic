@@ -5,6 +5,8 @@ import HeroSectionDesktop from './hero-section/HeroSectionDesktop'
 import { StageOfLife } from './stage-of-life'
 import QuestionsContact from './questions-contact'
 import RatingsSection from './ratings-section/RatingsSection'
+import { WhyUs } from '@/components/home/why-us'
+import { OurTeam } from '@/components/home/our-team'
 
 export default function HomePage() {
   return (
@@ -21,11 +23,21 @@ export default function HomePage() {
         </div>
       </div>
 
+      {/* Why Us Section */}
+      <div className="w-full">
+        <WhyUs />
+      </div>
+
       {/* Stage Of Life Section */}
       <div className="z-1 w-full">
         <StageOfLife />
       </div>
 
+      {/* Our Team Section */}
+      <div className="w-full">
+        <OurTeam />
+      </div>
+      
       {/* Questions & Contact Section */}
       <div className="w-full">
         <QuestionsContact />
