@@ -38,10 +38,10 @@ export function SiteHeader() {
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <header className="site-header @container container mx-auto" data-visual-section="header">
-        <a className="skip-link" href="#main-content">
-          Skip to content
-        </a>
+      <header
+        className="site-header @container container mx-auto"
+        data-visual-section="header"
+      >
         <div className="header-shell px-base-pading">
           <div className="header-inner max-w-page container mx-auto">
             <Link href="/" aria-label="Holistic home">
