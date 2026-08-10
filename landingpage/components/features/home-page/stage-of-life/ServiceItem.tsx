@@ -39,7 +39,7 @@ export default function ServiceItem({
       <AccordionContent className="mt-base-l">
         <div className="flex flex-col gap-2">
           {heading && (
-            <div className="text-subheading-sh4 font-typeface-content-font-weight-regular text-static-content-dark text-line-height-130">
+            <div className="text-subheading-sh4 font-typeface-content-font-weight-regular text-static-content-dark leading-[130%]">
               {heading}
             </div>
           )}

@@ -38,7 +38,7 @@ export function SiteHeader() {
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <header className="site-header" data-visual-section="header">
+      <header className="site-header @container container mx-auto" data-visual-section="header">
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>

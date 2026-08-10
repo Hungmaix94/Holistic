@@ -49,7 +49,7 @@ export default function RatingsSection() {
     <section className="py-base-vertical bg-static-background-primary relative w-full overflow-hidden">
       <div className="gap-base-7xl mx-auto flex w-full flex-col overflow-hidden">
         {/* Header container with section padding */}
-        <div className="px-base-pading md:px-base-s lg:px-base-7xl xl:px-base-pading @container container">
+        <div className="@container container mx-auto  px-base-pading md:px-base-s lg:px-base-7xl xl:px-base-pading">
           <div className="gap-base-xs flex flex-col items-center text-center">
             <h2 className="text-heading-h3 text-static-content-dark">
               What our{' '}
