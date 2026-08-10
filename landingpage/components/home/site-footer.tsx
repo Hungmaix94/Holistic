@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import {
   type FormEvent,
-  type MouseEvent,
   useState,
   type ComponentType,
   type SVGProps,
@@ -20,7 +19,6 @@ import {
 } from '@/components/assets/holistic'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { scrollToHash } from './home-scroll-effects'
 
 type FieldName = 'name' | 'phone' | 'email' | 'message'
 type Errors = Partial<Record<FieldName, string>>
@@ -104,11 +102,6 @@ function Field({
 
 export function SiteFooter() {
   const [errors, setErrors] = useState<Errors>({})
-  const handleSectionClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    const url = new URL(event.currentTarget.href)
-    if (url.pathname !== window.location.pathname) return
-    if (scrollToHash(url.hash, { updateHash: true })) event.preventDefault()
-  }
   const [status, setStatus] = useState('')
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -224,11 +217,7 @@ export function SiteFooter() {
               />
               <nav aria-label="Footer navigation">
                 {links.map(({ sectionTitle, sectionId }) => (
-                  <Link
-                    href={sectionId}
-                    key={sectionId}
-                    onClick={handleSectionClick}
-                  >
+                  <Link href={sectionId} key={sectionId}>
                     {sectionTitle}
                   </Link>
                 ))}

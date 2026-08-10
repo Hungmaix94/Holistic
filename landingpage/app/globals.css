@@ -176,6 +176,7 @@
 }
 
 :root {
+  --site-header-height: 5.3125rem;
   --background: #ffffff;
   --foreground: #36383b;
   --card: #ffffff;
@@ -497,6 +498,10 @@
   top: 0;
   z-index: 50;
   background: var(--color-static-content-light);
+}
+
+[id] {
+  scroll-margin-top: var(--site-header-height);
 }
 .header-inner {
   display: flex;
@@ -900,6 +905,10 @@
 }
 
 @media (max-width: 64rem) {
+  :root {
+    --site-header-height: 3.4375rem;
+  }
+
   .header-inner {
     height: 3.4375rem;
   }
