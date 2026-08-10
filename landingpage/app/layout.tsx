@@ -23,21 +23,33 @@ const inter = Inter({
 
 export async function generateMetadata(): Promise<Metadata> {
   try {
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.holisticvn.com.au';
-    const baseUrl = apiUrl.endsWith('/') ? apiUrl.slice(0, -1) : apiUrl;
-    
+    const apiUrl =
+      process.env.NEXT_PUBLIC_API_URL || 'https://api.holisticvn.com.au'
+    const baseUrl = apiUrl.endsWith('/') ? apiUrl.slice(0, -1) : apiUrl
+
     // Sử dụng SeoApi tập trung
-    const data = await SeoApi.getGlobalSeo();
-    const globalData = data.data;
+    type GlobalSeoResponse = {
+      data?: {
+        siteName?: string
+        siteDescription?: string
+        defaultSeo?: { metaDescription?: string }
+        favicon?: { url?: string }
+      }
+    }
+    const data = (await SeoApi.getGlobalSeo()) as GlobalSeoResponse
 
-    if (!globalData) return { title: 'HolisticVN' };
+    const globalData = data.data
 
-    const siteName = globalData.siteName || 'HolisticVN';
-    const seo = globalData.defaultSeo || {};
-    
-    let faviconUrl = '/favicon.ico';
+    if (!globalData) return { title: 'HolisticVN' }
+
+    const siteName = globalData.siteName || 'HolisticVN'
+    const seo = globalData.defaultSeo || {}
+
+    let faviconUrl = '/favicon.ico'
     if (globalData.favicon?.url) {
-      faviconUrl = globalData.favicon.url.startsWith('http') ? globalData.favicon.url : `${baseUrl}${globalData.favicon.url}`;
+      faviconUrl = globalData.favicon.url.startsWith('http')
+        ? globalData.favicon.url
+        : `${baseUrl}${globalData.favicon.url}`
     }
 
     return {
@@ -50,9 +62,9 @@ export async function generateMetadata(): Promise<Metadata> {
       description: seo.metaDescription || globalData.siteDescription,
       icons: { icon: faviconUrl },
       // Bạn có thể setup openGraph mặc định ở đây luôn
-    };
+    }
   } catch {
-    return { title: 'HolisticVN' };
+    return { title: 'HolisticVN' }
   }
 }
 
