@@ -114,6 +114,7 @@ export function SvgSection() {
                     SVGProps<SVGSVGElement>
                   >
                   const isSelected = selectedIconName === meta.name
+                  if (!Comp) return null
                   return (
                     <div
                       key={meta.name}
