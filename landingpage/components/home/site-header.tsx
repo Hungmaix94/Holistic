@@ -15,7 +15,7 @@ import {
 } from '@/components/ui/sheet'
 
 const links = [
-  { sectionTitle: 'About', sectionId: '/#about' },
+  { sectionTitle: 'About Us', sectionId: '/#about' },
   { sectionTitle: 'Why Us', sectionId: '/#why-us' },
   { sectionTitle: 'Service', sectionId: '/#service' },
   { sectionTitle: 'Our Team', sectionId: '/#our-team' },

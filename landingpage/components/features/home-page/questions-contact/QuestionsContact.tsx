@@ -46,7 +46,10 @@ export default function QuestionsContact() {
   const activeDotIndex = activeIndex % ORIGINAL_LENGTH
 
   return (
-    <section className="py-base-vertical bg-static-background-secondary w-full overflow-hidden">
+    <section
+      id="questions"
+      className="py-base-vertical bg-static-background-secondary w-full overflow-hidden"
+    >
       <div className="gap-base-7xl @container flex w-full flex-col overflow-hidden">
         <div className="px-base-pading md:px-base-s lg:px-base-7xl xl:px-base-pading container mx-auto flex flex-col items-center text-center">
           <h2 className="text-heading-h3">
