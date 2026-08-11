@@ -1,8 +1,10 @@
 'use client'
 
+import Link from 'next/link'
 import {
-  type FormEvent,
+  FormEvent,
   useState,
+  useSyncExternalStore,
   type ComponentType,
   type SVGProps,
 } from 'react'
@@ -18,9 +20,27 @@ import {
 } from '@/components/assets/holistic'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { fetchClient } from '@/api/client'
+import { toast } from 'sonner'
 
 type FieldName = 'name' | 'phone' | 'email' | 'message'
 type Errors = Partial<Record<FieldName, string>>
+
+const desktopContactQuery = '(min-width: 64.0625rem)'
+
+function subscribeToDesktopContactOrder(onChange: () => void) {
+  if (typeof window === 'undefined' || !window.matchMedia) return () => {}
+  const query = window.matchMedia(desktopContactQuery)
+  query.addEventListener('change', onChange)
+  return () => query.removeEventListener('change', onChange)
+}
+
+function getDesktopContactOrder() {
+  return (
+    typeof window !== 'undefined' &&
+    Boolean(window.matchMedia?.(desktopContactQuery).matches)
+  )
+}
 
 const links = [
   { sectionTitle: 'About Us', sectionId: '/#about' },
@@ -101,25 +121,58 @@ function Field({
 
 export function SiteFooter() {
   const [errors, setErrors] = useState<Errors>({})
-  const [status, setStatus] = useState('')
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const isDesktopContactOrder = useSyncExternalStore(
+    subscribeToDesktopContactOrder,
+    getDesktopContactOrder,
+    () => false
+  )
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    const form = new FormData(event.currentTarget)
-    const phone = String(form.get('phone') || '')
-    const email = String(form.get('email') || '')
+    if (isSubmitting) return
+
+    const formElement = event.currentTarget
+    const form = new FormData(formElement)
+    const name = String(form.get('name') || '').trim()
+    const phone = String(form.get('phone') || '').trim()
+    const email = String(form.get('email') || '').trim()
+    const message = String(form.get('message') || '').trim()
     const next: Errors = {}
-    if (!String(form.get('name') || '').trim()) next.name = 'Enter your name.'
+    if (!name) next.name = 'Enter your name.'
     if (!phone.trim()) next.phone = 'Enter your phone number.'
     else if (phone.replace(/\D/g, '').length < 8)
       next.phone = 'Enter a valid phone number.'
     if (email && !/^\S+@\S+\.\S+$/.test(email))
       next.email = 'Enter a valid email address.'
     setErrors(next)
-    setStatus(
-      Object.keys(next).length
-        ? `Please correct ${Object.keys(next).length} field errors.`
-        : 'Form validated. Submission is not connected yet.'
-    )
+    if (Object.keys(next).length) {
+      document.getElementById(Object.keys(next)[0])?.focus()
+      return
+    }
+
+    setIsSubmitting(true)
+    const toastId = toast.loading('Sending your message...')
+    try {
+      await fetchClient('/api/contacts', {
+        method: 'POST',
+        body: JSON.stringify({
+          data: { name, phoneNumber: phone, email, message },
+        }),
+      })
+
+      formElement.reset()
+      setErrors({})
+      toast.success('Thanks for contacting us. We will be in touch soon.', {
+        id: toastId,
+      })
+    } catch {
+      toast.error('Unable to send your message. Please try again later.', {
+        id: toastId,
+      })
+    } finally {
+      setIsSubmitting(false)
+    }
   }
   return (
     <footer className="footer-root" data-visual-section="footer">
@@ -133,30 +186,56 @@ export function SiteFooter() {
             <span>Contact</span> now
           </h2>
           <div className="contact-content">
-            <form className="contact-form" noValidate onSubmit={submit}>
+            <form
+              className="contact-form"
+              noValidate
+              onSubmit={submit}
+              aria-busy={isSubmitting}
+            >
               <div className="contact-fields">
                 <Field id="name" label="Name" required error={errors.name} />
-                <Field
-                  id="phone"
-                  label="Phone number"
-                  type="tel"
-                  required
-                  error={errors.phone}
-                />
-                <Field
-                  id="email"
-                  label="Email"
-                  type="email"
-                  error={errors.email}
-                />
-                <Field id="message" label="Message" />
-                <Button type="submit" className="contact-submit">
-                  <span>Send to us</span>
+                {isDesktopContactOrder ? (
+                  <>
+                    <Field
+                      id="email"
+                      label="Email"
+                      type="email"
+                      error={errors.email}
+                    />
+                    <Field
+                      id="phone"
+                      label="Phone number"
+                      type="tel"
+                      required
+                      error={errors.phone}
+                    />
+                  </>
+                ) : (
+                  <>
+                    <Field
+                      id="phone"
+                      label="Phone number"
+                      type="tel"
+                      required
+                      error={errors.phone}
+                    />
+                    <Field
+                      id="email"
+                      label="Email"
+                      type="email"
+                      error={errors.email}
+                    />
+                  </>
+                )}
+                <Field id="message" label="Message" error={errors.message} />
+                <Button
+                  type="submit"
+                  className="contact-submit"
+                  disabled={isSubmitting}
+                >
+                  <span>{isSubmitting ? 'Sending...' : 'Send to us'}</span>
                 </Button>
               </div>
-              <p className="sr-only" aria-live="polite">
-                {status}
-              </p>
             </form>
             <address className="contact-details">
               <div>
@@ -216,9 +295,9 @@ export function SiteFooter() {
               />
               <nav aria-label="Footer navigation">
                 {links.map(({ sectionTitle, sectionId }) => (
-                  <a href={sectionId} key={sectionId}>
+                  <Link href={sectionId} key={sectionId}>
                     {sectionTitle}
-                  </a>
+                  </Link>
                 ))}
               </nav>
             </div>
