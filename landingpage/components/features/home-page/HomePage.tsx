@@ -1,6 +1,7 @@
 import React from 'react'
 import HeroSectionMobile from './hero-section/HeroSectionMobile'
 import { BlogHighlight } from './blog-highlight/BlogHighlight'
+import { blogHighlightSection, blogPosts } from './blog-highlight/constants'
 import HeroSectionDesktop from './hero-section/HeroSectionDesktop'
 import { StageOfLife } from './stage-of-life'
 import QuestionsContact from './questions-contact'
@@ -32,7 +33,8 @@ export default function HomePage() {
         <OurTeam />
       </div>
 
-      <div className="w-full" data-scroll-reveal id="questions">
+      {/* Questions & Contact Section */}
+      <div className="w-full">
         <QuestionsContact />
       </div>
 
@@ -41,7 +43,7 @@ export default function HomePage() {
       </div>
 
       <div className="w-full">
-        <BlogHighlight />
+        <BlogHighlight section={blogHighlightSection} blogs={blogPosts} />
       </div>
     </div>
   )
