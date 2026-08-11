@@ -327,7 +327,7 @@
 
 .why-us-cards {
   display: flex;
-  width: max-content;
+  width: 100%;
   align-items: center;
   gap: var(--base-2xl);
   will-change: transform;
@@ -481,7 +481,7 @@
 
   .why-us-cards-viewport {
     box-sizing: border-box;
-    padding-inline: 0.9375rem;
+    padding-inline: 0;
   }
 
   .why-us-card {
