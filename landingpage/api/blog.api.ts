@@ -1,42 +1,71 @@
-import { fetchClient } from './client';
+import { fetchClient } from './client'
 
-const ITEMS_PER_PAGE = 9;
+const ITEMS_PER_PAGE = 9
 
 export interface BlogData {
-  id: number;
-  thumbnail: string;
-  title: string;
-  contentPreview: string;
-  publishDate: string;
-  slug: string;
+  id: number
+  thumbnail: string
+  title: string
+  contentPreview: string
+  publishDate: string
+  slug: string
+}
+
+export interface BlogDetailData extends BlogData {
+  content: string
+  authorName: string
+  categoryName: string
+  seo?: {
+    metaTitle?: string
+    metaDescription?: string
+    keywords?: string
+    canonicalURL?: string
+  }
 }
 
 export interface FetchBlogsParams {
-  page?: number;
-  pageSize?: number;
-  sort?: string;
-  populate?: string;
+  page?: number
+  pageSize?: number
+  sort?: string
+  populate?: string
+  category?: string
 }
 
 interface StrapiArticle {
-  id: number;
-  title?: string;
-  description?: string;
-  publishedAt?: string;
-  slug?: string;
+  id: number
+  title?: string
+  description?: string
+  publishedAt?: string
+  slug?: string
   cover?: {
-    url?: string;
-  };
+    url?: string
+  }
+  author?: {
+    name?: string
+  }
+  category?: {
+    name?: string
+  }
+  blocks?: Array<{
+    __component: string
+    body?: string
+  }>
+  seo?: {
+    metaTitle?: string
+    metaDescription?: string
+    keywords?: string
+    canonicalURL?: string
+  }
 }
 
 interface StrapiResponse {
-  data?: StrapiArticle[];
+  data?: StrapiArticle[]
   meta?: {
     pagination?: {
-      pageCount?: number;
-      total?: number;
-    };
-  };
+      pageCount?: number
+      total?: number
+    }
+  }
 }
 
 export const BlogApi = {
@@ -48,51 +77,122 @@ export const BlogApi = {
       page = 1,
       pageSize = ITEMS_PER_PAGE,
       sort = 'publishedAt:desc',
-      populate = 'cover'
-    } = params;
+      populate = 'cover',
+      category,
+    } = params
+
+    const queryParams: Record<string, string> = {
+      populate: populate,
+      'pagination[page]': page.toString(),
+      'pagination[pageSize]': pageSize.toString(),
+      sort: sort,
+    }
+
+    if (category) {
+      queryParams['filters[category][name][$eq]'] = category
+    }
 
     // fetchClient sẽ tự động gắn BASE_URL và Headers (bao gồm API Key)
     const data = await fetchClient<StrapiResponse>('/api/articles', {
-      params: {
-        'populate': populate,
-        'pagination[page]': page.toString(),
-        'pagination[pageSize]': pageSize.toString(),
-        'sort': sort
-      }
-    });
+      params: queryParams,
+    })
 
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.holisticvn.com.au';
-    const baseUrl = apiUrl.endsWith('/') ? apiUrl.slice(0, -1) : apiUrl;
+    const apiUrl =
+      process.env.NEXT_PUBLIC_API_URL || 'https://api.holisticvn.com.au'
+    const baseUrl = apiUrl.endsWith('/') ? apiUrl.slice(0, -1) : apiUrl
 
-    const mappedBlogs: BlogData[] = data.data?.map((article) => {
-      const coverUrl = article.cover?.url;
-      const fullImageUrl = coverUrl 
-        ? (coverUrl.startsWith('http') ? coverUrl : `${baseUrl}${coverUrl}`)
-        : '/images/blog_thumb_placeholder.jpg'; // Placeholder nếu không có ảnh
+    const mappedBlogs: BlogData[] =
+      data.data?.map(article => {
+        const coverUrl = article.cover?.url
+        const fullImageUrl = coverUrl
+          ? coverUrl.startsWith('http')
+            ? coverUrl
+            : `${baseUrl}${coverUrl}`
+          : '/images/blog_thumb_placeholder.jpg' // Placeholder nếu không có ảnh
 
-      return {
-        id: article.id,
-        title: article.title || '',
-        thumbnail: fullImageUrl,
-        contentPreview: article.description || '',
-        publishDate: article.publishedAt 
-          ? new Date(article.publishedAt).toLocaleDateString('en-GB', { 
-              day: '2-digit', 
-              month: 'long', 
-              year: 'numeric' 
-            }).toUpperCase() 
-          : '',
-        slug: article.slug || '',
-      };
-    }) || [];
+        return {
+          id: article.id,
+          title: article.title || '',
+          thumbnail: fullImageUrl,
+          contentPreview: article.description || '',
+          publishDate: article.publishedAt
+            ? new Date(article.publishedAt)
+                .toLocaleDateString('en-GB', {
+                  day: '2-digit',
+                  month: 'long',
+                  year: 'numeric',
+                })
+                .toUpperCase()
+            : '',
+          slug: article.slug || '',
+        }
+      }) || []
 
-    let totalPages = 1;
+    let totalPages = 1
     if (data.meta?.pagination?.pageCount) {
-      totalPages = data.meta.pagination.pageCount;
+      totalPages = data.meta.pagination.pageCount
     } else if (data.meta?.pagination?.total) {
-      totalPages = Math.ceil(data.meta.pagination.total / pageSize);
+      totalPages = Math.ceil(data.meta.pagination.total / pageSize)
     }
 
-    return { blogs: mappedBlogs, totalPages };
-  }
-};
+    return { blogs: mappedBlogs, totalPages }
+  },
+
+  /**
+   * Lấy chi tiết 1 bài Blog dựa trên Slug
+   */
+  getBlogBySlug: async (slug: string): Promise<BlogDetailData | null> => {
+    const data = await fetchClient<StrapiResponse>('/api/articles', {
+      params: {
+        'filters[slug][$eq]': slug,
+        populate: 'cover,author,category,blocks,seo',
+      },
+    })
+
+    if (!data.data || data.data.length === 0) {
+      return null
+    }
+
+    const article = data.data[0]
+    const apiUrl =
+      process.env.NEXT_PUBLIC_API_URL || 'https://api.holisticvn.com.au'
+    const baseUrl = apiUrl.endsWith('/') ? apiUrl.slice(0, -1) : apiUrl
+
+    const coverUrl = article.cover?.url
+    const fullImageUrl = coverUrl
+      ? coverUrl.startsWith('http')
+        ? coverUrl
+        : `${baseUrl}${coverUrl}`
+      : '/images/blog_thumb_placeholder.jpg'
+
+    // Kết hợp nội dung từ các blocks rich-text
+    const content =
+      article.blocks
+        ?.filter(
+          block => block.__component === 'shared.rich-text' && block.body
+        )
+        ?.map(block => block.body)
+        .join('\\n\\n') || ''
+
+    return {
+      id: article.id,
+      title: article.title || '',
+      thumbnail: fullImageUrl,
+      contentPreview: article.description || '',
+      publishDate: article.publishedAt
+        ? new Date(article.publishedAt)
+            .toLocaleDateString('en-GB', {
+              day: '2-digit',
+              month: 'long',
+              year: 'numeric',
+            })
+            .toUpperCase()
+        : '',
+      slug: article.slug || '',
+      content: content,
+      authorName: article.author?.name || 'Admin',
+      categoryName: article.category?.name || 'Uncategorized',
+      seo: article.seo,
+    }
+  },
+}

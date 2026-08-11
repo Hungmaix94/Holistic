@@ -15,7 +15,7 @@ export const blogPosts: readonly BlogPost[] = [
       'At HolisticVN, we believe that care is not just about meeting basic needs, it’s about bringing joy, purpose, and meaningful moments to every stage of life.',
     date: '21 NOVEMBER 2025',
     image: '/holistic/blog/ndis-mental-wellbeing.jpg',
-    href: null,
+    href: '/blog/navigating-ndis-mental-wellbeing',
   },
   {
     id: 'in-home-support',

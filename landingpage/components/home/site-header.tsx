@@ -15,12 +15,12 @@ import {
 } from '@/components/ui/sheet'
 
 const links = [
-  { sectionTitle: 'About', sectionId: '#about' },
-  { sectionTitle: 'Why Us', sectionId: '#why-us' },
-  { sectionTitle: 'Service', sectionId: '#service' },
-  { sectionTitle: 'Our Team', sectionId: '#our-team' },
-  { sectionTitle: 'Blog', sectionId: '#blog' },
-  { sectionTitle: 'Contact', sectionId: '#contact' },
+  { sectionTitle: 'About', sectionId: '/#about' },
+  { sectionTitle: 'Why Us', sectionId: '/#why-us' },
+  { sectionTitle: 'Service', sectionId: '/#service' },
+  { sectionTitle: 'Our Team', sectionId: '/#our-team' },
+  { sectionTitle: 'Blog', sectionId: '/#blog' },
+  { sectionTitle: 'Contact', sectionId: '/#contact' },
 ] as const
 
 function MenuIcon({ open }: { open: boolean }) {
@@ -44,7 +44,7 @@ export function SiteHeader() {
         </a>
         <div className="header-shell px-base-pading">
           <div className="header-inner max-w-page container mx-auto">
-            <Link href="#main-content" aria-label="Holistic home">
+            <Link href="/" aria-label="Holistic home">
               <LogoHolistic
                 className="header-logo"
                 width={158}
@@ -61,7 +61,7 @@ export function SiteHeader() {
             </nav>
             <div className="header-actions">
               <Button asChild className="talk-button" size="xs" variant="ghost">
-                <a href="#contact">Talk to Us</a>
+                <Link href="/#contact">Talk to Us</Link>
               </Button>
               <SheetTrigger asChild>
                 <Button
@@ -90,7 +90,7 @@ export function SiteHeader() {
           HolisticVN navigation links
         </SheetDescription>
         <div className="drawer-header">
-          <Link href="#main-content" aria-label="Holistic home">
+          <Link href="/" aria-label="Holistic home">
             <LogoHolistic
               className="drawer-logo"
               width={158}
