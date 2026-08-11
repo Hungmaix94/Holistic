@@ -40,7 +40,13 @@ export function BlogHighlight({ section, blogs }: BlogHighlightProps) {
   const [featuredPost, ...supportingPosts] = blogs
 
   return (
-    <section className={styles.section} id="blog" aria-labelledby="blog-title">
+    <section
+      className={styles.section}
+      data-scroll-reveal
+      data-visual-section="blog"
+      id="blog"
+      aria-labelledby="blog-title"
+    >
       <div className={styles.header}>
         <h2 id="blog-title">
           {section.title} <span>{section.highlight}</span>

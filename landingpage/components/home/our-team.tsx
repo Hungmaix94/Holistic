@@ -145,6 +145,7 @@ export function OurTeam() {
   return (
     <section
       className={styles.section}
+      data-scroll-reveal
       data-visual-section="our-team"
       id="our-team"
       aria-labelledby="our-team-title"
