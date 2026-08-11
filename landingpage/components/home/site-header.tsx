@@ -60,9 +60,9 @@ export function SiteHeader() {
               ))}
             </nav>
             <div className="header-actions">
-              <Button asChild className="talk-button" size="xs" variant="ghost">
-                <Link href="/#contact">Talk to Us</Link>
-              </Button>
+              <Link className="talk-button" href="tel:+61412985100">
+                Talk to Us
+              </Link>
               <SheetTrigger asChild>
                 <Button
                   className="menu-button"

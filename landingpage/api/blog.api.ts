@@ -1,4 +1,4 @@
-import { fetchClient } from './client'
+import { fetchClient, toApiUrl } from './client'
 
 const ITEMS_PER_PAGE = 9
 
@@ -97,17 +97,11 @@ export const BlogApi = {
       params: queryParams,
     })
 
-    const apiUrl =
-      process.env.NEXT_PUBLIC_API_URL || 'https://api.holisticvn.com.au'
-    const baseUrl = apiUrl.endsWith('/') ? apiUrl.slice(0, -1) : apiUrl
-
     const mappedBlogs: BlogData[] =
       data.data?.map(article => {
         const coverUrl = article.cover?.url
         const fullImageUrl = coverUrl
-          ? coverUrl.startsWith('http')
-            ? coverUrl
-            : `${baseUrl}${coverUrl}`
+          ? toApiUrl(coverUrl)
           : '/images/blog_thumb_placeholder.jpg' // Placeholder nếu không có ảnh
 
         return {
@@ -154,15 +148,9 @@ export const BlogApi = {
     }
 
     const article = data.data[0]
-    const apiUrl =
-      process.env.NEXT_PUBLIC_API_URL || 'https://api.holisticvn.com.au'
-    const baseUrl = apiUrl.endsWith('/') ? apiUrl.slice(0, -1) : apiUrl
-
     const coverUrl = article.cover?.url
     const fullImageUrl = coverUrl
-      ? coverUrl.startsWith('http')
-        ? coverUrl
-        : `${baseUrl}${coverUrl}`
+      ? toApiUrl(coverUrl)
       : '/images/blog_thumb_placeholder.jpg'
 
     // Kết hợp nội dung từ các blocks rich-text
