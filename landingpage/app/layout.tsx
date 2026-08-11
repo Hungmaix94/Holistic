@@ -3,7 +3,9 @@ import { Geist, Geist_Mono, Inter } from 'next/font/google'
 import '@fontsource-variable/alan-sans'
 import { SiteFooter } from '@/components/home/site-footer'
 import { SiteHeader } from '@/components/home/site-header'
+import { Toaster } from '@/components/ui/sonner'
 import './globals.css'
+import { toApiUrl } from '@/api/client'
 import { SeoApi } from '@/api/seo.api'
 
 const geistSans = Geist({
@@ -23,10 +25,6 @@ const inter = Inter({
 
 export async function generateMetadata(): Promise<Metadata> {
   try {
-    const apiUrl =
-      process.env.NEXT_PUBLIC_API_URL || 'https://api.holisticvn.com.au'
-    const baseUrl = apiUrl.endsWith('/') ? apiUrl.slice(0, -1) : apiUrl
-
     // Sử dụng SeoApi tập trung
     type GlobalSeoResponse = {
       data?: {
@@ -47,9 +45,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
     let faviconUrl = '/favicon.ico'
     if (globalData.favicon?.url) {
-      faviconUrl = globalData.favicon.url.startsWith('http')
-        ? globalData.favicon.url
-        : `${baseUrl}${globalData.favicon.url}`
+      faviconUrl = toApiUrl(globalData.favicon.url)
     }
 
     return {
@@ -83,6 +79,7 @@ export default function RootLayout({
         <SiteHeader />
         {children}
         <SiteFooter />
+        <Toaster />
       </body>
     </html>
   )

@@ -97,7 +97,7 @@ export function WhyUs() {
     velocity: number
   } | null>(null)
   const [activeDot, setActiveDot] = useState(0)
-  const [activeCardIndex, setActiveCardIndex] = useState(1)
+  const [activeCardIndex, setActiveCardIndex] = useState(0)
 
   const applyPosition = useCallback((position: number) => {
     const viewport = viewportRef.current
@@ -112,8 +112,8 @@ export function WhyUs() {
   const positionForIndex = useCallback((index: number) => {
     const { cycle, points } = geometryRef.current
     if (!cycle || !points.length) return positionRef.current
-    const cardIndex = modulo(index + 1, points.length)
-    return floorDiv(index + 1, points.length) * cycle + points[cardIndex]
+    const cardIndex = modulo(index, points.length)
+    return floorDiv(index, points.length) * cycle + points[cardIndex]
   }, [])
 
   const nearestIndex = useCallback((position: number) => {
@@ -128,7 +128,7 @@ export function WhyUs() {
       copy += 1
     ) {
       points.forEach((point, cardIndex) => {
-        const index = copy * points.length + cardIndex - 1
+        const index = copy * points.length + cardIndex
         const distance = Math.abs(copy * cycle + point - position)
         if (distance < nearestDistance) {
           nearest = index
@@ -162,7 +162,7 @@ export function WhyUs() {
   const finishAt = useCallback((index: number) => {
     logicalIndexRef.current = index
     setActiveDot(modulo(index, geometryRef.current.points.length))
-    setActiveCardIndex(modulo(index + 1, cards.length))
+    setActiveCardIndex(modulo(index, cards.length))
     viewportRef.current?.setAttribute('data-logical-index', String(index))
   }, [])
 
@@ -229,6 +229,7 @@ export function WhyUs() {
       ].filter(card => card.offsetWidth > 0)
       if (!middle.length) return
       const cardStyle = getComputedStyle(middle[0])
+      const viewportStyle = getComputedStyle(viewport)
       const origin = Number.parseFloat(cardStyle.marginLeft) || 0
       const step =
         middle[0].offsetWidth +
@@ -241,10 +242,16 @@ export function WhyUs() {
         points,
         origin,
         alignment: window.matchMedia('(max-width: 701px)').matches
-          ? (viewport.clientWidth - middle[0].offsetWidth) / 2
+          ? (viewport.clientWidth -
+              Number.parseFloat(viewportStyle.paddingLeft) -
+              Number.parseFloat(viewportStyle.paddingRight) -
+              middle[0].offsetWidth) /
+            2
           : 0,
       }
       applyPosition(positionForIndex(logicalIndexRef.current))
+      viewport.dataset.carouselReady = 'true'
+      viewport.dataset.carouselWidth = String(viewport.clientWidth)
     }
     const observer = new ResizeObserver(measure)
     observer.observe(viewport)
@@ -340,6 +347,7 @@ export function WhyUs() {
   return (
     <section
       className="why-us"
+      data-scroll-reveal
       data-visual-section="why-us"
       id="why-us"
       aria-labelledby="why-us-title"
