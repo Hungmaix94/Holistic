@@ -148,9 +148,15 @@ export const BlogApi = {
     }
 
     const article = data.data[0]
+    const apiUrl =
+      process.env.NEXT_PUBLIC_API_URL || 'https://api.holisticvn.com.au'
+    const baseUrl = apiUrl.endsWith('/') ? apiUrl.slice(0, -1) : apiUrl
+
     const coverUrl = article.cover?.url
     const fullImageUrl = coverUrl
-      ? toApiUrl(coverUrl)
+      ? coverUrl.startsWith('http')
+        ? coverUrl
+        : `${baseUrl}${coverUrl}`
       : '/images/blog_thumb_placeholder.jpg'
 
     // Kết hợp nội dung từ các blocks rich-text
