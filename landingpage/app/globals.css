@@ -357,50 +357,33 @@
 .why-us-card-image img {
   position: absolute;
   display: block;
-  max-width: none;
-}
-
-.image-lifestyle,
-.image-vietnamese,
-.image-autism {
-  width: 187.05%;
-  height: 100%;
-}
-
-.image-lifestyle {
-  top: 0;
-  left: -11.95%;
-}
-
-.image-daily {
-  top: 0;
-  left: -55.59%;
-  width: 187.03%;
-  height: 100%;
-}
-
-.image-vietnamese {
-  top: 0;
-  left: -50.39%;
-}
-
-.image-autism {
-  top: 0;
-  left: -52.18%;
-}
-
-.image-person {
-  top: -6.68%;
-  left: -0.1%;
-  width: 100.2%;
-  height: 120.53%;
-}
-
-.image-community {
-  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.image-lifestyle {
+  object-position: 35% center;
+}
+
+.image-daily {
+  object-position: 55% center;
+}
+
+.image-vietnamese {
+  object-position: 55% center;
+}
+
+.image-autism {
+  object-position: 55% center;
+}
+
+.image-person {
+  object-position: center center;
+}
+
+.image-community {
+  object-position: center center;
 }
 
 .why-us-card-overlay {
@@ -929,6 +912,10 @@
   .contact-content {
     grid-template-columns: 1fr;
     gap: 2.5rem;
+  }
+  .contact-details {
+    height: auto;
+    padding-right: 0;
   }
   .footer-navigation {
     margin-top: 3rem;
