@@ -654,6 +654,90 @@
   padding-top: 3.75rem;
   color: var(--color-static-content-dark);
 }
+
+.not-found-page {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+  background: var(--color-static-background-secondary);
+  padding-block: 5rem;
+  text-align: center;
+}
+
+body:has(.not-found-page) .site-header,
+body:has(.not-found-page) .footer-root {
+  display: none;
+}
+
+.not-found-content {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+}
+
+.not-found-code {
+  margin: 0;
+  color: var(--color-brand-color-h4-main);
+  font-family: var(--typeface-content-family-display);
+  font-size: clamp(7.5rem, 18vw, var(--typography-font-size-display-d));
+  font-weight: var(--typeface-content-font-weight-semibold);
+  line-height: 0.8;
+}
+
+.not-found-page h1 {
+  margin: 0;
+  color: var(--color-static-content-dark);
+  font-family: var(--typeface-content-family-heading);
+  font-size: clamp(2rem, 4vw, var(--typography-font-size-heading-h4));
+  font-weight: var(--typeface-content-font-weight-medium);
+  line-height: var(--line-height-120);
+}
+
+.not-found-message {
+  max-width: 33rem;
+  margin: 0;
+  color: var(--color-static-content-secondary);
+  font-family: var(--typeface-content-family-paragraph);
+  font-size: var(--typography-font-size-paragraph-p);
+  font-weight: var(--typeface-content-font-weight-medium);
+  line-height: var(--line-height-150);
+}
+
+.not-found-home-link {
+  display: grid;
+  min-width: 10.5rem;
+  min-height: 2.6875rem;
+  place-items: center;
+  border-radius: 62.5rem;
+  background: radial-gradient(
+    ellipse 180% 260% at 45% 115%,
+    #e5fffc 19.7%,
+    #baf6f0 29%,
+    #8fede3 38.2%,
+    #64e4d7 47.5%,
+    var(--color-brand-color-h2) 56.7%,
+    #66e4d7 75%,
+    #a9f1ea 80%,
+    #edfffd 85.1%
+  );
+  color: var(--color-static-content-dark);
+  font-family: var(--typeface-button-family-button);
+  font-size: var(--typography-font-size-button-b2);
+  font-weight: var(--typeface-content-font-weight-medium);
+  line-height: var(--line-height-120);
+  text-decoration: none;
+}
+
+.not-found-home-link:hover {
+  background: var(--color-interaction-action-background-primary-hover);
+  color: var(--color-interaction-action-content-primary-base);
+}
+
+.not-found-home-link:focus-visible {
+  outline: 0.1875rem solid var(--color-interaction-action-border-primary-base);
+  outline-offset: 0.25rem;
+}
 .contact-shell {
   position: relative;
   z-index: 1;
