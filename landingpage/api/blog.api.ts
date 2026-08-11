@@ -2,6 +2,22 @@ import { fetchClient, toApiUrl } from './client'
 
 const ITEMS_PER_PAGE = 9
 
+export interface MediaFileData {
+  id?: number
+  url?: string
+  mime?: string
+  alternativeText?: string
+  caption?: string
+  width?: number
+  height?: number
+  name?: string
+}
+
+export type ContentBlock =
+  | { __component: 'shared.rich-text'; body?: string }
+  | { __component: 'shared.media'; file?: MediaFileData }
+  | { __component: string; [key: string]: unknown }
+
 export interface BlogData {
   id: number
   thumbnail: string
@@ -12,7 +28,8 @@ export interface BlogData {
 }
 
 export interface BlogDetailData extends BlogData {
-  content: string
+  publishDateIso: string
+  content: ContentBlock[]
   authorName: string
   categoryName: string
   seo?: {
@@ -49,6 +66,11 @@ interface StrapiArticle {
   blocks?: Array<{
     __component: string
     body?: string
+    file?: {
+      data?: {
+        attributes?: MediaFileData
+      }
+    } & MediaFileData
   }>
   seo?: {
     metaTitle?: string
@@ -133,13 +155,68 @@ export const BlogApi = {
   },
 
   /**
+   * Lấy danh sách 5 bài viết nổi bật (Featured News)
+   */
+  getFeaturedNews: async (): Promise<BlogDetailData[]> => {
+    const data = await fetchClient<StrapiResponse>('/api/featured-news')
+
+    if (!data.data || !Array.isArray(data.data)) {
+      return []
+    }
+
+    const apiUrl =
+      process.env.NEXT_PUBLIC_API_URL || 'https://api.holisticvn.com.au'
+    const baseUrl = apiUrl.endsWith('/') ? apiUrl.slice(0, -1) : apiUrl
+
+    return data.data.map((article: StrapiArticle) => {
+      const coverUrl = article.cover?.url
+      const fullImageUrl = coverUrl
+        ? coverUrl.startsWith('http')
+          ? coverUrl
+          : `${baseUrl}${coverUrl}`
+        : '/images/blog_thumb_placeholder.jpg'
+
+      return {
+        id: article.id,
+        title: article.title || '',
+        thumbnail: fullImageUrl,
+        contentPreview: article.description || '',
+        publishDate: article.publishedAt
+          ? new Date(article.publishedAt)
+              .toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'long',
+                year: 'numeric',
+              })
+              .toUpperCase()
+          : '',
+        publishDateIso: article.publishedAt
+          ? new Date(article.publishedAt).toISOString().split('T')[0]
+          : '',
+        slug: article.slug || '',
+        content: [],
+        authorName: article.author?.name || 'Admin',
+        categoryName: article.category?.name || 'Uncategorized',
+      }
+    })
+  },
+
+  /**
    * Lấy chi tiết 1 bài Blog dựa trên Slug
    */
   getBlogBySlug: async (slug: string): Promise<BlogDetailData | null> => {
     const data = await fetchClient<StrapiResponse>('/api/articles', {
       params: {
         'filters[slug][$eq]': slug,
-        populate: 'cover,author,category,blocks,seo',
+        populate: {
+          cover: true,
+          author: true,
+          category: true,
+          seo: true,
+          blocks: {
+            populate: '*',
+          },
+        },
       },
     })
 
@@ -159,14 +236,27 @@ export const BlogApi = {
         : `${baseUrl}${coverUrl}`
       : '/images/blog_thumb_placeholder.jpg'
 
-    // Kết hợp nội dung từ các blocks rich-text
-    const content =
-      article.blocks
-        ?.filter(
-          block => block.__component === 'shared.rich-text' && block.body
-        )
-        ?.map(block => block.body)
-        .join('\\n\\n') || ''
+    // Map blocks thay vì join
+    const contentBlocks: ContentBlock[] = (article.blocks || []).map(block => {
+      if (block.__component === 'shared.rich-text') {
+        return { __component: 'shared.rich-text', body: block.body }
+      }
+      if (block.__component === 'shared.media') {
+        const fileData = block.file?.data?.attributes || block.file
+        return {
+          __component: 'shared.media',
+          file: fileData
+            ? {
+                ...fileData,
+                url: fileData.url?.startsWith('http')
+                  ? fileData.url
+                  : `${baseUrl}${fileData.url}`,
+              }
+            : undefined,
+        }
+      }
+      return block
+    })
 
     return {
       id: article.id,
@@ -182,8 +272,11 @@ export const BlogApi = {
             })
             .toUpperCase()
         : '',
+      publishDateIso: article.publishedAt
+        ? new Date(article.publishedAt).toISOString().split('T')[0]
+        : '',
       slug: article.slug || '',
-      content: content,
+      content: contentBlocks,
       authorName: article.author?.name || 'Admin',
       categoryName: article.category?.name || 'Uncategorized',
       seo: article.seo,

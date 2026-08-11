@@ -1,3 +1,5 @@
+import qs from 'qs'
+
 const configuredApiBaseUrl =
   process.env.NEXT_PUBLIC_API_URL || 'https://api.holisticvn.com.au'
 const API_KEY = process.env.NEXT_PUBLIC_API_KEY || ''
@@ -13,7 +15,7 @@ export const toApiUrl = (path: string) => {
 }
 
 export interface FetchOptions extends RequestInit {
-  params?: Record<string, string>
+  params?: Record<string, unknown>
 }
 
 /** Shared API client that applies the CMS base URL and authentication header. */
@@ -25,8 +27,8 @@ export const fetchClient = async <T = unknown>(
   let url = toApiUrl(endpoint)
 
   if (params) {
-    const query = new URLSearchParams(params).toString()
-    if (query) url += `${url.includes('?') ? '&' : '?'}${query}`
+    const searchParams = qs.stringify(params, { encodeValuesOnly: true })
+    if (searchParams) url += `${url.includes('?') ? '&' : '?'}${searchParams}`
   }
 
   const response = await fetch(url, {
