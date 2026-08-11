@@ -2,6 +2,22 @@ import { fetchClient } from './client'
 
 const ITEMS_PER_PAGE = 9
 
+export interface MediaFileData {
+  id?: number
+  url?: string
+  mime?: string
+  alternativeText?: string
+  caption?: string
+  width?: number
+  height?: number
+  name?: string
+}
+
+export type ContentBlock =
+  | { __component: 'shared.rich-text'; body?: string }
+  | { __component: 'shared.media'; file?: MediaFileData }
+  | { __component: string; [key: string]: unknown }
+
 export interface BlogData {
   id: number
   thumbnail: string
@@ -12,7 +28,7 @@ export interface BlogData {
 }
 
 export interface BlogDetailData extends BlogData {
-  content: string
+  content: ContentBlock[]
   authorName: string
   categoryName: string
   seo?: {
@@ -49,6 +65,11 @@ interface StrapiArticle {
   blocks?: Array<{
     __component: string
     body?: string
+    file?: {
+      data?: {
+        attributes?: MediaFileData
+      }
+    } & MediaFileData
   }>
   seo?: {
     metaTitle?: string
@@ -145,7 +166,15 @@ export const BlogApi = {
     const data = await fetchClient<StrapiResponse>('/api/articles', {
       params: {
         'filters[slug][$eq]': slug,
-        populate: 'cover,author,category,blocks,seo',
+        populate: {
+          cover: true,
+          author: true,
+          category: true,
+          seo: true,
+          blocks: {
+            populate: '*',
+          },
+        },
       },
     })
 
@@ -165,14 +194,27 @@ export const BlogApi = {
         : `${baseUrl}${coverUrl}`
       : '/images/blog_thumb_placeholder.jpg'
 
-    // Kết hợp nội dung từ các blocks rich-text
-    const content =
-      article.blocks
-        ?.filter(
-          block => block.__component === 'shared.rich-text' && block.body
-        )
-        ?.map(block => block.body)
-        .join('\\n\\n') || ''
+    // Map blocks thay vì join
+    const contentBlocks: ContentBlock[] = (article.blocks || []).map(block => {
+      if (block.__component === 'shared.rich-text') {
+        return { __component: 'shared.rich-text', body: block.body }
+      }
+      if (block.__component === 'shared.media') {
+        const fileData = block.file?.data?.attributes || block.file
+        return {
+          __component: 'shared.media',
+          file: fileData
+            ? {
+                ...fileData,
+                url: fileData.url?.startsWith('http')
+                  ? fileData.url
+                  : `${baseUrl}${fileData.url}`,
+              }
+            : undefined,
+        }
+      }
+      return block
+    })
 
     return {
       id: article.id,
@@ -189,7 +231,7 @@ export const BlogApi = {
             .toUpperCase()
         : '',
       slug: article.slug || '',
-      content: content,
+      content: contentBlocks,
       authorName: article.author?.name || 'Admin',
       categoryName: article.category?.name || 'Uncategorized',
       seo: article.seo,
