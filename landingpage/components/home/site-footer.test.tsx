@@ -38,6 +38,41 @@ describe('SiteFooter contact form', () => {
     expect(mocks.fetchClient).not.toHaveBeenCalled()
   })
 
+  it('allows email and message to be omitted', async () => {
+    mocks.fetchClient.mockResolvedValue(undefined)
+    mocks.toast.loading.mockReturnValue('toast-id')
+    render(<SiteFooter />)
+
+    fireEvent.change(screen.getByLabelText('Name'), {
+      target: { value: 'Mai' },
+    })
+    fireEvent.change(screen.getByLabelText('Phone number'), {
+      target: { value: '0412985100' },
+    })
+    expect(screen.getByLabelText('Name')).toHaveProperty('required', true)
+    expect(screen.getByLabelText('Phone number')).toHaveProperty(
+      'required',
+      true
+    )
+    expect(screen.getByLabelText('Email')).toHaveProperty('required', false)
+    expect(screen.getByLabelText('Message')).toHaveProperty('required', false)
+    fireEvent.click(screen.getByRole('button', { name: 'Send to us' }))
+
+    await waitFor(() =>
+      expect(mocks.fetchClient).toHaveBeenCalledWith('/api/contacts', {
+        method: 'POST',
+        body: JSON.stringify({
+          data: {
+            name: 'Mai',
+            phoneNumber: '0412985100',
+            email: '',
+            message: '',
+          },
+        }),
+      })
+    )
+  })
+
   it('disables fields while sending and shows a success toast', async () => {
     let resolveRequest!: () => void
     mocks.fetchClient.mockReturnValue(

@@ -1,7 +1,13 @@
 'use client'
 
 import Link from 'next/link'
-import { FormEvent, useState, type ComponentType, type SVGProps } from 'react'
+import {
+  FormEvent,
+  useState,
+  useSyncExternalStore,
+  type ComponentType,
+  type SVGProps,
+} from 'react'
 
 import {
   EmailPathHolistic,
@@ -19,6 +25,22 @@ import { toast } from 'sonner'
 
 type FieldName = 'name' | 'phone' | 'email' | 'message'
 type Errors = Partial<Record<FieldName, string>>
+
+const desktopContactQuery = '(min-width: 64.0625rem)'
+
+function subscribeToDesktopContactOrder(onChange: () => void) {
+  if (typeof window === 'undefined' || !window.matchMedia) return () => {}
+  const query = window.matchMedia(desktopContactQuery)
+  query.addEventListener('change', onChange)
+  return () => query.removeEventListener('change', onChange)
+}
+
+function getDesktopContactOrder() {
+  return (
+    typeof window !== 'undefined' &&
+    Boolean(window.matchMedia?.(desktopContactQuery).matches)
+  )
+}
 
 const links = [
   { sectionTitle: 'About Us', sectionId: '/#about' },
@@ -100,6 +122,11 @@ function Field({
 export function SiteFooter() {
   const [errors, setErrors] = useState<Errors>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const isDesktopContactOrder = useSyncExternalStore(
+    subscribeToDesktopContactOrder,
+    getDesktopContactOrder,
+    () => false
+  )
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -116,10 +143,8 @@ export function SiteFooter() {
     if (!phone.trim()) next.phone = 'Enter your phone number.'
     else if (phone.replace(/\D/g, '').length < 8)
       next.phone = 'Enter a valid phone number.'
-    if (!email) next.email = 'Enter your email address.'
-    else if (!/^\S+@\S+\.\S+$/.test(email))
+    if (email && !/^\S+@\S+\.\S+$/.test(email))
       next.email = 'Enter a valid email address.'
-    if (!message) next.message = 'Enter a message.'
     setErrors(next)
     if (Object.keys(next).length) {
       document.getElementById(Object.keys(next)[0])?.focus()
@@ -167,28 +192,42 @@ export function SiteFooter() {
               onSubmit={submit}
               aria-busy={isSubmitting}
             >
-              <fieldset className="contact-fields" disabled={isSubmitting}>
+              <div className="contact-fields">
                 <Field id="name" label="Name" required error={errors.name} />
-                <Field
-                  id="phone"
-                  label="Phone number"
-                  type="tel"
-                  required
-                  error={errors.phone}
-                />
-                <Field
-                  id="email"
-                  label="Email"
-                  type="email"
-                  required
-                  error={errors.email}
-                />
-                <Field
-                  id="message"
-                  label="Message"
-                  required
-                  error={errors.message}
-                />
+                {isDesktopContactOrder ? (
+                  <>
+                    <Field
+                      id="email"
+                      label="Email"
+                      type="email"
+                      error={errors.email}
+                    />
+                    <Field
+                      id="phone"
+                      label="Phone number"
+                      type="tel"
+                      required
+                      error={errors.phone}
+                    />
+                  </>
+                ) : (
+                  <>
+                    <Field
+                      id="phone"
+                      label="Phone number"
+                      type="tel"
+                      required
+                      error={errors.phone}
+                    />
+                    <Field
+                      id="email"
+                      label="Email"
+                      type="email"
+                      error={errors.email}
+                    />
+                  </>
+                )}
+                <Field id="message" label="Message" error={errors.message} />
                 <Button
                   type="submit"
                   className="contact-submit"
@@ -196,7 +235,7 @@ export function SiteFooter() {
                 >
                   <span>{isSubmitting ? 'Sending...' : 'Send to us'}</span>
                 </Button>
-              </fieldset>
+              </div>
             </form>
             <address className="contact-details">
               <div>

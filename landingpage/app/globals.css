@@ -695,10 +695,6 @@
 }
 .contact-fields {
   display: grid;
-  min-inline-size: 0;
-  margin: 0;
-  border: 0;
-  padding: 0;
   gap: 1.875rem;
 }
 .field {
@@ -1030,5 +1026,14 @@
   }
   .footer-mark {
     width: 10.1875rem;
+  }
+}
+
+@media (min-width: 64.0625rem) {
+  .contact-fields [data-field='email'] {
+    order: 2;
+  }
+  .contact-fields [data-field='phone'] {
+    order: 3;
   }
 }
