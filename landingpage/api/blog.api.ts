@@ -28,6 +28,7 @@ export interface BlogData {
 }
 
 export interface BlogDetailData extends BlogData {
+  publishDateIso: string
   content: ContentBlock[]
   authorName: string
   categoryName: string
@@ -154,6 +155,53 @@ export const BlogApi = {
   },
 
   /**
+   * Lấy danh sách 5 bài viết nổi bật (Featured News)
+   */
+  getFeaturedNews: async (): Promise<BlogDetailData[]> => {
+    const data = await fetchClient<StrapiResponse>('/api/featured-news')
+
+    if (!data.data || !Array.isArray(data.data)) {
+      return []
+    }
+
+    const apiUrl =
+      process.env.NEXT_PUBLIC_API_URL || 'https://api.holisticvn.com.au'
+    const baseUrl = apiUrl.endsWith('/') ? apiUrl.slice(0, -1) : apiUrl
+
+    return data.data.map((article: StrapiArticle) => {
+      const coverUrl = article.cover?.url
+      const fullImageUrl = coverUrl
+        ? coverUrl.startsWith('http')
+          ? coverUrl
+          : `${baseUrl}${coverUrl}`
+        : '/images/blog_thumb_placeholder.jpg'
+
+      return {
+        id: article.id,
+        title: article.title || '',
+        thumbnail: fullImageUrl,
+        contentPreview: article.description || '',
+        publishDate: article.publishedAt
+          ? new Date(article.publishedAt)
+              .toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'long',
+                year: 'numeric',
+              })
+              .toUpperCase()
+          : '',
+        publishDateIso: article.publishedAt
+          ? new Date(article.publishedAt).toISOString().split('T')[0]
+          : '',
+        slug: article.slug || '',
+        content: [],
+        authorName: article.author?.name || 'Admin',
+        categoryName: article.category?.name || 'Uncategorized',
+      }
+    })
+  },
+
+  /**
    * Lấy chi tiết 1 bài Blog dựa trên Slug
    */
   getBlogBySlug: async (slug: string): Promise<BlogDetailData | null> => {
@@ -223,6 +271,9 @@ export const BlogApi = {
               year: 'numeric',
             })
             .toUpperCase()
+        : '',
+      publishDateIso: article.publishedAt
+        ? new Date(article.publishedAt).toISOString().split('T')[0]
         : '',
       slug: article.slug || '',
       content: contentBlocks,
