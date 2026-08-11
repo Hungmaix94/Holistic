@@ -4,10 +4,14 @@ import ServicesList from './ServicesList'
 
 export default function StageOfLife() {
   return (
-    <section className="py-base-vertical px-base-pading md:px-base-s lg:px-base-7xl xl:px-base-pading bg-static-background-secondary w-full overflow-hidden rounded-tr-2xl md:rounded-tr-xl lg:rounded-tr-2xl">
+    <section
+      id="service"
+      aria-labelledby="service-title"
+      className="py-base-vertical px-base-pading md:px-base-s lg:px-base-7xl xl:px-base-pading bg-static-background-secondary w-full overflow-hidden rounded-tr-2xl md:rounded-tr-xl lg:rounded-tr-2xl"
+    >
       <div className="gap-base-7xl @container container mx-auto flex w-full flex-col">
         <div className="flex flex-col items-center text-center">
-          <h2 className="text-heading-h3">
+          <h2 id="service-title" className="text-heading-h3">
             <span className="text-static-content-dark">Care for Every</span>{' '}
             <br className="md:hidden" />
             <span className="text-static-content-brand-1">Stage of Life</span>
