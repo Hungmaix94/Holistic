@@ -1,52 +1,65 @@
 export type BlogPost = {
-  id: string
+  id: number
   title: string
-  excerpt: string
-  date: string
-  image: string
-  href: string | null
+  contentPreview: string
+  publishDate: string
+  publishDateIso: string
+  thumbnail: string
+  slug: string
+}
+
+export const blogHighlightSection = {
+  title: 'Blog',
+  highlight: 'Highlight',
+  description:
+    "We're a community of people who believe that everyone deserves to enjoy life, every single day.",
 }
 
 export const blogPosts: readonly BlogPost[] = [
   {
-    id: 'navigating-ndis-mental-wellbeing',
+    id: 1,
+    slug: 'navigating-ndis-mental-wellbeing',
     title: 'Navigating NDIS & Mental Wellbeing',
-    excerpt:
+    contentPreview:
       'At HolisticVN, we believe that care is not just about meeting basic needs, it’s about bringing joy, purpose, and meaningful moments to every stage of life.',
-    date: '21 NOVEMBER 2025',
-    image: '/holistic/blog/ndis-mental-wellbeing.jpg',
-    href: '/blog/navigating-ndis-mental-wellbeing',
+    publishDate: '21 NOVEMBER 2025',
+    publishDateIso: '2025-11-21',
+    thumbnail: '/holistic/blog/ndis-mental-wellbeing.jpg',
   },
   {
-    id: 'in-home-support',
+    id: 2,
+    slug: 'in-home-support',
     title: '5 Signs Your Elderly Loved One May Need More In-Home Support',
-    excerpt: '',
-    date: '21 NOVEMBER 2025',
-    image: '/holistic/blog/in-home-support.jpg',
-    href: null,
+    contentPreview: '',
+    publishDate: '21 NOVEMBER 2025',
+    publishDateIso: '2025-11-21',
+    thumbnail: '/holistic/blog/in-home-support.jpg',
   },
   {
-    id: 'autism-family-day-care',
+    id: 3,
+    slug: 'autism-family-day-care',
     title: 'Autism-Friendly Family Day Care, What Parents Should Know',
-    excerpt: '',
-    date: '21 NOVEMBER 2025',
-    image: '/holistic/blog/autism-family-day-care.jpg',
-    href: null,
+    contentPreview: '',
+    publishDate: '21 NOVEMBER 2025',
+    publishDateIso: '2025-11-21',
+    thumbnail: '/holistic/blog/autism-family-day-care.jpg',
   },
   {
-    id: 'vietnamese-values-care',
+    id: 4,
+    slug: 'vietnamese-values-care',
     title: 'Vietnamese Values in Everyday Care, Why Culture Matters',
-    excerpt: '',
-    date: '21 NOVEMBER 2025',
-    image: '/holistic/blog/vietnamese-values-care.jpg',
-    href: null,
+    contentPreview: '',
+    publishDate: '21 NOVEMBER 2025',
+    publishDateIso: '2025-11-21',
+    thumbnail: '/holistic/blog/vietnamese-values-care.jpg',
   },
   {
-    id: 'ndis-support-coordination',
+    id: 5,
+    slug: 'ndis-support-coordination',
     title: 'A Step-by-Step Guide to Starting NDIS Support Coordination',
-    excerpt: '',
-    date: '21 NOVEMBER 2025',
-    image: '/holistic/blog/ndis-support-coordination.jpg',
-    href: null,
+    contentPreview: '',
+    publishDate: '21 NOVEMBER 2025',
+    publishDateIso: '2025-11-21',
+    thumbnail: '/holistic/blog/ndis-support-coordination.jpg',
   },
 ]

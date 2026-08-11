@@ -1,6 +1,8 @@
 import React from 'react'
 import HeroSectionMobile from './hero-section/HeroSectionMobile'
 import { BlogHighlight } from './blog-highlight/BlogHighlight'
+import { blogHighlightSection } from './blog-highlight/constants'
+import { BlogApi } from '@/api/blog.api'
 import HeroSectionDesktop from './hero-section/HeroSectionDesktop'
 import { StageOfLife } from './stage-of-life'
 import QuestionsContact from './questions-contact'
@@ -8,7 +10,9 @@ import RatingsSection from './ratings-section/RatingsSection'
 import { WhyUs } from '@/components/home/why-us'
 import { OurTeam } from '@/components/home/our-team'
 
-export default function HomePage() {
+export default async function HomePage() {
+  const featuredBlogs = await BlogApi.getFeaturedNews().catch(() => [])
+
   return (
     <div className="relative mx-auto flex min-h-screen w-full flex-col">
       <div className="w-full" id="about">
@@ -32,7 +36,8 @@ export default function HomePage() {
         <OurTeam />
       </div>
 
-      <div className="w-full" data-scroll-reveal id="questions">
+      {/* Questions & Contact Section */}
+      <div className="w-full">
         <QuestionsContact />
       </div>
 
@@ -41,7 +46,7 @@ export default function HomePage() {
       </div>
 
       <div className="w-full">
-        <BlogHighlight />
+        <BlogHighlight section={blogHighlightSection} blogs={featuredBlogs} />
       </div>
     </div>
   )

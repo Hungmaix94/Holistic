@@ -403,7 +403,12 @@ export function WhyUs() {
                   <div className="why-us-card-content">
                     <h2>{card.title}</h2>
                     <div className="why-us-card-copy">
-                      <Image src="/holistic/why-us/line.svg" alt="" width={288} height={1} />
+                      <Image
+                        src="/holistic/why-us/line.svg"
+                        alt=""
+                        width={288}
+                        height={1}
+                      />
                       <p>{card.description}</p>
                     </div>
                   </div>
