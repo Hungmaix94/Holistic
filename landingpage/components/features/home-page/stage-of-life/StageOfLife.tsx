@@ -1,8 +1,11 @@
-import React from 'react'
+'use client'
+import React, { useState } from 'react'
 import ImageFrame from './ImageFrame'
 import ServicesList from './ServicesList'
 
 export default function StageOfLife() {
+  const [activeImageIndex, setActiveImageIndex] = useState(0)
+
   return (
     <section
       id="service"
@@ -33,10 +36,10 @@ export default function StageOfLife() {
         */}
         <div className="gap-base-3xl pt-base-4xl px-base-3xl flex w-full flex-col md:flex-row md:justify-between md:gap-0 md:p-0">
           <div className="order-2 w-full md:order-1 md:w-[calc(450/1170*100%)]">
-            <ImageFrame />
+            <ImageFrame activeImageIndex={activeImageIndex} />
           </div>
           <div className="order-1 w-full md:order-2 md:w-[calc(600/1170*100%)]">
-            <ServicesList />
+            <ServicesList onActiveChange={setActiveImageIndex} />
           </div>
         </div>
       </div>

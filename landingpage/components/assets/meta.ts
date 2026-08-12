@@ -1,23 +1,52 @@
 import {
-  ImageContainerBackground,
   BannerBackground,
   HeroBackground,
+  Mobilebackground,
+  MobilebannerBackground,
 } from './background'
-import { BlogListShape } from './shape'
-import { ChevronLeftIcon, ChevronRightIcon } from './icon'
-import { ExpandIcon1Icon, ExpandIcon, Staricon, DotIcon } from './icon'
-import { EllipseShape } from './shape'
+import { BlogListShape, EllipseShape } from './shape'
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ExpandIcon1Icon,
+  ExpandIcon,
+  Staricon,
+} from './icon'
 
 export const ASSET_META = [
   {
-    name: 'ImageContainerBackground',
-    component: ImageContainerBackground,
+    name: 'BannerBackground',
+    component: BannerBackground,
     group: 'background',
     colorsCount: 2,
   },
   {
+    name: 'HeroBackground',
+    component: HeroBackground,
+    group: 'background',
+    colorsCount: 4,
+  },
+  {
+    name: 'Mobilebackground',
+    component: Mobilebackground,
+    group: 'background',
+    colorsCount: 5,
+  },
+  {
+    name: 'MobilebannerBackground',
+    component: MobilebannerBackground,
+    group: 'background',
+    colorsCount: 3,
+  },
+  {
     name: 'BlogListShape',
     component: BlogListShape,
+    group: 'shape',
+    colorsCount: 1,
+  },
+  {
+    name: 'EllipseShape',
+    component: EllipseShape,
     group: 'shape',
     colorsCount: 1,
   },
@@ -33,19 +62,6 @@ export const ASSET_META = [
     group: 'icon',
     colorsCount: 2,
   },
-
-  {
-    name: 'BannerBackground',
-    component: BannerBackground,
-    group: 'background',
-    colorsCount: 2,
-  },
-  {
-    name: 'HeroBackground',
-    component: HeroBackground,
-    group: 'background',
-    colorsCount: 4,
-  },
   {
     name: 'ExpandIcon1Icon',
     component: ExpandIcon1Icon,
@@ -53,13 +69,5 @@ export const ASSET_META = [
     colorsCount: 1,
   },
   { name: 'ExpandIcon', component: ExpandIcon, group: 'icon', colorsCount: 1 },
-  { name: 'Doticon', component: DotIcon, group: 'icon', colorsCount: 1 },
   { name: 'Staricon', component: Staricon, group: 'icon', colorsCount: 1 },
-
-  {
-    name: 'EllipseShape',
-    component: EllipseShape,
-    group: 'shape',
-    colorsCount: 1,
-  },
 ]

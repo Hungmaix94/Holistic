@@ -1,5 +1,8 @@
 import React from 'react'
-import ImageContainerBackground from '@/components/assets/background/ImageContainerBackground'
+import {
+  Mobilebackground,
+  MobilebannerBackground,
+} from '@/components/assets/background/index'
 import HeroStats from './items/HeroStats'
 import HeroEllipse from './items/HeroEllipse'
 import HeroBannerText from './items/HeroBannerText'
@@ -10,16 +13,21 @@ export default function HeroSectionMobile() {
     // aria-label giúp trình đọc màn hình hiểu rõ hơn.
     <section
       aria-label="HolisticVN Hero Banner"
-      className="relative flex aspect-393/1215 w-full flex-col justify-end overflow-hidden"
+      className="relative flex min-h-[calc(1215/393*100vw)] w-full flex-col justify-end overflow-hidden"
     >
       {/* Background Image */}
-      <div className="absolute inset-0 z-0 h-full w-full">
-        <ImageContainerBackground
-          className="h-full w-full object-cover object-top"
+      <div className="absolute inset-0 z-0 w-full pb-96.75 min-[400px]:pb-75 min-[600px]:pb-62.5">
+        <Mobilebackground
+          className="aspect-393/808 h-full w-full object-cover object-top"
           preserveAspectRatio="xMidYMin slice"
         />
       </div>
-
+      <div className="absolute inset-0 z-0 flex h-full w-full flex-col justify-end">
+        <MobilebannerBackground
+          width="100%"
+          className="h-fit object-cover object-bottom pb-110 min-[400px]:pb-110 min-[450px]:pb-105 min-[500px]:pb-110 min-[550px]:pb-100"
+        />
+      </div>
       {/* Banner Container */}
       <div className="py-base-vertical px-base-pading-2 absolute bottom-0 flex w-full flex-col items-center">
         <HeroEllipse className="top-0" />

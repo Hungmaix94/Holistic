@@ -1,25 +1,9 @@
-export const STAGE_OF_LIFE_IMAGES_MOBILE = [
-  '/images/stage_of_life_1.png',
-  '/images/stage_of_life_2.png',
-  '/images/stage_of_life_3.png',
-  '/images/stage_of_life_4.png',
-  '/images/stage_of_life_7.png',
-  '/images/stage_of_life_8.png',
-]
-
-export const STAGE_OF_LIFE_IMAGES_DESKTOP = [
-  '/images/stage_of_life_9.png',
-  '/images/stage_of_life_10.png',
-  '/images/stage_of_life_11.png',
-  '/images/stage_of_life_12.png',
-  '/images/stage_of_life_13.png',
-  '/images/stage_of_life_14.png',
-]
-
 export const STAGE_OF_LIFE_SERVICES = [
   {
     id: 1,
     title: 'NDIS Support',
+    mobileImage: '/images/SOL1.png',
+    desktopImage: '/images/SOL_DESKTOP6.png',
     heading:
       'Empowering participants to live their best life with personalised support.',
     list: [
@@ -33,6 +17,8 @@ export const STAGE_OF_LIFE_SERVICES = [
   {
     id: 2,
     title: 'Aged Care',
+    mobileImage: '/images/SOL2.png',
+    desktopImage: '/images/SOL_DESKTOP5.png',
     heading:
       'Compassionate in-home care that brings comfort and joy to daily life.',
     list: ['In-home aged care services', 'Companionship & daily support'],
@@ -40,6 +26,8 @@ export const STAGE_OF_LIFE_SERVICES = [
   {
     id: 3,
     title: 'Family Day Care',
+    mobileImage: '/images/SOL3.png',
+    desktopImage: '/images/SOL_DESKTOP4.png',
     heading:
       'Autism-friendly, nurturing environments where every child belongs.',
     list: [
@@ -53,6 +41,8 @@ export const STAGE_OF_LIFE_SERVICES = [
   {
     id: 4,
     title: 'Social Work Services',
+    mobileImage: '/images/SOL4.png',
+    desktopImage: '/images/SOL_DESKTOP3.png',
     heading: '',
     list: [
       'Emotional support & advocacy',
@@ -66,6 +56,8 @@ export const STAGE_OF_LIFE_SERVICES = [
   {
     id: 5,
     title: 'Counselling Service',
+    mobileImage: '/images/SOL5.png',
+    desktopImage: '/images/SOL_DESKTOP2.png',
     heading:
       'A safe and confidential space to talk. Empowering personal growth and resilience.',
     list: [
@@ -77,6 +69,8 @@ export const STAGE_OF_LIFE_SERVICES = [
   {
     id: 6,
     title: 'Field Education Program',
+    mobileImage: '/images/SOL6.png',
+    desktopImage: '/images/SOL_DESKTOP1.png',
     heading: '',
     list: [
       'Coordinate and supervise student placements, providing guidance, mentorship, and opportunities for practical learning and professional development.',

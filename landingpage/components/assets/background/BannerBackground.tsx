@@ -72,14 +72,14 @@ const SvgBannerBackground = (props: SVGProps<SVGSVGElement>) => (
       </pattern>
       <linearGradient
         id="BannerBackground_svg__e"
-        x1={190}
-        x2={451}
-        y1={158.5}
-        y2={536.5}
+        x1={250.883}
+        x2={390.117}
+        y1={128.629}
+        y2={566.371}
         gradientUnits="userSpaceOnUse"
       >
         <stop offset={0.147} stopColor="var(--icon-color-1, #006257)" />
-        <stop offset={0.868} stopColor="var(--icon-color-2, #FFD9F4)" />
+        <stop offset={1} stopColor="var(--icon-color-2, #FFD9F4)" />
       </linearGradient>
       <linearGradient
         id="BannerBackground_svg__f"

@@ -40,7 +40,7 @@
 
 .header p {
   color: var(--color-static-content-secondary);
-  font-family: var(--typeface-content-family-paragraph);
+  font-family: var(--Typeface-Family-Paragraph, var(--font-figtree));
   font-size: 1rem;
   line-height: 1.5;
 }
@@ -103,7 +103,7 @@
 
 .section time {
   color: var(--color-static-content-teritary);
-  font-family: var(--typeface-content-family-caption);
+  font-family: var(--font-figtree);
   font-size: 0.875rem;
   line-height: 1.5;
 }
