@@ -53,5 +53,15 @@
     "name": "Staricon",
     "group": "icon",
     "colorsCount": 1
+  },
+  {
+    "name": "Mobilebackground",
+    "group": "background",
+    "colorsCount": 5
+  },
+  {
+    "name": "MobilebannerBackground",
+    "group": "background",
+    "colorsCount": 3
   }
 ]

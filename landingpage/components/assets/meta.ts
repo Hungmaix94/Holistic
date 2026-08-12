@@ -1,7 +1,8 @@
 import {
-  ImageContainerBackground,
   BannerBackground,
   HeroBackground,
+  Mobilebackground,
+  MobilebannerBackground,
 } from './background'
 import { BlogListShape, EllipseShape } from './shape'
 import {
@@ -14,12 +15,6 @@ import {
 
 export const ASSET_META = [
   {
-    name: 'ImageContainerBackground',
-    component: ImageContainerBackground,
-    group: 'background',
-    colorsCount: 2,
-  },
-  {
     name: 'BannerBackground',
     component: BannerBackground,
     group: 'background',
@@ -30,6 +25,18 @@ export const ASSET_META = [
     component: HeroBackground,
     group: 'background',
     colorsCount: 4,
+  },
+  {
+    name: 'Mobilebackground',
+    component: Mobilebackground,
+    group: 'background',
+    colorsCount: 5,
+  },
+  {
+    name: 'MobilebannerBackground',
+    component: MobilebannerBackground,
+    group: 'background',
+    colorsCount: 3,
   },
   {
     name: 'BlogListShape',
