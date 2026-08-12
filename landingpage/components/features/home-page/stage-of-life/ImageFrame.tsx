@@ -1,39 +1,43 @@
 'use client'
-import React, { useState, useEffect } from 'react'
+import React from 'react'
 import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
-import {
-  STAGE_OF_LIFE_IMAGES_MOBILE,
-  STAGE_OF_LIFE_IMAGES_DESKTOP,
-} from './constants'
+import { STAGE_OF_LIFE_SERVICES } from './constants'
 
-export default function ImageFrame() {
-  const [currentIndex, setCurrentIndex] = useState(0)
+interface ImageFrameProps {
+  activeImageIndex: number
+}
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex(
-        prevIndex => (prevIndex + 1) % STAGE_OF_LIFE_IMAGES_MOBILE.length
-      )
-    }, 4000) // Change image every 4 seconds
+const GradientOverlay = () => (
+  <div
+    className="pointer-events-none absolute inset-0 z-10"
+    style={{
+      background:
+        'linear-gradient(180deg, rgba(255, 255, 255, 0.00) 60.14%, var(--brand-color-h-4-main, rgba(49, 187, 172, 0.70)) 103.31%)',
+    }}
+  />
+)
 
-    return () => clearInterval(interval)
-  }, [])
-
-  const CurrentMobileImage = STAGE_OF_LIFE_IMAGES_MOBILE[currentIndex]
-  const CurrentDesktopImage = STAGE_OF_LIFE_IMAGES_DESKTOP[currentIndex]
+export default function ImageFrame({ activeImageIndex }: ImageFrameProps) {
+  const activeService =
+    STAGE_OF_LIFE_SERVICES[activeImageIndex] || STAGE_OF_LIFE_SERVICES[0]
+  const CurrentMobileImage = activeService.mobileImage
+  const CurrentDesktopImage = activeService.desktopImage
 
   return (
     <>
       {/* Mobile Image */}
-      <div className="rounded-m relative flex aspect-[63/52] w-full items-center justify-center overflow-hidden rounded-tr-xl bg-transparent md:hidden">
+      <div
+        className="rounded-m relative flex aspect-63/52 w-full items-center justify-center overflow-hidden rounded-tr-xl md:hidden"
+        style={{ backgroundColor: '#C6E1E4' }}
+      >
         <AnimatePresence>
           <motion.div
-            key={`mobile-${currentIndex}`}
+            key={`mobile-${activeImageIndex}`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.8, ease: 'easeInOut' }}
+            transition={{ duration: 1, ease: 'easeInOut' }}
             className="absolute inset-0 h-full w-full"
           >
             <Image
@@ -43,19 +47,23 @@ export default function ImageFrame() {
               className="object-contain"
               alt="Stage of Life Mobile"
             />
+            <GradientOverlay />
           </motion.div>
         </AnimatePresence>
       </div>
 
       {/* Desktop Image */}
-      <div className="bg-secondary rounded-m relative hidden aspect-450/737 w-full items-center justify-center overflow-hidden rounded-tr-xl md:flex">
+      <div
+        className="rounded-m relative hidden aspect-450/737 w-full items-center justify-center overflow-hidden rounded-tr-xl md:flex"
+        style={{ backgroundColor: '#C6E1E4' }}
+      >
         <AnimatePresence>
           <motion.div
-            key={`desktop-${currentIndex}`}
+            key={`desktop-${activeImageIndex}`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.8, ease: 'easeInOut' }}
+            transition={{ duration: 1, ease: 'easeInOut' }}
             className="absolute inset-0 h-full w-full"
           >
             <Image
@@ -65,6 +73,7 @@ export default function ImageFrame() {
               className="object-cover object-bottom"
               alt="Stage of Life Desktop"
             />
+            <GradientOverlay />
           </motion.div>
         </AnimatePresence>
       </div>
