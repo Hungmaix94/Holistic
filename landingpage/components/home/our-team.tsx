@@ -23,7 +23,7 @@ const cards = [
   {
     image: '/holistic/our-team/team-2.png',
     title: 'Uyen Bui',
-    role: 'Office Manager, Allied Health Assistant kiêm Early Childhood Educator',
+    role: 'Office Manager, Allied Health Assistant and Early Childhood Educator',
     qualifications:
       'Dip. Community Services, Cert III Early Childhood Intervention',
   },
