@@ -178,7 +178,7 @@ export function SiteFooter() {
     <footer className="footer-root" data-visual-section="footer">
       <section
         id="contact"
-        className="contact-shell px-base-pading @container container mx-auto"
+        className="contact-shell px-base-pading md:px-base-2xl @container container mx-auto lg:px-0"
         aria-labelledby="contact-title"
       >
         <div className="contact-card max-w-page container mx-auto">

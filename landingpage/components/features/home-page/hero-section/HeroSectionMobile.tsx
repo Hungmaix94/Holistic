@@ -25,7 +25,6 @@ export default function HeroSectionMobile() {
       <div className="absolute inset-0 z-0 flex h-full w-full flex-col justify-end">
         <MobilebannerBackground
           width="100%"
-          height="fit-content"
           className="h-fit object-cover object-bottom pb-110 min-[400px]:pb-110 min-[450px]:pb-105 min-[500px]:pb-110 min-[550px]:pb-100"
         />
       </div>
