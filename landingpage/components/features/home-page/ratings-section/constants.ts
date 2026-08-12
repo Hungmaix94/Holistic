@@ -5,7 +5,7 @@ export const RATINGS_DATA = [
     comment:
       'Sarah found a small, caring environment where their child feels safe, understood, and genuinely happy to learn and play every day.',
     user: {
-      avatar: '/images/Section Image.svg',
+      avatar: '/images/avatar1.png',
       name: 'Sarah Jenkins',
       title: 'Family Day Care',
     },
@@ -16,7 +16,7 @@ export const RATINGS_DATA = [
     comment:
       'Michael felt truly listened to. The support plan focused on what mattered to them, not just paperwork, helping them build confidence and independence.',
     user: {
-      avatar: '/images/Section Image.svg',
+      avatar: '/images/avatar2.png',
       name: 'Michael Chen',
       title: 'NDIS Support',
     },
@@ -27,7 +27,7 @@ export const RATINGS_DATA = [
     comment:
       'Emma says the in-home carers treat their parent like family, bringing comfort, company, and joy into everyday life.',
     user: {
-      avatar: '/images/Section Image.svg',
+      avatar: '/images/avatar3.png',
       name: 'Emma Thompson',
       title: 'Aged Care',
     },
