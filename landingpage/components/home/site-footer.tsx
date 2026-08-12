@@ -49,7 +49,7 @@ const links = [
   { sectionTitle: 'Our team', sectionId: '/#our-team' },
   { sectionTitle: 'Questions', sectionId: '/#questions' },
   { sectionTitle: 'Client', sectionId: '/#client' },
-  { sectionTitle: 'Blog', sectionId: '/#blog' },
+  { sectionTitle: 'Blog', sectionId: '/blogs' },
   { sectionTitle: 'Contact', sectionId: '/#contact' },
 ] as const
 
