@@ -526,7 +526,7 @@
 .contact-submit {
   border: 0;
   background: radial-gradient(
-    ellipse 180% 260% at 45% 115%,
+    ellipse 115% 210% at 42% 120%,
     #e5fffc 19.7%,
     #baf6f0 29%,
     #8fede3 38.2%,
@@ -542,7 +542,7 @@
 .talk-button:hover,
 .contact-submit:hover {
   background: radial-gradient(
-    ellipse 180% 260% at 45% 115%,
+    ellipse 115% 210% at 42% 120%,
     #e5fffc 67.308%,
     #baf6f0 75.481%,
     #8fede3 83.654%,
@@ -694,7 +694,7 @@ body:has(.not-found-page) .footer-root {
   place-items: center;
   border-radius: 62.5rem;
   background: radial-gradient(
-    ellipse 180% 260% at 45% 115%,
+    ellipse 115% 210% at 42% 120%,
     #e5fffc 19.7%,
     #baf6f0 29%,
     #8fede3 38.2%,
