@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { GoogleAnalytics } from '@next/third-parties/google'
 import { Geist, Geist_Mono, Inter, Figtree } from 'next/font/google'
 import '@fontsource-variable/alan-sans'
 import { SiteFooter } from '@/components/home/site-footer'
@@ -28,6 +29,9 @@ const figtree = Figtree({
   subsets: ['latin'],
 })
 
+const GOOGLE_SITE_VERIFICATION = '_SfCWqYK7_P75Q_0d5_Tc8mZQ8pUUHeUOqS0tdEYXHs'
+const GA_MEASUREMENT_ID = 'G-1G7W16M29Z'
+
 export async function generateMetadata(): Promise<Metadata> {
   try {
     // Sử dụng SeoApi tập trung
@@ -43,7 +47,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
     const globalData = data.data
 
-    if (!globalData) return { title: 'HolisticVN' }
+    if (!globalData)
+      return {
+        title: 'HolisticVN',
+        verification: { google: GOOGLE_SITE_VERIFICATION },
+      }
 
     const siteName = globalData.siteName || 'HolisticVN'
     const seo = globalData.defaultSeo || {}
@@ -62,10 +70,14 @@ export async function generateMetadata(): Promise<Metadata> {
       },
       description: seo.metaDescription || globalData.siteDescription,
       icons: { icon: faviconUrl },
+      verification: { google: GOOGLE_SITE_VERIFICATION },
       // Bạn có thể setup openGraph mặc định ở đây luôn
     }
   } catch {
-    return { title: 'HolisticVN' }
+    return {
+      title: 'HolisticVN',
+      verification: { google: GOOGLE_SITE_VERIFICATION },
+    }
   }
 }
 
@@ -86,6 +98,7 @@ export default function RootLayout({
         <SiteFooter />
         <Toaster />
       </body>
+      <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
     </html>
   )
 }
