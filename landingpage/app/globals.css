@@ -284,7 +284,7 @@
   text-align: center;
 }
 
-.why-us-header h1 {
+.why-us-header h2 {
   margin: 0;
   font-family: var(--typeface-content-family-heading);
   font-size: var(--typography-font-size-heading-h3);
@@ -400,7 +400,7 @@
   gap: var(--base-l);
 }
 
-.why-us-card-content h2 {
+.why-us-card-content h3 {
   margin: 0;
   font-family: var(--typeface-content-family-sub-heading);
   font-size: var(--typography-font-size-subheading-sh1);
@@ -458,7 +458,7 @@
     padding-block: var(--base-vertical);
   }
 
-  .why-us-header h1 {
+  .why-us-header h2 {
     max-width: 22.625rem;
   }
 
