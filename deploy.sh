@@ -22,7 +22,7 @@
 set -euo pipefail
 
 # ssh alias from ~/.ssh/config — carries the user and IdentityFile.
-REMOTE_HOST="${REMOTE_HOST:-glinteco-server}"
+REMOTE_HOST="${REMOTE_HOST:-gli-toptal-apps}"
 REMOTE_DIR="${REMOTE_DIR:-/home/ubuntu/aus-holistic-vn}"
 
 # Bare program names, no "group:" prefix — the server's supervisor config
