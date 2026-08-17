@@ -31,10 +31,10 @@ REMOTE_DIR="${REMOTE_DIR:-/home/ubuntu/aus-holistic-vn}"
 API_PROGRAM="${API_PROGRAM:-api-aus-holistic}"
 FRONTEND_PROGRAM="${FRONTEND_PROGRAM:-frontend-aus-holistic}"
 
-# Absolute path to the server's nvm node/yarn. Required: ~/.bashrc returns early
-# for non-interactive shells before nvm loads, so `ssh host 'yarn ...'` would
-# otherwise fall back to system node v12 (too old for Strapi 5) with no yarn.
-REMOTE_NODE_BIN="${REMOTE_NODE_BIN:-/home/ubuntu/.nvm/versions/node/v22.22.0/bin}"
+# gli-toptal-apps has no nvm: node v22.21.0 and the corepack yarn shim are the
+# system ones in /usr/bin. The packageManager pin in each app's package.json is
+# what selects yarn 1.22.22 through that shim.
+REMOTE_NODE_BIN="${REMOTE_NODE_BIN:-/usr/bin}"
 
 LOCAL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TARGET="${1:-api}"
@@ -96,6 +96,9 @@ remote_pull() {
   ssh "$REMOTE_HOST" "
     set -e
     export PATH=$REMOTE_NODE_BIN:\$PATH
+    # corepack must fetch yarn 1.22.22 (the packageManager pin) on first run;
+    # without this it stops at an interactive download prompt over ssh.
+    export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
     cd $REMOTE_DIR
     git fetch --prune origin
     git checkout $BRANCH
