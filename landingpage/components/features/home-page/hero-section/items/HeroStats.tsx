@@ -87,7 +87,7 @@ export default function HeroStats() {
             <h2 className="md:text-heading-h4 lg:text-heading-h3 xl:text-heading-h2 text-static-content-brand-1">
               {stat.value}
             </h2>
-            <p className="md:text-subheading-sh4 lg:text-subheading-sh3 xl:text-subheading-sh2 text-static-content-secondary text-center">
+            <p className="md:text-subheading-sh4 lg:text-subheading-sh3 xl:text-subheading-sh2 text-static-content-secondary md:leading-[130%] lg:leading-[130%] xl:leading-[130%] text-center">
               {stat.label}
             </p>
           </div>
