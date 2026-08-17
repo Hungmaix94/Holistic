@@ -7,7 +7,7 @@ Monorepo with two apps:
 | `strapi/`       | Strapi 5 (CMS/API)| 1337       | 1337        | api.holisticvn.com.au        |
 | `landingpage/`  | Next.js 16        | 3000       | 3002        | staging.holisticvn.com.au    |
 
-Server: `glinteco-server` (ssh alias), deploy root `/home/ubuntu/aus-holistic-vn`, processes under supervisor, nginx in front. Full nginx/supervisor config: [docs/config.md](docs/config.md).
+Server: `gli-toptal-apps` (ssh alias), deploy root `/home/ubuntu/aus-holistic-vn`, processes under supervisor, nginx in front. Full nginx/supervisor config: [docs/server-configuration.md](docs/server-configuration.md).
 
 ---
 
@@ -110,7 +110,7 @@ REMOTE_ONLY=1 ./deploy.sh            # skip local side, just pull + restart serv
 ### Before deploying
 
 1. `landingpage/.env.production` exists and points at the production API (frontend deploys only).
-2. `ssh glinteco-server` works — the alias in `~/.ssh/config` carries the user and key. `rsync` must exist on both ends (server has 3.2.7 at `/usr/bin/rsync`).
+2. `ssh gli-toptal-apps` works — the alias in `~/.ssh/config` carries the user and key. `rsync` must exist on both ends (server has it at `/usr/bin/rsync`).
 3. Working tree is what you want shipped: `deploy.sh` runs `git add -A`. Build output is ignored, but every other modified file goes into the deploy commit.
 4. Do **not** pair `SKIP_BUILD=1` with a `.next` left over from `next dev` — that tree has no `BUILD_ID` and the script aborts rather than rsync a dev build over production.
 5. On the server the script runs `git reset --hard origin/$BRANCH`. Tracked files there are discarded; untracked ones (`.env`, `strapi/public/uploads/`, and the rsynced `dist/` + `.next/`) are left alone — no `git clean`.
@@ -118,10 +118,10 @@ REMOTE_ONLY=1 ./deploy.sh            # skip local side, just pull + restart serv
 ### Verify / troubleshoot
 
 ```bash
-ssh glinteco-server 'sudo supervisorctl status' | grep holistic
-ssh glinteco-server 'tail -f /home/ubuntu/aus-holistic-vn/logs/*_stderr.log'
-ssh glinteco-server 'sudo supervisorctl restart api-aus-holistic'
-ssh glinteco-server 'sudo supervisorctl restart frontend-aus-holistic'
+ssh gli-toptal-apps 'sudo supervisorctl status' | grep holistic
+ssh gli-toptal-apps 'tail -f /home/ubuntu/aus-holistic-vn/logs/*_stderr.log'
+ssh gli-toptal-apps 'sudo supervisorctl restart api-aus-holistic'
+ssh gli-toptal-apps 'sudo supervisorctl restart frontend-aus-holistic'
 ```
 
 Supervisor programs: `api-aus-holistic`, `frontend-aus-holistic` (bare names, no group prefix — adding a `[group:]` stanza renames them and breaks `deploy.sh`).

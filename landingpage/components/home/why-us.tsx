@@ -106,11 +106,11 @@ export function WhyUs() {
       aria-labelledby="why-us-title"
     >
       <header className="why-us-header">
-        <h1 id="why-us-title">
+        <h2 id="why-us-title">
           <span>What Makes </span>
           <span className="why-us-accent">HolisticVN</span>
           <span> Different</span>
-        </h1>
+        </h2>
         <p>
           We&apos;re not just another care provider. We&apos;re a community of
           people who believe that everyone deserves to enjoy life, every single
@@ -150,7 +150,7 @@ export function WhyUs() {
                 </div>
                 <div className="why-us-card-overlay" />
                 <div className="why-us-card-content">
-                  <h2>{card.title}</h2>
+                  <h3>{card.title}</h3>
                   <div className="why-us-card-copy">
                     <Image
                       src="/holistic/why-us/line.svg"

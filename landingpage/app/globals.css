@@ -284,7 +284,7 @@
   text-align: center;
 }
 
-.why-us-header h1 {
+.why-us-header h2 {
   margin: 0;
   font-family: var(--typeface-content-family-heading);
   font-size: var(--typography-font-size-heading-h3);
@@ -400,7 +400,7 @@
   gap: var(--base-l);
 }
 
-.why-us-card-content h2 {
+.why-us-card-content h3 {
   margin: 0;
   font-family: var(--typeface-content-family-sub-heading);
   font-size: var(--typography-font-size-subheading-sh1);
@@ -458,7 +458,7 @@
     padding-block: var(--base-vertical);
   }
 
-  .why-us-header h1 {
+  .why-us-header h2 {
     max-width: 22.625rem;
   }
 
@@ -523,7 +523,8 @@
 }
 
 .talk-button,
-.contact-submit {
+.contact-submit,
+.not-found-home-link {
   border: 0;
   background: radial-gradient(
     ellipse 115% 210% at 42% 120%,
@@ -542,7 +543,7 @@
 .talk-button:hover,
 .contact-submit:hover {
   background: radial-gradient(
-    ellipse 115% 210% at 42% 120%,
+    ellipse 180% 260% at 45% 115%,
     #e5fffc 67.308%,
     #baf6f0 75.481%,
     #8fede3 83.654%,
@@ -693,17 +694,6 @@ body:has(.not-found-page) .footer-root {
   min-height: 2.6875rem;
   place-items: center;
   border-radius: 62.5rem;
-  background: radial-gradient(
-    ellipse 115% 210% at 42% 120%,
-    #e5fffc 19.7%,
-    #baf6f0 29%,
-    #8fede3 38.2%,
-    #64e4d7 47.5%,
-    var(--color-brand-color-h2) 56.7%,
-    #66e4d7 75%,
-    #a9f1ea 80%,
-    #edfffd 85.1%
-  );
   color: var(--color-static-content-dark);
   font-family: var(--typeface-button-family-button);
   font-size: var(--typography-font-size-button-b2);
@@ -819,12 +809,13 @@ body:has(.not-found-page) .footer-root {
   box-sizing: border-box;
   height: 25.1875rem;
   order: 1;
+  align-content: start;
   gap: 3rem;
   padding: 1.875rem 7.5rem 0 0;
   font-style: normal;
 }
 .contact-details h3 {
-  margin: 0 0 0.625rem;
+  margin: 0 0 0.5rem;
   font-family: var(--typeface-content-family-heading);
   font-size: 1.375rem;
   font-weight: 500;
@@ -908,6 +899,7 @@ body:has(.not-found-page) .footer-root {
   background: linear-gradient(
     180deg,
     rgb(255 255 255 / 0%),
+    38.756%,
     var(--color-static-content-brand-1) 54.808%
   );
   padding: 40.75rem 0 3rem;
